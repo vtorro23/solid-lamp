@@ -333,4 +333,118 @@ Podemos hacer un par de observaciones:
 \item La condición $\displaystyle \gamma^{+}_{\overline{x}}\subset K\subset \Omega  $, nos dice que $\displaystyle \varphi\left(t; \overline{x}\right)\in K\subset \Omega  $, $\displaystyle \forall t \in [0, \beta_{+}\left(\overline{x}\right)) $ y por el teorema de fuga de compactos detenmos que $\displaystyle \beta_{+ }\left(\overline{x}\right)= \infty $.
 \end{itemize}
 \end{observation}
+\begin{prop}
+	Sea $\displaystyle x_{0}\in \Omega  $ tal que $\displaystyle \omega_{+}\left(x_{0}\right)= \left\{ z\right\}  $. Entonces, $\displaystyle \varphi\left(t; x_{0}\right)\xrightarrow{t \to \infty}z $.
+\end{prop}
+\begin{proof}
+	Como $\displaystyle \omega_{+}\left(x_{0}\right)\neq \emptyset $, tenemos que $\displaystyle \beta_{+}\left(x_{0}\right)=\infty $. Supongamos que no es cierto que $\displaystyle \varphi\left(t; x_{0}\right) $ tienda a $\displaystyle z_{0} $. De esta forma, existe $\displaystyle \epsilon > 0 $ y $\displaystyle \left\{ \tau_{k}\right\} _{k \in \N} $ con $\displaystyle \tau_{k}\to \infty $ tal que 
+	\[ \left|\varphi\left(\tau_{k}; x_{0}\right)-z\right|>3\epsilon, \; \forall k \in \N .\]
+	Por otro lado, como $\displaystyle z \in \omega_{+}\left(x_{0}\right) $, existe $\displaystyle \left\{ t_{k}\right\} _{k \in \N} $ con $\displaystyle t_{k}\to \infty $ tal que $\displaystyle \varphi\left(t_{k}; x_{0}\right)\to z $. En particular, sabemos que existe $\displaystyle k_{0}\in \N $ tal que
+	\[ \left|\varphi\left(t_{k}; x_{0}\right)-z\right| < \epsilon, \; \forall k \geq k_{0} .\]
+Sin pérdida de generalidad podemos suponer $\displaystyle \tau_{k}<t_{k}<\tau_{k+1} $, $\displaystyle \forall k\in \N $. Por continuidad de la función $\displaystyle \left|\varphi\left(t; x_{0}\right)-z\right| $ y dado que $\displaystyle \left|\varphi\left(\tau_{k}\right)-z\right| > 3\epsilon  $ y $\displaystyle \left|\varphi\left(t_{k}\right)-z\right|<\epsilon  $, por el teorema de bolzano existe $\displaystyle T_{k}\in \left(\tau_{k}, t_{k}\right) $ tal que 
+\[\left|\varphi\left(T_{k}; x_{0}\right)-z\right|=2\epsilon .\]
+Así, tenemos que $\displaystyle \varphi\left(T_{k} ; x_{0}\right)\in \partial B_{2\epsilon }\left(z\right) $ que es cerrado y acotado. Así, existe una subsucesión $\displaystyle \left\{ \varphi\left(T_{k_{j}}; x_{0}\right)\right\} _{j \in \N} $ tal que $\displaystyle \varphi\left(T_{k_{j}}; x_{0}\right)\to \overline{x}\in \partial B_{2\epsilon }\left(\overline{x}\right) $. 
+Así, tenemos que $\displaystyle \overline{x}\in \omega_{+}\left(x_{0}\right)\cap \partial B_{2\epsilon }\left(z\right) $ y $\displaystyle \overline{x}\neq z $. Esto es una contradicción puesto que $\displaystyle \omega_{+}\left(x_{0}\right)= \left\{ z\right\}  $. 
+\end{proof}
+\begin{prop}
+	Sea un conjunto positivamente invariante $\displaystyle P\subset \Omega  $ para el sistema autónomo $\displaystyle x ' = f\left(x\right) $, y una función $\displaystyle V\in \mathcal{C}^{1}\left(\Omega, \R\right) $ tal que $\displaystyle \nabla V \cdot f \leq 0 $ en $\displaystyle P $. Entonces, para todo $\displaystyle \overline{x}\in P $ se cumple que $\displaystyle \omega_{+}\left(\overline{x}\right)\subset \left\{ \nabla V \cdot f = 0\right\}  $. 
+\end{prop}
+\begin{proof}
+Si $\displaystyle \omega_{+}\left(\overline{x}\right)=\emptyset $, entonces la proposición es trivial. Supongamos pues que $\displaystyle \omega_{+}\left(\overline{x}\right)\neq \emptyset $. Tenemos entonces que $\displaystyle \beta_{+}\left(\overline{x}\right)=\infty $. 
+Tomamos $\displaystyle z \in \omega_{+}\left(\overline{x}\right) $, por lo que existe $\displaystyle \left\{ t_{k}\right\} _{k \in \N} $ con $\displaystyle t_{k}\to \infty $ tal que $\displaystyle \varphi\left(t_{k}; \overline{x}\right)\to z $. 
+Por continuidad de $\displaystyle V $ se tiene que 
+\[V\left(\varphi\left(t_{k};\overline{x}\right)\right)\xrightarrow{k \to \infty} V\left(z\right).\]
+Por otro lado, como $\displaystyle P $ es positivamente invariante, $\displaystyle \varphi\left(t; \overline{x}\right)\in P $, $\displaystyle \forall t \geq 0 $. Definimos 
+\[h\left(t\right):=V\left(\varphi\left(t; \overline{x}\right)\right) .\]
+Entonces, 
+\[h'\left(t\right)=\nabla V\left(f\left(t; \overline{x}\right)\right) \cdot f\left(\varphi\left(t; \overline{x}\right)\right)\leq 0, \; \forall t > 0 .\]
+Así, $\displaystyle h $ es una función decreciente y como $\displaystyle h\left(t_{k}\right)\to V\left(z\right) $, debe ser que $\displaystyle h\left(t\right)\to V\left(z\right) $ si $\displaystyle t \to \infty $. 
+Elegimos $\displaystyle \tau\in \left(\beta_{-}\left(z\right), \beta_{+}\left(z\right)\right) $, entonces
+\[\tau\in\left(\beta_{-}\left(\varphi\left(t_{k}; \overline{x}\right)\right), \beta_{+}\left(\varphi\left(t_{k};\overline{x}\right)\right)\right) .\]
+Así, nos queda que para todo $\displaystyle \tau\in \left(\beta_{-}\left(z\right), \beta_{+}\left(z\right)\right) $,
+\[
+\begin{split}
+	V\left(\varphi\left(\tau; z\right)\right)= &V\left(\varphi\left(\tau; \lim_{k \to \infty}\varphi\left(t_{k};\overline{x}\right)\right)\right) = \lim_{k \to \infty}V\left(\varphi\left(\tau; \varphi\left(t_{k}; \overline{x}\right)\right)\right)\\
+	= & \lim_{k \to \infty}V\left(\varphi\left(t_{k}+\tau; \overline{x}\right)\right)
+=\lim_{k \to \infty}h\left(t_{k}+\tau\right) = V\left(z\right).
+\end{split}
+\]
+Derivando con respecto a $\displaystyle \tau $ se tiene que
+\[\nabla V\left(\varphi\left(\tau; z\right)\right) \cdot f\left(\varphi\left(\tau; z\right)\right)=0 .\]
+Evaluando en $\displaystyle \tau = 0 $, 
+\[0 = \nabla V\left(\varphi\left(0; z\right)\right) \cdot f\left(\varphi\left(0; z\right)\right)=\nabla V\left(z\right) \cdot f\left(z\right) .\]
+\end{proof}
+\begin{definition}[Cuenca de atracción]
+Dado $\displaystyle \overline{x} $ punto de equilibrio asintóticamente estable de un sistema autónomo $\displaystyle x' = f\left(x\right) $, se define la \textbf{cuenca de atracción de} $\displaystyle \overline{x} $ como 
+\[\mathcal{B}_{ \overline{x}} := \left\{ z \in \Omega \; : \; \varphi\left(t; z\right)\xrightarrow{t \to \infty}\overline{x}\right\}  .\]
+\end{definition}
+\begin{observation}
+Por definición de estabilidad asintótica es trivial que $\displaystyle \mathcal{B}_{\overline{x}}\neq \emptyset $. 
+\end{observation}
+\begin{lema}
+La cuenca de atracción de un punto de equilibrio asintóticamente estable es abierta e invariante.
+\end{lema}
+\begin{proof}
+En primer lugar veamos que es invariante, esto es, si $\displaystyle z \in \mathcal{B}_{ \overline{x}} $, entonces $\displaystyle \varphi\left(\tau; z\right)\in \mathcal{B}_{\overline{x}} $, $\displaystyle \forall \tau\in \left(\beta_{-}, \beta_{+}\right) $. 
+Tenemos que $\displaystyle \varphi\left(t; \varphi\left(\tau; z\right)\right)=\varphi\left(\tau+t; z\right)\to \overline{x} $. \\
+Veamos ahora que es abierto. 
+% terminar en casa
+\end{proof}
+\begin{theorem}[Principio de invarianza de la Salle]
+Dado $\displaystyle \overline{x}\in \Omega  $ punto de equilibrio de $\displaystyle x' = f\left(x\right) $. Sea $\displaystyle K\subset \Omega  $ compacto positivamente invariante tal que $\displaystyle \overline{x}\in \Int\left(K\right) $. Supongamos que existe $\displaystyle V \in \mathcal{C}^{1}\left(\Omega, \R\right) $ tal que 
+\begin{itemize}
+\item $\displaystyle V\left(\overline{x}\right)=0 $.
+\item $\displaystyle V\left(x\right)>0 $, $\displaystyle \forall x \in K\backslash \left\{ \overline{x}\right\}  $.
+\item $\displaystyle \nabla V\left(x\right) \cdot f\left(x\right)\leq 0 $, $\displaystyle \forall x \in K $. 
+\end{itemize}
+Si el conjunto $\displaystyle \left\{ \nabla V \cdot f=0\right\} \backslash \left\{ \overline{x}\right\}  $ no contiene ninguna órbita del sistema, entonces $\displaystyle \overline{x} $ es asintóticamente estable y $\displaystyle K\subset \mathcal{B}_{\overline{x}} $.
+\end{theorem}
+\begin{proof}
+Sabemos, por el teorema de estabilidad de Lyapunov, que $\displaystyle \overline{x} $ es una solución estable del sistema. Además, como $\displaystyle \overline{x}\in K $ compacto positivamente invariante, se tiene que $\displaystyle \varphi\left(t; \overline{x}\right)\in K $, $\displaystyle \forall t \in [0, \beta_{+}) $. Así, se sigue que $\displaystyle \beta_{+}=\infty $. Vamos a ver que $\displaystyle K\subset \mathcal{B}_{ \overline{x}} $, es decir, que dado $\displaystyle z \in K $, $\displaystyle \varphi\left(t; z\right)\to \overline{x} $. 
+Supongamos que no es cierto, es decir, existe $\displaystyle z \in K $ tal que $\displaystyle \varphi\left(t; z\right) $ no converge a $\displaystyle \overline{x} $. Así, tenemos que $\displaystyle \omega_{+}\left(z\right)\neq \left\{ \overline{x}\right\}  $ y es no vacío. 
+Por tanto, existe $\displaystyle z_{\infty}\in \omega_{+}\left(z\right)\backslash \left\{ \overline{x}\right\} \subset K $. Además, $\displaystyle V\left(z_{\infty}\right) > 0 $. Además, tal y como vimos en la demostración de la proposición, 
+\[V\left(\varphi\left(t; z\right)\right)\xrightarrow{t \to \infty} V\left(z_{\infty}\right) .\]
+Por tanto, 
+\[V\left(y\right)=V\left(z_{\infty}\right), \; \forall y \in \omega_{+}\left(z\right) .\]
+Como $\displaystyle z_{\infty}\in\omega_{+}\left(z\right) $ y por ser $\displaystyle \omega_{+}\left(z\right) $ invariante, se sigue que $\displaystyle \gamma_{z_{0}}\subset \omega_{+}\left(z\right) \subset \left\{ \nabla V \cdot f = 0\right\}$. También tenemos que $\displaystyle \gamma_{z_{\infty}}\cap \left\{ \overline{x}\right\} = \emptyset $. Así, se concluye que $\displaystyle \gamma_{z_{\infty}}\subset \left\{ \nabla V \cdot f = 0\right\} \backslash \left\{ \overline{x}\right\}  $. 
+Por hipótesis, esto es un contradicción, por lo que debe ser que el punto es asintóticamente estable. 
+\end{proof}
+\begin{colorary}
+Dado $\displaystyle \overline{x}\in \Omega  $ punto de equilibrio de $\displaystyle x' = f\left(x\right) $. Sea $\displaystyle U\subset \Omega  $ abierto tal que $\displaystyle \overline{x}\in U $. Supongamos que existe $\displaystyle V \in \mathcal{C}^{1}\left(\Omega, \R\right) $ tal que 
+\begin{itemize}
+\item $\displaystyle V\left(\overline{x}\right)=0 $.
+\item $\displaystyle V\left(x\right) > 0 $, $\displaystyle \forall x \in U \backslash \left\{ \overline{x}\right\}  $.
+\item $\displaystyle \nabla V\left(x\right) \cdot f\left(x\right) \leq 0 $, $\displaystyle \forall x \in U $. 
+\end{itemize}
+Si el conjunto $\displaystyle \left\{ \nabla V \cdot f = 0\right\} \backslash \left\{ \overline{x}\right\}  $ no contiene ninguna órbita del sistema, entonces $\displaystyle \overline{x} $ es asintóticamente estable.
+\end{colorary}
+\begin{proof}
+Vamos a construir un compacto positivamente invariante $\displaystyle K $ al que aplicar el teorema anterior. Tomamos una bola $\displaystyle \overline{B}_{r}\left(\overline{x}\right)\subset U $ y sea $\displaystyle m = \min_{\partial B_{r}\left(\overline{x}\right)}V $. 
+Elegimos 
+\[ K = \left\{ x \in \overline{B}_{r}\left(\overline{x}\right)\; : \; V\left(x\right)\leq \frac{m}{2}\right\}  ,\]
+que es compacto, positivamente invariante y además $\displaystyle \overline{x}\in \Int\left(K\right) $. 
+% demostrar por qué es positivamente invariante, tiene que ver con que la función pasa de valer m/2 a valer m, y al mismo tiempo es decreciente!
+Por el teorema anterior tenemos que $\displaystyle \overline{x} $ es asintóticamente estable y $\displaystyle K\subset \mathcal{B}_{ \overline{x}} $. 
+\end{proof}
+\begin{eg}
+Consideremos el sistema 
+\[
+\begin{cases}
+x' = -x\left(x+1\right)\left(x+2\right)+y^{2} \\
+y' = -xy
+\end{cases}
+.\]
+Los puntos de equilibrio son $\displaystyle \left(0,0\right) $, $\displaystyle \left(-1,0\right) $ y $\displaystyle \left(-2,0\right) $. Intentamos calcular la estabilidad primero por linealización:
+\[Df\left(0,0\right)=\begin{pmatrix} -2 & 0 \\ 0 & 0 \end{pmatrix} .\]
+No obtenemos información por linealización. Intentamos usar Lyapunov con la función $\displaystyle V\left(x,y\right)=\frac{x^{2}+y^{2}}{2} $. Tenemos que 
+\[\nabla V \cdot f = -x^{2}\left(x+1\right)\left(x+2\right) \leq 0 ,\]
+en el entorno $\displaystyle B_{r}\left(0\right) $ para $\displaystyle r < 1 $. Así, podemos afirmar estabilidad pero no estabilidad asintótica. Aplicamos el corolario anterior. Cogemos $\displaystyle U = B_{r} $ con $\displaystyle r \in \left(0,1\right) $, y tenemos que 
+\[ \left\{ \nabla V \cdot f = 0\right\} = \left\{ x = 0\right\} \cup \left\{ x = -1\right\} \cup \left\{ x = -2\right\}  .\]
+Así,  
+\[\left(\left\{ \nabla V \cdot f = 0\right\} \cap U\right) \backslash \left\{ \left(0,0\right)\right\} = \left\{ \left(0,y\right) \; : \; 0 < \left|y\right|<r\right\}  .\]
+Podemos ver que $\displaystyle f\left(0,y\right)=\left(y^{2}, 0\right) $, y se puede argumentar que en el conjunto que hemos visto no hay órbitas contenidas. 
+% completar con foto
+Por el corolario, tenemos que es asintóticamente estable. 
+% se puede ver que las bolas son positivamente invariantes y que por tanto se puede utilizar el teorema
+\end{eg}
 

@@ -372,4 +372,169 @@ Sean $\displaystyle X $ e $\displaystyle Y $ dos espacios topológicos. Son equi
 \item $\displaystyle X \times Y $ es conexo por caminos.
 \end{enumerate}
 \end{prop}
+\begin{proof}
+Demostramos ambas implicaciones. 
+\begin{description}
+\item[(1) $\displaystyle \Rightarrow $ (2)] Sean $\displaystyle \left(x_{1}, y_{1}\right), \left(y_{2}, y_{2}\right)\in X \times Y $. Como $\displaystyle X $ es conexo por caminos existe un camino $\displaystyle \alpha  $ en $\displaystyle X $ que une $\displaystyle x_{1} $ con $\displaystyle x_{2} $. Análogamente, existe una camino $\displaystyle \beta  $ en $\displaystyle Y $ que une $\displaystyle y_{1} $ con $\displaystyle y_{2} $. Consideramos 
+	\[\left(\alpha, \beta \right): \left[0,1\right] \to X \times Y : t \to \left(\alpha\left(t\right), \beta\left(t\right)\right) ,\]
+	y vemos que es un camino en $\displaystyle X \times Y $ que une $\displaystyle \left(x_{1}, y_{1}\right) $ con $\displaystyle \left(x_{2}, y_{2}\right) $. 
+\item[(2) $\displaystyle \Rightarrow $ (1)] Es una consecuencia directa de que las proyecciones son continuas y sobreyectivas, y de que la imagen por una aplicación continua de un espacio conexo por caminos es conexa por caminos.
+\end{description}
+\end{proof}
+\section{Componentes conexas por caminos y conexión local por caminos}
+\subsection{Conceptos fundamentales}
+\begin{definition}[Componente conexa por caminos]
+Una \textbf{componente conexa por caminos} de un espacio topológico $\displaystyle X $ es un subconjunto conexo por caminos maximal.
+\end{definition}
+\begin{notation}
+Para cada $\displaystyle x \in X $ la componente conexa por caminos de $\displaystyle x $, que denotaremos por $\displaystyle C^{c}\left(x\right) $, es la componente conexa por caminos de $\displaystyle X $ que contiene al punto $\displaystyle x $.
+\end{notation}
+\begin{prop}
+Dado $\displaystyle x \in X $ se tiene que 
+\[C^{c}\left(x\right)=\bigcup_{A\subset X, A \text{cpc}, x \in A}A .\]
+\end{prop}
+\begin{proof}
+Por el teorema del pivote para conexos por caminos, está claro que la unión de la proposición es conexa por caminos y que contiene a $\displaystyle x $. La maximalidad es clara. En efecto, si $\displaystyle B $ es conexo por caminos y $\displaystyle x \in B $, se tiene trivialmente que $\displaystyle B $ está contenido en la unión de la proposición. 
+\end{proof}
+\begin{observation}
+Las componentes conexas por caminos forman una partición de $\displaystyle X $ más fina que la de las componentes conexas,
+\[X = \bigsqcup_{x \in X}C^{c}\left(x\right) .\]
+Además, dados $\displaystyle x,x' \in X $ se cumple una de las dos siguentes propiedades: 
+\begin{enumerate}
+\item $\displaystyle C^{c}\left(x\right)=C^{c}\left(x'\right) $ cuando $\displaystyle x $ y $\displaystyle x' $ se pueden unir por un camino en $\displaystyle X $.
+\item $\displaystyle C^{c}\left(x\right)\cap C^{c}\left(x'\right)= \emptyset $ si no hay ningún camino en $\displaystyle X $ que una a $\displaystyle x $ con $\displaystyle x' $.
+\end{enumerate}
+\end{observation}
+El hecho de que esta partición sea más fina que la dada por las componentes conexas se debe a que hay espacios conexos que no son conexos por caminos. Recordemos que $\displaystyle \overline{\Gamma }=J \cup \Gamma $, la clausura del seno del topólogo, es conexa pero no conexa por caminos. De hecho tiene exactamente dos componentes conexas por caminos: $\displaystyle J $ y $\displaystyle \Gamma $. Este mismo ejemplo muestra que las componentes conexas por caminos no son cerradas. 
+\begin{eg}
+Si consideramos 
+\[\overline{\Gamma}\backslash \left\{ \left(0,q\right) \; : \; -1\leq q \leq 1, \; q \in \Q\right\}  ,\]
+tenemos un espacio conexo puesto que $\displaystyle \Gamma $ es conexo y está contenido en $\displaystyle \Gamma $. Además, tiene una cantidad infinita no numerable de componentes conexas por caminos, que son $\displaystyle \Gamma $ y cada uno de los puntos en $\displaystyle J $ cuya segunda coordenada es irracional.
+\end{eg}
+\subsection{Conexión local por caminos}
+\begin{definition}[Conjunto localmente cerrado por caminos]
+Un espacio topológico $\displaystyle X $ es \textbf{localmente conexo por caminos} si para todo punto $\displaystyle x \in X $ existe una base de entornos abiertos que son conexos por caminos.
+\end{definition}
+\begin{prop}
+$\displaystyle X $ es localmente conexo por caminos si y sólo si para cada abierto $\displaystyle U\subset X $ sus componentes conexas por caminos son abiertas.
+\end{prop}
+\begin{proof}
+Demostramos ambas implicaciones.
+\begin{description}
+\item[($\displaystyle \Rightarrow $)] Supongamos que $\displaystyle X $ es localmente conexo por caminos y $\displaystyle U\subset X $ un abierto. Supongamos que $\displaystyle A $ es una componente conexa por caminos de $\displaystyle U $ y tomemos $\displaystyle z \in A $. Como $\displaystyle U $ es entorno abierto de $\displaystyle z  $ en $\displaystyle X $, por ser localmente conexo por caminos sabemos que $\displaystyle z $ tiene una base de entornos abiertos conexos por caminos. 
+	Tomemos uno de ellos $\displaystyle \Omega^{z} $ de modo que $\displaystyle z \in \Omega^{z}\subset U $. Como quiera que $\displaystyle \Omega^{z}\cup A \subset U $ es conexo por caminos, por la maximalidad de $\displaystyle A $ se sigue que $\displaystyle \Omega^{z}\cap A = A $, por lo que $\displaystyle z \in \Omega^{z}\subset A $, que muestra que $\displaystyle A $ es entorno de $\displaystyle z $. 
+	Así, hemos visto que $\displaystyle A $ es abierto por ser entorno de todos sus puntos. 
+\item[($\displaystyle \Leftarrow $)] Recíprocamente, basta considerar para cada $\displaystyle x \in X $ la familia
+	\[\mathcal{B}^{x}= \left\{ C^{c}_{U}\left(x\right) \; : \; \forall U \; \text{entorno abierto de }x\right\}  ,\]
+	con $\displaystyle C^{c}_{U}\left(x\right) $ la componente conexa por caminos de $\displaystyle x $ en $\displaystyle U $. En efecto, si $\displaystyle \Omega  $ es entorno abierto de $\displaystyle x $, entonces $\displaystyle x \in C^{c}_{\Omega }\left(x\right)\subset \Omega  $. 
+\end{description}
+\end{proof}
+\begin{prop}
+$\displaystyle X $ es localmente conexo por caminos si y sólo si todo punto $\displaystyle x \in X $ tiene una base de entornos conexos por caminos.
+\end{prop}
+\begin{proof}
+La primera implicación se sigue directamente de la definición, por lo que demostramos únicamente la segunda implicación. Vamos a ver que para todo $\displaystyle U\subset X $ abierto se tiene que sus compoenentes conexas por caminos son abiertas. Sea $\displaystyle x \in U $ y $\displaystyle C^{c}_{U}\left(x\right) $ su componente conexa por caminos en $\displaystyle U $. 
+Por hipótesis tenemos que $\displaystyle x $ tiene un entorno $\displaystyle \Delta \subset U $ que es conexo por caminos. Por el mismo argumento que en la primera parte de la demostración de la proposición anterior, se tiene que $\displaystyle x \in \Delta \subset C^{c}_{U}\left(x\right) $. 
+Esto muestra que $\displaystyle C^{c}_{U}\left(x\right) $ es abierto por ser entorno de todos sus puntos.
+\end{proof}
+\subsection{Comportamiento bajo construcciones}
+La propiedad de ser conexo por caminos no es hereditaria. Por ejemplo, $\displaystyle \R $ con la topología usual es localmente conexo por caminos pero $\displaystyle \Q\subset \R $ no lo es. En efecto, todo entorno $\displaystyle W $ de $\displaystyle q \in \Q $ contiene $\displaystyle \left(q-\epsilon, q + \epsilon \right)\cap \Q $ para algún $\displaystyle \epsilon > 0 $. Para $\displaystyle \left|x-q\right|<\epsilon  $ se tiene que 
+\[W = \left(W\cap \left(-\infty, x\right)\right)\cup \left(W \cap \left(x, \infty\right)\right) ,\]
+es una partición de $\displaystyle W $ en dos abiertos propios disjuntos.\\
 
+La propiedad de ser localmente conexo por caminos pasa al cociente. En efecto, de manera análoga a como se hizo en el caso de la conexión local tenemos:
+\begin{prop}
+Sea $\displaystyle f : X \to Y $ una identificación. Si $\displaystyle X $ es localmente conexo por caminos, el espacio $\displaystyle Y $ también lo es.
+\end{prop}
+\begin{proof}
+Sea $\displaystyle V \subset Y $ abierto, vamos a ver que sus componentes conexas son conexas. Sae $\displaystyle C\subset V $ una componente conexa por caminos de $\displaystyle V $. Tenemos que $\displaystyle C $ es abierto en $\displaystyle V $ si y sólo si lo es en $\displaystyle Y $. Como $\displaystyle f $ es identificación tendremos que $\displaystyle C $ es abierto en $\displaystyle Y $ si y sólo si $\displaystyle f^{-1}\left(C\right) $ es abierto en $\displaystyle X $. Tomemos $\displaystyle x \in f^{-1}\left(C\right)\subset f^{-1}\left(V\right) $. 
+Como $\displaystyle f^{-1}\left(V\right) $ es abierto en $\displaystyle X $ y $\displaystyle X $ es localmente conexo por caminos, existe un entorno abierto y conexo por caminos $\displaystyle U^{x} $ tal que $\displaystyle x \in U^{x}\subset f^{-1}\left(V\right) $. Así, sabemos que $\displaystyle f\left(U^{x}\right)\subset V $ es conexo por caminos. 
+Como $\displaystyle f\left(U^{x}\right)\cap C\neq \emptyset $ y por maximalidad de las componentes conexas por caminos, se tiene que $\displaystyle f\left(U^{x}\right)\subset C $ y por tanto $\displaystyle U^{x}\subset f^{-1}\left(C\right) $. Así, $\displaystyle f^{-1}\left(C\right) $ es entorno de todos sus puntos por lo que es abierto. Por ser $\displaystyle f $ una identificación necesariamente debe ser que $\displaystyle C $ es abierto en $\displaystyle Y $. 
+\end{proof}
+\begin{eg}
+La imagen por una aplicación continua de un espacio localmente conexo puede no ser localmente conexa. En efecto, consideremos $\displaystyle \Q $ y la aplicación identidad
+\[id : \left(\Q, \mathcal{T}_{\text{dis}}\right)\to \left(\Q, \mathcal{T}_{u}|_{\Q}\right) .\]
+Esta aplicación es continua y sobreyectiva. Además, $\displaystyle \left(\Q, \mathcal{T}_{\text{dis}}\right) $ es localmente conexo. Sin embargo, sabemos que $\displaystyle \Q $ como subespacio de la recta usual no es localmente conexa por caminos. 
+\end{eg}
+\begin{observation}
+El ejemplo anterior muestra también que la imagen por una aplicación continua por un espacio localmente conexo no es necesariamente un espacio localmente conexo.
+\end{observation}
+\begin{prop}
+Sean $\displaystyle X $ e $\displaystyle Y $ espacios topológicos. Son equivalentes:
+\begin{enumerate}
+\item $\displaystyle X $ e $\displaystyle Y $ son localmente conexos por caminos.
+\item $\displaystyle X \times Y $ es localmente conexo por caminos.
+\end{enumerate}
+\end{prop}
+\begin{proof}
+Demostramos ambas implicaciones.
+\begin{description}
+\item[(1) $\displaystyle \Rightarrow $ (2)] Dado $\displaystyle \left(x_{0}, y_{0}\right)\in X \times Y $, podemos considerar una base de entornos abiertos conexos por caminos de $\displaystyle x_{0}\in X $ y una del mismo tipo para $\displaystyle y_{0} $ en $\displaystyle Y $. Por lo visto en un teorema anterior el producto de dos conexos por caminos es conexo por caminos, y como se puede formar una base de entornos abiertos de $\displaystyle \left(x_{0}, y_{0}\right) $ en $\displaystyle X \times Y $ haciendo todos los productos entre un conjunto de una base de entornos abiertos de $\displaystyle x_{0} $ y uno de una base de entornos abiertos de $\displaystyle y_{0} $, 
+	concluimos que cada punto de $\displaystyle X \times Y $ tiene una base de entornos abiertos conexos por caminos. 
+\item[(2) $\displaystyle \Rightarrow $ (1)] Para verlo basta ver que las proyecciones son identificaciones y aplicar una proposición anterior.
+\end{description}
+\end{proof}
+La suma finita de espacios localmente conexos por caminos es localmente conexa por caminos. Es consecuencia de que, localmente, la suma $\displaystyle X_{1} + \cdots + X_{r} $ es como cada uno de los espacios.
+\section{Relaciones entre los distintos tipos de conexión}
+\begin{prop}
+Si $\displaystyle X $ es un espacio topológico conexo y localmente conexo por caminos, entonces $\displaystyle X $ es conexo por caminos.
+\end{prop}
+\begin{proof}
+Tomemos $\displaystyle p \in X $ y definimos
+\[A = \left\{ x \in X\; : \; x \; \text{se puede unir por un camino con }p\right\}  .\]
+\begin{itemize}
+\item Tenemos que $\displaystyle A \neq \emptyset $ puesto que $\displaystyle p \in A $. 
+\item $\displaystyle A $ es abierto. En efecto, si $\displaystyle z\in A $, por ser $\displaystyle X $ localmente conexo por caminos existe un entorno abierto $\displaystyle U^{z} $ conexo por caminos del punto $\displaystyle z $. Es inmediato ver que $\displaystyle U^{z}\subset A $. 
+\item $\displaystyle A $ es cerrado. Veamos que en efecto, $\displaystyle X \backslash A $ es abierto. Si $\displaystyle z \not\in A $, podemos tomar $\displaystyle U^{z} $ un entorno abierto conexo por caminos. Observamos que ninguno de los puntos $\displaystyle x \in U^{z} $ se puede unir por un camino con $\displaystyle p $. 
+\end{itemize}
+Como $\displaystyle A\neq \emptyset $ es abierto y cerrado, por ser $\displaystyle X $ conexo debe ser que $\displaystyle A = X $.
+\end{proof}
+\begin{colorary}
+Un abierto conexo de $\displaystyle \left(\R^{n}, \mathcal{T}_{u}\right) $ es conexo por caminos. 
+\end{colorary}
+\begin{observation}
+Se puede ver que un abierto conexo de $\displaystyle \R^{n} $ es conexo por poligonales. La demostración es exactamente como la de la proposición anterior, porque cada punto de $\displaystyle \R^{n} $ tiene una base de entornos abiertos que son localmente conexos por poligonales.
+\end{observation}
+Recordamos que ya hemos visto las siguientes relaciones:
+\begin{enumerate}
+\item Conexo por caminos $\displaystyle \Rightarrow  $ conexo.
+\item Localmente conexo por caminos $\displaystyle \Rightarrow $ localmente conexo.
+\item Conexo y localmente conexo por caminos $\displaystyle \Rightarrow $ conexo por caminos.
+\end{enumerate}
+\begin{eg}
+Un espacio conexo no es necesariamente conexo por caminos. Ya vimos que un ejemplo era el seno del topólogo.
+\end{eg}
+\begin{eg}
+La unión de dos copias disjuntas del seno del topólogo es un ejemplo de espacio que no es conexo, no es localmente conexo y por tanto no es conexo por caminos ni localmente conexo por caminos.
+\end{eg}
+\begin{eg}
+	Tenemos espacios que son conexos por caminos pero no localmente conexos. Sea el siguiente \textit{peine}
+	\[X = \left\{ 0\right\} \times \left[0,1\right] \cup \left[0,1\right] \times \left\{ 0\right\} \cup \bigcup_{k \in \N} \left\{ \frac{1}{k}\right\} \times \left[0,1\right]  .\]
+	Claramente es conexo por caminos. No es localmente conexo puesto que ningún punto de $\displaystyle \left\{ 0\right\} \times (0,1] $ tiene un entorno conexo.
+\end{eg}
+\begin{eg}
+Un espacio puede ser localmente conexo por caminos pero no conexo. En efecto, basta con considerar el espacio $\displaystyle \left(X, \mathcal{T}_{\text{dis}}\right) $ con $\displaystyle \left|X\right|\geq 2 $.
+\end{eg}
+\begin{eg}
+Vamos a ver un ejemplo de un espacio conexo y localmente conexo, pero ni conexo por caminos ni localmente conexo por caminos. Consideremos $\displaystyle \left(\R, \mathcal{T}_{CN}\right) $. 
+\begin{itemize}
+\item Claramente es conexo puesto que ningún par de abiertos no vacíos tienen intersección vacía.
+\item Veamos que no es conexo por caminos. Consideremos un camino $\displaystyle \alpha:\left[0,1\right] \to \left(\R, \mathcal{T}_{CN}\right) $. Como $\displaystyle \alpha  $ es continua debe ser que $\displaystyle A:=\alpha\left(\left[0,1\right] \right) $ es compacto y conexo.
+	\begin{enumerate}
+	\item Que $\displaystyle A $ sea compacto nos dice que debe ser un conjunto finito (por un ejercicio de la hoja 6A). 
+	\item Que sea conexo nos dice además que es un sólo punto.
+	\end{enumerate}
+	De esta forma, las componentes conexas por caminos de este espacio son los puntos. 
+\item Claramente no puede ser localmente conexo por caminos. 
+\item Sí es localmente conexo puesto que los abiertos no vacíos son conexos. Basta recordar que dos abiertos no vacíos en este espacio siempre tienen intersección no vacía. 
+\end{itemize}
+\end{eg}
+\begin{eg}
+Veamos un espacio conexo, localmente conexo, conexo por caminos pero no localmente conexo por caminos. Bast tomar el cono sobre $\displaystyle \left(\R, \mathcal{T}_{CN}\right) $. Recordamos que dado un espacio topológico $\displaystyle X $, el cono sobre él es
+\[C\left(X\right) = X \times \left[0,1\right] \backslash \sim ,\]
+donde $\displaystyle \left(x,1\right)\sim\left(x',1\right) $, $\displaystyle \forall x,x'\in X $. La clave es que podemos unir dos puntos cualesquiera de este cono por un camino que pasa por el vértice del mismo.
+\end{eg}
+\begin{eg}
+Tomando dos copias disjuntas de $\displaystyle \left(\R, \mathcal{T}_{CN}\right) $ obtenemos un ejemplo de espacio que no es conexo, ni conexo por caminos, ni localmente conexo por caminos. Pero sí es localmente conexo.
+\end{eg}
+% poner imagen resumen

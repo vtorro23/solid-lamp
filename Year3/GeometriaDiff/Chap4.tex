@@ -151,4 +151,201 @@ Las dos que acabamos de ver son isométricas, no son congruentes, comparten la m
 Por tanto, las direcciones principales, las direcciones asintóticas, las líneas de curvatura y las líneas asintóticas no son intrínsecas, sino extrínsecas. 
 % poner esto último como teorema
 \end{eg}
+% 25/11/26
+\section{Aplicaciones conformes e isoareales}
+\begin{definition}[Isoarial]
+Se dice que $\displaystyle F : S_{1}\to S_{2} $ es \textbf{isoareal} si $\displaystyle \forall R\subset S $ región compacta pequeña, $\displaystyle A\left(F\left(R\right)\right)=A\left(R\right) $. 
+\end{definition}
+\begin{prop}
+	Si $\displaystyle \textbf{x} \left(u,v\right) $ es una parametrización de $\displaystyle S_{1} $ y $\displaystyle \textbf{y} \left(u,v\right)=\left(F\circ \textbf{x} \right)\left(u,v\right) $ parametrización de $\displaystyle S_{2} $ (con las mismas coordenadas). Entonces $\displaystyle F $ es isoareal si y sólo si $\displaystyle \det\left(I_{S_{1}}\right)=\det\left(I_{S_{2}}\right) $. 
+\end{prop}
+\begin{proof}
+Se tiene que 
+\[ \sqrt{E_{1}G_{1}-F^{2}_{1}} = \sqrt{E_{2}G_{2}-F_{2}^{2}} \iff dA_{1}=\det\left(I_{1}\right)du\; dv = \det\left(I_{2}\right)du \; dv = dA_{2} .\]
+Entonces, tenemos que 
+\[A\left(R\right)=\int \int _{D}\det\left(I_{1}\right) \; du \; dv = \int \int _{D}\det\left(I_{2}\right) \; du \; dv = A\left(F\left(R\right)\right) .\]
+El converso es cierto para casi todo punto. 
+\end{proof}
+\begin{observation}
+\begin{enumerate}
+\item $\displaystyle \| \textbf{y} _{u} \times \textbf{y} _{v}\| = \| \textbf{x} _{u}\times \textbf{x} _{v}\| \neq 0 $. Tenemos que 
+	\[ \textbf{y} _{u}=dF\left( \textbf{x} _{u}\right)=\left(F\circ \textbf{x} \right)_{u} \quad \text{y} \quad \textbf{y} _{v}=dF\left( \textbf{x} _{v}\right)=\left(F\circ \textbf{x} \right)_{v} .\]
+	Entonces, $\displaystyle \left\{ \textbf{y} _{u}, \textbf{y} _{v}\right\}  $ son linealmente independientes por lo que $\displaystyle dF $ es inyectiva y $\displaystyle F $ es difeomorfismo local.
+\end{enumerate}
+\end{observation}
+\begin{definition}[Difeomorfismo isoareal]
+Decimos que $\displaystyle F $ es \textbf{difeomorfismo isoareal} si $\displaystyle F $ es isoareal y es difeomorfismo. Es decir, el área de $\displaystyle F\left(R\right) $ coincide con el de $\displaystyle R $ en toda región $\displaystyle R $. 
+\end{definition}
+% poner ejemplo de la foto
+% foto del esquema de la pizarra
+
+% no fiarse mucho de estas definiciones porque se las está inventando en el momento
+\begin{definition}[Mapa]
+Un \textbf{mapa} es una parametrización $\displaystyle \textbf{x} : U \subset \R^{2} \to S $.
+\end{definition}
+\begin{definition}[Mapa perfecto]
+Un \textbf{mapa perfecto} es $\displaystyle \textbf{x} : U \subset \R^{2}\to S $ isometría donde la superficie es un plano. 
+% mirar imagen
+Es decir, 
+\[I_{S}=\begin{pmatrix} E & F \\ F & G \end{pmatrix}=\begin{pmatrix} 1 & 0 \\ 0 & 1 \end{pmatrix} .\]
+Así, $\displaystyle \| \textbf{x} _{u}\| = \| \textbf{x} _{v}\| = 1 $ y $\displaystyle \textbf{x} _{u}\perp \textbf{x} _{v} $. 
+\end{definition}
+\begin{observation}
+Si $\displaystyle \mathbb{S}^{2} $ no tiene un mapa perfecto, por qué? $\displaystyle \mathbb{S}^{2} $ no es localmente isométrica a $\displaystyle \R^{2} $, por qué?
+\end{observation}
+\begin{definition}[Mapa isoareal]
+Un mapa es \textbf{isoareal} si $\displaystyle \textbf{x} : U \to S $ es isoareal, es decir, $\displaystyle \sqrt{EG-F^{2}}=1 $, es decir, $\displaystyle \textbf{x}  $ preserva áreas. 
+\end{definition}
+% copiar ejemplo de la foto
+\begin{eg}
+\[\left(\varphi,z\right)\to \left(\sqrt{1-z^{2}}\cos \varphi, \sqrt{1-z^{2}}\sin \varphi, z\right) .\]
+Mapa de Pitas. 
+Paralelos con latitud $\displaystyle s $. 
+\end{eg}
+\subsection{Aplicaciones conformes}
+\begin{definition}[Aplicación conforme]
+Sea $\displaystyle L : V_{1} \to V_{2} $ una aplicación lineal con $\displaystyle \dim V_{1}=\dim V_{2} $ es \textbf{conforme} si preserva ángulos, esto es
+\[L\left(\vec{u}, \vec{v}\right)=\mathcal{L}\left(L\left(\vec{u}\right), L\left(\vec{v}\right)\right), \; \vec{u},\vec{v}\in V_{1} .\]
+\end{definition}
+\begin{prop}
+	Se tiene que $\displaystyle \psi $ es conforme si y sólo si $\displaystyle \psi = \lambda \tilde{\psi} $ con $\displaystyle \lambda > 0 $ y $\displaystyle \tilde{\psi} : V_{1}\to V_{2} $ es isometría. 
+\end{prop}
+\begin{proof}
+Sean $\displaystyle \vec{u}, \vec{v}\in V_{1} $ perpendiculares y unitarios. Entonces, $\displaystyle \psi\left(\vec{u}\right)\perp \psi\left(\vec{v}\right) $. Cogemos $\displaystyle \lambda_{1}= \|\psi\left(\vec{u}\right)\| $ y $\displaystyle \lambda_{2} = \|\psi\left(\vec{v}\right)\| $. Veamos que $\displaystyle \lambda_{1} = \lambda_{2} $. Tenemos que $\displaystyle \left(\vec{u} + \vec{v}\right)\perp \left(\vec{u}-\vec{v}\right) $. 
+Así, $\displaystyle \psi\left(\vec{u} + \vec{v}\right)\perp \psi\left(\vec{u} -\vec{v}\right) $. Así, 
+\[0 = \left\langle \psi\left(\vec{u}\right) + \psi\left(\vec{v}\right), \psi\left(\vec{u}\right)-\psi\left(\vec{v}\right) \right\rangle \Rightarrow \|\psi\left(\vec{u}\right)\|^{2} = \|\psi\left(\vec{v}\right)\|^{2} .\]
+Por tanto, $\displaystyle \lambda_{1}= \lambda_{2} $. Tomando $\displaystyle \mathcal{B}= \left\{ \vec{u}_{1}, \ldots, \vec{u}_{n}\right\}  $ base ortonormal, tenemos que $\displaystyle \left\{ \frac{\psi\left(\vec{u}_{1}\right)}{\lambda }, \ldots, \frac{\psi\left(\vec{u}_{n}\right)}{\lambda }\right\}  $ es base ortonormal. Así, $\displaystyle \tilde{\psi} = \frac{\psi}{\lambda } $ es isometría. 
+\end{proof}
+\begin{definition}[Aplicación conforme]
+Decimos $\displaystyle F : S_{1}\to S_{2} $ es \textbf{aplicación conforme} si $\displaystyle d _{p}F : T_{p}S_{1}\to T_{F\left(p\right)}S_{2} $ preserva ángulos para todo $\displaystyle p \in S $. Decimos que $\displaystyle F $ es \textbf{difeomorfismo conforme} si es difeomorfismo y conforme.
+\end{definition}
+\begin{prop}
+Si $\displaystyle \textbf{x} \left(u,v\right) $ es parametrización de $\displaystyle S_{1} $ e $\displaystyle \textbf{y} \left(u,v\right)=\left(F\circ \textbf{x} \right)\left(u,v\right) $ parametrización de $\displaystyle S_{2} $, en las mismas coordenadas, entonces $\displaystyle F $ es conforme si y sólo si $\displaystyle \exists\lambda\left(u,v\right)> 0 $ tal que 
+\[\begin{pmatrix} E_{2} & F_{2} \\ F_{2} & G_{2} \end{pmatrix}=\lambda^{2}\begin{pmatrix} E_{1} & F_{1} \\ F_{1} & G_{1} \end{pmatrix} .\]
+\end{prop}
+\begin{proof}
+	Si $\displaystyle d _{p}F = \lambda\tilde{\psi} $, entonces 
+	\[ \textbf{y} _{u} = \lambda \tilde{\psi}\left( \textbf{x} _{u}\right) \quad \text{y} \quad \textbf{y} _{v} = \lambda\tilde{\psi}\left( \textbf{x} _{v}\right) .\]
+	Entonces, 
+	\[I_{ \textbf{y} } = M_{\mathcal{B}_{ \textbf{y} }}I = \lambda^{2}M_{ } .\]
+	
+% terminar con la foto	
+\end{proof}
+
+\begin{notation}
+A $\displaystyle \lambda^{2} $ se le llama \textbf{factor conforme}. 
+\end{notation}
+\begin{definition}[Mapa conforme]
+Una \textbf{mapa conforme} es $\displaystyle \textbf{x} : U \subset \R^{2}\to S $ aplicación conforme, es decir 
+\[I_{S}=\begin{pmatrix}  E & F \\ F & G \end{pmatrix}=\lambda^{2}\begin{pmatrix} 1 & 0 \\ 0 & 1 \end{pmatrix} .\]
+\end{definition}
+% 26/11/26
+% ejemplo de Mapa de Mercator que está subido en el campus, que es conforme
+\begin{eg}[Proyección estereográfica]
+Consideremos la parametrización
+\[ \textbf{x} \left(u,v\right)=\left(\frac{2u}{1+u^{2}+v^{2}}, \frac{2v}{1+u^{2}+v^{2}}, \frac{-1+u^{2}+v^{2}}{1+u^{2}+v^{2}}\right) .\]
+Tenemos que 
+\[ \textbf{x} _{u} = \frac{2}{\left(1+u^{2}+v^{2}\right)^{2}}\begin{pmatrix} 1-u^{2}+v^{2} \\ -2uv\\ 2u \end{pmatrix}\quad \text{y} \quad \textbf{x} _{v}=\frac{2}{\left(1+u^{2}+v^{2}\right)^{2}}\begin{pmatrix} -2uv \\ 1+u^{2}-v^{2} \\ 2v \end{pmatrix} .\]
+Calculamos la primera forma fundamental, 
+\[E = \frac{4}{\left(1+u^{2}+v^{2}\right)^{2}}, \quad F = \frac{4}{\left(1+u^{2}+v^{2}\right)^{2}}=0, \quad G = \frac{4}{\left(1+u^{2}+v^{2}\right)^{2}} .\]
+Así, tenemos que 
+\[I= \begin{pmatrix} \frac{4}{\left(1+u^{2}+v^{2}\right)^{2}} & 0 \\ 0 & \frac{4}{\left(1+u^{2}+v^{2}\right)^{2}} \end{pmatrix} .\]
+Así, se trata de un mapa conforme. Una observación interesante es que 
+\[A = \int^{\infty}_{-\infty} \int^{\infty}_{-\infty} \frac{4}{\left(1+u^{2}+v^{2}\right)^{2}} \; du \; dv = 4\pi  .\]
+\end{eg}
+\section{Sistemas especiales de coordenadas}
+Recordamos que una parametrización $\displaystyle \textbf{x} \left(u,v\right): U \subset \R^{2}\to S $ son coordenadas:
+\begin{itemize}
+	\item Isométrica si $\displaystyle I = \begin{pmatrix} 1 & 0 \\ 0 & 1 \end{pmatrix} $. 
+	\item Conforme si $\displaystyle I = \lambda^{2}\begin{pmatrix} 1 & 0 \\ 0 & 1 \end{pmatrix} $. 
+	\item Isoareales si $\displaystyle \det\left(I\right)\equiv 1 $.
+	\item Orotogonales si $\displaystyle F = 0 $, $\displaystyle I = \begin{pmatrix} E & 0 \\ 0 & G \end{pmatrix} $ y las líneas coordenadas son perpendiculares.
+\end{itemize}
+% copiar otros datos que vienen en la foto
+\begin{theorem}
+En un entorno de de $\displaystyle p \in S $ existen coordenadas ortogonales.
+\end{theorem}
+\begin{proof}
+	Sea $\displaystyle S $ una superficie y sea $\displaystyle \textbf{x} \left(u,v\right) $ una parametrización cerca de $\displaystyle p \in S $ con $\displaystyle \textbf{x} \left(0,0\right)=p $. Tenemos que $\displaystyle I_{ \textbf{x} }=\begin{pmatrix} E & F \\ F & G \end{pmatrix} $. Buscamos $\displaystyle \left(u,v\right)=h\left(w,s\right) $ tal que $\displaystyle \textbf{x} = \textbf{y} \circ h^{-1} $, $\displaystyle h = \textbf{x} ^{-1}\circ \textbf{y} $ y
+	\[I_{ \textbf{y} }=\begin{pmatrix} E' & 0 \\ 0 & G' \end{pmatrix}=\left(Jh\right)^{t}\begin{pmatrix} E & F \\ F & G \end{pmatrix}\left(Jh\right) = M_{\mathcal{B}_{ \textbf{x} }\mathcal{B}sub \textbf{y} }^{t}
+M_{\mathcal{B}_{ \textbf{x} }}\left(I\right)M_{\mathcal{B}_{ \textbf{x} }\mathcal{B}_{ \textbf{y} }}.\]
+Tomamos dos campos $\displaystyle Y_{1}\perp Y_{2} $. Primero $\displaystyle Y_{1}=\left(1,0\right)_{\mathcal{B}_{ \textbf{x} }} $ y $\displaystyle Y_{2}=\left(a,b\right)_{\mathcal{B}_{ \textbf{x} }}\perp Y_{1} $,
+	\[\left(a,b\right)\begin{pmatrix} E & F \\ F & G \end{pmatrix}\begin{pmatrix}  1 \\ 0\end{pmatrix} = a E + bF = 0,\]
+por lo que tomamos $\displaystyle Y_{2}=\left(-F, E\right)_{\mathcal{B}_{ \textbf{x} }} $. Sea $\displaystyle \alpha_{\left(a,b\right)}\left(t\right)=\left(t + a, b\right) $ el flujo de $\displaystyle Y_{1} $ y $\displaystyle \beta_{\left(a,b\right)}\left(t\right)=\left(u_{\left(a,b\right)}\left(t\right), v_{\left(a,b\right)}\left(t\right)\right) $, con 
+\[
+\begin{cases}
+u' = -F\left(u\left(t\right), v\left(t\right)\right) \\
+v' = E\left(u\left(t\right), v\left(t\right)\right) \\ 
+\left(u\left(0\right), v\left(0\right)\right)=\left(a,b\right)
+\end{cases}
+.\]
+Para $\displaystyle \left(w,s\right)\in B_{\epsilon } $, 
+%completar con la foto de la pizarra
+\end{proof}
+% ejercicio de las hojas resuelto
+\section{Símbolos de Christoffel}
+Sea $\displaystyle S $ una superficie regular y $\displaystyle \textbf{x} \left(u,v\right) $ una parametrización. Consideremos la base $\displaystyle \mathcal{B}= \left\{ \textbf{x} _{u}, \textbf{x} _{v}, N\right\}  $ con $\displaystyle N = \frac{ \textbf{x} _{u} \times \textbf{x} _{v}}{\| \textbf{x} _{u} \times \textbf{x} _{v}\|} $.
+% los dos primeros elementos de la base son intrínsecos y el normal es extrínseco
+Podemos considerar
+\[
+\begin{cases}
+\textbf{x} _{uu} = \Gamma^{1}_{11} \textbf{x} _{u}+ \Gamma^{2}_{11} \textbf{x} _{v} + eN \\
+\textbf{x} _{uv} = \Gamma^{1}_{12} \textbf{x} _{u} + \Gamma^{2}_{12} \textbf{x} _{v} + fN \\
+\textbf{x} _{vv} = \Gamma^{1}_{22} \textbf{x} _{u} + \Gamma^{2}_{22} \textbf{x} _{v} +g N
+\end{cases}
+,\]
+con $\displaystyle e = \left\langle \textbf{x} _{uu}, N \right\rangle  $, $\displaystyle f = \left\langle \textbf{x} _{uv}, N \right\rangle  $ y $\displaystyle g = \left\langle \textbf{x} _{vv}, N \right\rangle  $. 
+\begin{definition}[Símbolos de Christoffel]
+Se llama \textbf{símbolos de Christoffel} a $\displaystyle \Gamma^{k}_{ij} $ de la expresión anterior. 
+\end{definition}
+\begin{observation}
+\begin{enumerate}
+\item $\displaystyle \Gamma^{k}_{ij}\left(u,v\right) $. 
+\item Nos permite calcular todas las derivadas. En efecto, 
+	\[ \textbf{x} _{uuv}=\left(\Gamma^{1}_{11} \textbf{x} _{u} + \Gamma^{2}_{11} \textbf{x} _{v} + eN\right)_{v} =  .\]
+% completar el ejemplo, basicamente es hacer la regla del producto para derivar y ya esta	
+\end{enumerate}
+\end{observation}
+\begin{theorem}
+$\displaystyle \Gamma^{k}_{ij} $ son intrínsecos. 
+\end{theorem}
+\begin{proof}
+Es sencillo comprobar que 
+\[\begin{pmatrix} E & F \\ F & G \end{pmatrix}\begin{pmatrix} \Gamma^{1}_{11} \\ \Gamma^{2}_{11} \end{pmatrix}=\begin{pmatrix} \left\langle \textbf{x}_{uu} , \textbf{x} _{u} \right\rangle \\ \left\langle \textbf{x} _{uu}, \textbf{x} _{v} \right\rangle  \end{pmatrix} = \begin{pmatrix} \frac{1}{2} \left(\left\langle \textbf{x} _{u}, \textbf{x} _{u} \right\rangle \right)_{u} \\ 
+\left(\left\langle \textbf{x} _{u}, \textbf{x} _{v} \right\rangle \right)_{u}-\frac{1}{2}\left(\left\langle \textbf{x} _{u}, \textbf{x} _{v} \right\rangle \right)_{v}\end{pmatrix}=\begin{pmatrix} \frac{1}{2}E_{u} \\ F_{u}-\frac{1}{2}E_{v} \end{pmatrix} .\]
+La demostración para el resto es análoga. 
+% comprobar con foto
+Análogamente obtenemos que 
+\[\begin{pmatrix} E & F \\ F & G \end{pmatrix}\begin{pmatrix} \Gamma^{1}_{12}\\ \Gamma^{2}_{12} \end{pmatrix}=\begin{pmatrix} \frac{1}{2}E_{v} \\ \frac{1}{2}G_{u} \end{pmatrix} .\]
+\[\begin{pmatrix} E & F \\ F & G \end{pmatrix}\begin{pmatrix} \Gamma^{1}_{22} \\ \Gamma^{2}_{22} \end{pmatrix}=\begin{pmatrix} F_{v}-\frac{1}{2}G_{u} \\ \frac{1}{2}G_{v} \end{pmatrix} .\]
+\[\begin{pmatrix} \Gamma^{1}_{11}\\ \Gamma^{2}_{11} \end{pmatrix}=\begin{pmatrix} E & F \\ F & G \end{pmatrix}^{-1}\begin{pmatrix} \frac{1}{2}E_{u} \\ F_{u}-\frac{1}{2}E_{v} \end{pmatrix} .\]
+\[\begin{pmatrix} \Gamma^{1}_{12} \\ \Gamma^{2}_{12} \end{pmatrix}=\begin{pmatrix} E & F \\ F & G \end{pmatrix}^{-1}\begin{pmatrix} \frac{1}{2}E_{v} \\ \frac{1}{2}G_{u} \end{pmatrix} .\]
+\[\begin{pmatrix} \Gamma^{1}_{22} \\ \Gamma^{2}_{22} \end{pmatrix}=\begin{pmatrix} E & F \\ F & G \end{pmatrix}^{-1}\begin{pmatrix} F_{v}-\frac{1}{2}G_{u} \\ G_{v} \end{pmatrix} .\]
+% poner el resto de fórmulas que están en la foto
+\end{proof}
+\begin{eg}
+Sea $\displaystyle a \in \left(0, \frac{\pi }{2}\right) $, consideremos la superficie de revolución generada por la curva
+\[\gamma\left(s\right)=\left(s \sin a, s \cos a\right)= \left(r\left(s\right), z\left(s\right)\right) .\]
+Tenemos entonces la parametrización
+\[ \textbf{x} \left(\varphi, s\right)=\left(s \sin a \cos \varphi, s \sin a \sin \varphi, s \cos a\right) .\]
+Nos queda entonces que 
+\[I = \begin{pmatrix} s ^{2}\sin ^{2}a & 0 \\ 0 & 1 \end{pmatrix} .\]
+Es isométrico al plano.
+% poner foto del ejemplo y completar
+% calcular los símbolos de Christoffel como en la imagen
+\end{eg}
+\section{Geodésica son intrínsecas}
+Dada una superficie $\displaystyle S $ y una curva $\displaystyle \alpha: I \to S $ con $\displaystyle v = \|\alpha'\| $. Tenemos que 
+\[\alpha'' = \frac{dv}{dt}\hat{t} + v^{2} \textbf{k} _{g}V + v^{2}\kappa_{n}N .\]
+Tenemos que $\displaystyle \alpha  $ es geodésica si y sólo si $\displaystyle \alpha'' = v^{2}\kappa_{n}N$ si y sólo si $\displaystyle \alpha'' | | N $ si y sólo si $\displaystyle \left\langle \alpha'', \textbf{x} _{u} \right\rangle = \left\langle \alpha'', \textbf{x} _{v} \right\rangle \equiv 0 $. 
+Tenemos que $\displaystyle \alpha\left(t\right)= \textbf{x} \left(u\left(t\right), v\left(t\right)\right) $. Tenemos que 
+\[ \alpha'\left(t\right)= \textbf{x} _{u}u' + \textbf{x} _{v}v' .\]
+Tenemos que 
+\[
+\begin{split}
+	\alpha'' = & \left( \textbf{x} _{uu}u' + \textbf{x} _{uv}v'\right)u' + \textbf{x} _{u}u'' + \left( \textbf{x} _{vu}u' + \textbf{x} _{vv}v'\right)v' + \textbf{x} _{v}v' \\
+	= &  u'' \textbf{x} _{u} + v'' \textbf{x} _{v}+ u'^{2} \textbf{x} _{uu} + 2u'v' \textbf{x} _{uv} + v'^{2} \textbf{x} _{vv}\\
+	= & u'' \textbf{x} _{u} + v'' \textbf{x} _{v} + u'^{2} \left(\Gamma^{1}_{11} \textbf{x} _{u} + \Gamma^{2}_{11} \textbf{x} _{v} + e N\right) + 2u'v'\left(\Gamma^{1}_{12} \textbf{x} _{u}+ \Gamma^{2}_{12} \textbf{x} _{v} + fN\right) + v'^{2}\left(\Gamma^{1}_{22} \textbf{x} _{u} + \Gamma^{2}_{22} \textbf{x} _{v} + gN\right) | | N.
+\end{split}
+\]
 

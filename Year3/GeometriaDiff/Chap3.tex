@@ -12,10 +12,10 @@ que es \textbf{el plano normal en la dirección} $\displaystyle \vec{v} $.
 La intersección $\displaystyle \Pi_{\vec{v}}\cap S $ es una curva regular, esto es, una curva de $\displaystyle p $.
 \end{lema}
 \begin{proof}
-Cambiando de coordenadas en $\displaystyle \R^{3} $ tomamos $\displaystyle p = \left(0,0,0\right) $ y $\displaystyle T_{p}S = \mathcal{L}\left(e_{1}, e_{2}\right) $ y $\displaystyle N_{p}=\left(0,0,1\right) $. Tomamos cartas tipo grafo $\displaystyle \textbf{x} \left(x,y\right)=\left(x,y,h\left(x,y\right)\right) $. De esta forma, 
+Cambiando de coordenadas en $\displaystyle \R^{3} $ tomamos $\displaystyle p = \left(0,0,0\right) $ y $\displaystyle T_{p}S = \mathcal{L}\left(\vec{e}_{1}, \vec{e}_{2}\right) $ y $\displaystyle N_{p}=\left(0,0,1\right) $. Tomamos cartas tipo grafo $\displaystyle \textbf{x} \left(x,y\right)=\left(x,y,h\left(x,y\right)\right) $. De esta forma, 
 \[N_{p}=\frac{\left(-h_{x}\left(0,0\right), -h_{y}\left(0,0\right), 1\right)}{\sqrt{1 + h_{x}^{2}+h_{y}^{2}}} .\]
 De esta forma $\displaystyle h_{x}\left(0,0\right)=h_{y}\left(0,0\right)=0 $. Por otro lado, $\displaystyle \vec{v}=\left(\cos \theta, \sin \theta, 0\right) $ con $\displaystyle \theta \in [0,2\pi] $ por lo que 
-\[\Pi_{\vec{v}}\cap S = \left\{\left(t \cos \theta, t \sin \theta, th\left(\cos \theta, \sin \theta \right)\right) \; : \; t \in \left(-\epsilon, \epsilon \right) \right\}  .\]
+\[\Pi_{\vec{v}}\cap S = \left\{\left(t \cos \theta, t \sin \theta, h\left(t\cos \theta, t\sin \theta \right)\right) \; : \; t \in \left(-\epsilon, \epsilon \right) \right\}  .\]
 \end{proof}
 \begin{definition}[Sección normal]
 A la curva $\displaystyle \Pi_{\vec{v}}\cap S $ se la llama \textbf{sección normal} de $\displaystyle S $ en la dirección $\displaystyle \vec{v} $.
@@ -44,6 +44,10 @@ Las secciones normales de un plano son rectas de forma que $\displaystyle \kappa
 \begin{observation}
 Dada una superficie regular $\displaystyle S $ y $\displaystyle p \in S $ podemos considerar la función 
 \[\kappa_{n}: \mathbb{S}\left(T_{p}S\right)\to \R : \vec{v} \to \kappa_{n}\left(\vec{v}\right)=\left\langle \alpha''\left(0\right), N_{p} \right\rangle  .\]
+Cogiendo una base ortonormal positiva $\displaystyle \left\{ \vec{e}_{1}, \vec{e}_{2}\right\}  $ en $\displaystyle T_{p}S $, tenemos que podemos escribir
+\[\vec{v} = \left(\cos \theta\right)\vec{e}_{1} + \left(\sin \theta\right)\vec{e}_{2}, \; \theta \in \left[0,2\pi \right]  .\]
+Así, la función curvatura normal también la podemos escribir
+\[\kappa_{n} : \left[0,2\pi \right] \to \R : \theta \to \kappa_{n}\left(\left(\cos\theta\right)\vec{e}_{1} + \left(\sin \theta \right)\vec{e}_{2}\right) .\]
 \end{observation}
 \begin{definition}[Aplicación de Gauss]
 Dada una superficie regular $\displaystyle S $, se define la \textbf{aplicación de Gauss} como
@@ -85,7 +89,7 @@ Podemos hacer algunas observaciones:
 \end{itemize}
 \end{observation}
 \begin{prop}
-La expresión matricial de la aplicación de Weingarten es 
+Dada una parametrización $\displaystyle \textbf{x} \left(u,v\right) $ de $\displaystyle S $, la expresión matricial de la aplicación de Weingarten es 
 \[M_{\mathcal{B}_{ \textbf{x} }}\left(\mathcal{W}\right) = \begin{pmatrix} a & b \\ c & d \end{pmatrix} ,\]
 con 
 \[
@@ -104,7 +108,7 @@ Si $\displaystyle \vec{v}\in \mathbb{S}\left(T_{p}S\right) $,
 \[\kappa_{n}\left(\vec{v}\right)=\left\langle \vec{v}, \mathcal{W}\left(\vec{v}\right) \right\rangle =\left\langle \vec{v}, - d _{p}N\left(\vec{v}\right) \right\rangle = \left\langle \alpha''\left(0\right), N \right\rangle   .\]
 \end{theorem}
 \begin{proof}
-Tenemos que $\displaystyle \kappa_{n}\left(\vec{v}\right)=\kappa_{\alpha }\left(0\right)=\left\langle \alpha''\left(0\right), N_{p} \right\rangle  $. Recordamos que
+Recordamos que
 \[N : S \to \mathbb{S}^{2} \quad \text{y} \quad \mathcal{W} = - dN : T_{p}S \to T_{N\left(p\right)}\mathbb{S}^{2} = T_{p}N .\]
 
 Tenemos que $\displaystyle \kappa_{n}\left(\vec{v}\right)=\left\langle \alpha''\left(0\right), N\left(p\right) \right\rangle  $. Como $\displaystyle \left\langle \alpha'\left(s\right), N\left(\alpha\left(s\right)\right) \right\rangle = 0 $ derivando obtenemos que
@@ -112,8 +116,8 @@ Tenemos que $\displaystyle \kappa_{n}\left(\vec{v}\right)=\left\langle \alpha''\
 De aquí se sigue que $\displaystyle \left\langle \alpha'', N \right\rangle =-\left\langle \alpha', \left(N\circ \alpha \right)' \right\rangle  $ por lo que en $\displaystyle s=0  $,
 \[\left\langle \alpha''\left(0\right), N\left(\alpha\left(0\right)\right) \right\rangle = \left\langle \alpha''\left(0\right), N\left(p\right) \right\rangle =-\left\langle \alpha'\left(0\right), \left(N\circ \alpha \right)'\left(0\right) \right\rangle =\left\langle \vec{v}, -dN\left(\vec{v}\right) \right\rangle =\left\langle \vec{v}, \mathcal{W}\left(\vec{v}\right) \right\rangle  .\]
 \end{proof}
-\begin{definition}
-Extendemos la definición $\displaystyle \kappa_{n}\left(\vec{v}\right):=\left\langle \vec{v},-dN\left(\vec{v}\right) \right\rangle  $, $\displaystyle \forall \vec{v}\in T_{p}S $.
+\begin{definition}[Curvatura normal]
+Se puede extender la definición de \textbf{curvatura normal} a $\displaystyle \kappa_{n}\left(\vec{v}\right):=\left\langle \vec{v},-dN\left(\vec{v}\right) \right\rangle  $, $\displaystyle \forall \vec{v}\in \mathbb{S}\left(T_{p}S\right) $.
 \end{definition}
 \begin{observation}[Curvatura para vectores no unitarios]
 Es sencillo ver que 
@@ -122,7 +126,7 @@ Así, para $\displaystyle \vec{w}\neq 0 $, $\displaystyle \kappa_{n}\left(\vec{w
 \end{observation}
 
 \begin{prop}
-Si $\displaystyle \alpha\left(t\right) $ es una curva regular $\displaystyle \alpha\left(0\right)=p $ y $\displaystyle \alpha'\left(0\right)=\vec{w} $ entonces, 
+Si $\displaystyle \alpha\left(t\right) $ es una curva regular p.p.a $\displaystyle \alpha\left(0\right)=p $ y $\displaystyle \alpha'\left(0\right)=\vec{w} $ entonces, 
 \[\kappa_{n}\left(\vec{w}\right) = \left\langle \alpha''\left(0\right), N_{p} \right\rangle =\left\langle \vec{w},-dN\left(\vec{w}\right) \right\rangle  .\]
 \end{prop}
 \begin{proof}
@@ -168,7 +172,7 @@ Dada una superficie regular $\displaystyle S $ y $\displaystyle p \in S $, llama
 \item Es sencillo ver que 
 	\[II\left(\vec{v}, \vec{w}\right)= II_{p}\left(\vec{v}, \vec{w}\right)=\left\langle \vec{v}, \mathcal{W}\left(\vec{w}\right) \right\rangle  .\]
 \item Dado que $\displaystyle \mathcal{W} $ es una aplicación lineal, se tiene que $\displaystyle II\left(\vec{v}, \vec{w}\right) $ es una forma bilineal y $\displaystyle II\left(\vec{v}, \vec{v}\right) $ es una forma cuadrática.
-\item Se puede ver que $\displaystyle \kappa_{n}\left(\vec{v}\right)=II\left(\vec{v}\right) $. 
+\item Se puede ver que $\displaystyle \kappa_{n}\left(\vec{v}\right)=II\left(\vec{v}\right) $ para $\displaystyle \|\vec{v}\| = 1 $. 
 \item La segunda forma fundamental varía en función de $\displaystyle p \in S $.
 \end{enumerate}
 \end{observation}
@@ -185,7 +189,7 @@ g = \left\langle \textbf{x} _{vv}, N \right\rangle =-\left\langle \textbf{x} _{v
 \end{prop}
 \begin{proof}
 	Basta con calcular la forma matricial de la segunda forma fundamental para demostrar ambas cosas.
-Tendremos que 
+Tendremos que, por ser $\displaystyle II $ forma bilineal
 \[M_{ \mathcal{B}_{ \textbf{x} }}II = \begin{pmatrix} II\left( \textbf{x} _{u}, \textbf{x} _{u}\right) & II\left( \textbf{x} _{u}, \textbf{x} _{v}\right) \\
 II\left( \textbf{x} _{v}, \textbf{x} _{u}\right) & II\left( \textbf{x} _{v}, \textbf{x} _{v}\right)\end{pmatrix} .\]
 Calculando cada componente,
@@ -194,15 +198,11 @@ La última igualdad se debe a que
 \[\left\langle \textbf{x} _{u}, N \right\rangle \equiv 0 \Rightarrow \frac{d}{du}\left(\left\langle \textbf{x} _{u}, N \right\rangle \right)=\left\langle \textbf{x} _{uu}, N \right\rangle + \left\langle \textbf{x} _{u}, N_{u} \right\rangle \equiv 0.\]
 El resto de componentes se calculan de forma análoga.
 \end{proof}
-\begin{observation}
-	Se puede ver que 
-	\[II\left(\vec{v}, \vec{w}\right)=II\left(\vec{w}, \vec{v}\right)\iff \left\langle \vec{v}, -dN\left(\vec{w}\right) \right\rangle = \left\langle \vec{w}, -dN\left(\vec{v}\right) \right\rangle \iff \left\langle \vec{v}, \mathcal{W}\left(\vec{w}\right) \right\rangle =\left\langle \mathcal{W}\left(\vec{v}\right), \vec{w} \right\rangle  .\]
-Así, la aplicación $\displaystyle \mathcal{W} $ es autoadjunta.	
-\end{observation}
+
 \begin{eg}[Tipo grafo]
-Consideremos 
-\[ \textbf{x} \left(x,y\right)=\left(x,y,h\left(x,y\right)\right) ,\]
-con $\displaystyle \textbf{x} _{x}=\left(1, 0, h_{x}\right) $, $\displaystyle \textbf{x} _{y} = \left(0,1,h_{y}\right) $ y $\displaystyle N=\frac{\left(-h_{x}, -h_{y}, 1\right)}{\sqrt{1 + h_{x}^{2}+h_{y}^{2}}} $. Entonces, 
+Consideremos la siguiente parametrización de una superficie tipo grafo
+\[ \textbf{x} \left(x,y\right)=\left(x,y,h\left(x,y\right)\right) .\]
+Ya sabemos que $\displaystyle \textbf{x} _{x}=\left(1, 0, h_{x}\right) $, $\displaystyle \textbf{x} _{y} = \left(0,1,h_{y}\right) $ y $\displaystyle N=\frac{\left(-h_{x}, -h_{y}, 1\right)}{\sqrt{1 + h_{x}^{2}+h_{y}^{2}}} $, por lo que 
 \[E = 1 + h_{x}^{2}, \quad F = h_{x}h_{y} \quad G=1+h_{y}^{2} ,\]
 por lo que 
 \[I = \begin{pmatrix} 1 + h_{x}^{2} & h_{x}h_{y} \\ h_{x}h_{y}& 1 + h_{y}^{2} \end{pmatrix} .\]
@@ -214,41 +214,28 @@ Así, nos queda que
 De esta forma, 
 \[II = \frac{1}{\sqrt{1 + h_{x}^{2}+h_{y}^{2}}}\begin{pmatrix} h_{x x} & h_{xy} \\ h_{xy} & h_{yy} \end{pmatrix} .\]
 \end{eg}
-\begin{eg}[Paraboloide]
-Consideremos el paraboloide $\displaystyle z = x^{2}+ y^{2} $, podemos tomar la parametrización $\displaystyle \textbf{x} \left(x,y\right)=\left(x,y,x^{2}+y^{2}\right) $ y por el ejemplo anterior tendremos que 
+\begin{eg} Consideremos algunas superficies tipo grafo.
+\begin{enumerate}
+	\item Consideremos el \textbf{paraboloide} $\displaystyle z = x^{2}+ y^{2} $, podemos tomar la parametrización $\displaystyle \textbf{x} \left(x,y\right)=\left(x,y,x^{2}+y^{2}\right) $ y al ser una superficie tipo grafo podemos aplicar los cálculos del ejemplo anterior:  
 \[I = \begin{pmatrix} 1 + 4x^{2} & 4xy \\ 4xy & 1 + 4y^{2} \end{pmatrix}\quad \text{y} \quad II = \frac{1}{\sqrt{1 + 4x^{2}+4y^{2}}}\begin{pmatrix} 2 & 0 \\ 0 & 2 \end{pmatrix} .\]
 Concretamente, si tomamos $\displaystyle p = \textbf{x} \left(0,0\right)=\left(0,0,0\right) $, tenemos que $\displaystyle \textbf{x} _{x}\left(p\right)=\left(1,0,0\right) $ y $\displaystyle \textbf{x} _{y}\left(p\right)=\left(0,1,0\right) $ por lo que $\displaystyle N = \left(0,0,1\right) $. Así, nos queda que 
 \[II = \begin{pmatrix} 2 & 0 \\ 0 & 2 \end{pmatrix} .\]
-Por tanto, $\displaystyle \kappa_{n}\left( \textbf{x} _{x}\right)=\kappa_{n}\left(\left(1,0\right)_{ \mathcal{B}_{ \textbf{x} }}\right)=2$. Hay que coger la curva $\displaystyle \alpha\left(t\right)=\left(t, 0, t ^{2}\right) $ y parametrizar por arco. Se tiene que $\displaystyle \kappa_{n}\left(\vec{v}\right)=2 $ si $\displaystyle \|\vec{v}\| = 2 $. 
-\end{eg}
-\begin{eg}[Silla de montar]
-Consideremos $\displaystyle h\left(x,y\right)=xy $. 
-% calcular plano tangente y normal
-En este caso 
-\[ II = \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix} .\]
-Así, 
-\[\kappa_{n}\left(\left(1,1\right)_{\mathcal{B}_{ \textbf{x} }}\right)=\left(1,1\right)\begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}\begin{pmatrix} 1 \\ 1 \end{pmatrix} .\]
-No se cumple que $\displaystyle \|\left(1,1\right)\|=\sqrt{2} $ puesto que 
-\[\|\vec{v}\| = \sqrt{\left(1,1\right)\begin{pmatrix} E & F \\ F & G \end{pmatrix}\begin{pmatrix} 1 \\ 1 \end{pmatrix}} = 2 .\]
-% completar con la foto
-\end{eg}
-\begin{observation} Se puede observar que
-\begin{enumerate}
-	\item La matriz $\displaystyle \begin{pmatrix} E & F \\ F & G \end{pmatrix} $ invertible.
-	\item Como $\displaystyle \mathcal{W}= - dN $ tenemos que 
-		\[dN = \begin{pmatrix} -a & - b \\ - c & - d \end{pmatrix} ,\]
-		con 
-		\[N_{u}=-a \textbf{x} _{u}-c \textbf{x} _{v} = \left(-a,-c\right)_{ \mathcal{B}_{ \textbf{x} }} \quad \text{y} \quad N_{v}=-b \textbf{x} _{u}-d \textbf{x} _{v}= \left(- b, - d\right)_{\mathcal{B}_{ \textbf{x} }}.\]
-	\item $\displaystyle \mathcal{W}=I^{-1}II $.
-	\item Ojo con el orden! En efecto
-		\[\begin{pmatrix} a & b \\ c & d \end{pmatrix}\neq \begin{pmatrix} e & f \\ f& g \end{pmatrix}\begin{pmatrix} E & F\\ F & G \end{pmatrix}^{-1} .\]
-	\item La matriz $\displaystyle \begin{pmatrix} a & b \\ c & d \end{pmatrix} $ en general no es simétrica.
-		% considerar como contraejemplo h(x,y)=x^2+y^2 en el (1,0)
+Podemos calcular la curvatura normal, 
+\[\kappa_{n}\left( \textbf{x} _{x}\right)=\kappa_{n}\left(\left(1,0\right)_{ \mathcal{B}_{ \textbf{x} }}\right)= \left(1,0\right)\begin{pmatrix} 2 & 0 \\ 0 & 2 \end{pmatrix}\begin{pmatrix} 1 \\ 0 \end{pmatrix}=2 .\]
+También la podríamos haber calculado cogiendo la curva $\displaystyle \alpha\left(t\right)=\left(t, 0, t ^{2}\right) $ y parametrizándola por arco para luego hacer el producto escalar. Igualmente se tiene que $\displaystyle \kappa_{n}\left(\vec{v}\right)=2 $ si $\displaystyle \|\vec{v}\| = 1 $.
+\item Consideremos la \textbf{silla de montar} $\displaystyle h\left(x,y\right)=xy $, que podemos parametrizar tipo grafo con $\displaystyle \textbf{x} \left(x,y\right)=\left(x,y,xy\right) $. Al ser una superficie tipo grafo, aplicando el ejemplo anterior se tendrá que
+\[I = \begin{pmatrix} 1 + y^{2} & xy \\ xy & 1 + x^{2} \end{pmatrix}\quad \text{y} \quad II = \frac{1}{\sqrt{1 + x^{2}+y^{2}}}\begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix} .\]
+Cogemos $\displaystyle p = \left(0,0,0\right) $, por lo que tendremos que 
+\[ \textbf{x} _{x}= \left(1, 0, 0\right), \quad \textbf{x} _{y}=\left(0, 1, 0\right) \quad \text{y} \quad N = \left(0,0,1\right) .\]
+Así, para $\displaystyle \vec{w}=\left(1,1\right)_{\mathcal{B}_{ \textbf{x} }} $ \footnote{Es importante observar que en este caso la norma de $\displaystyle \vec{w} $ coincide con la que tiene en $\displaystyle \R^{2} $ con la distancia euclídea, pero esto es sólamente porque la primera forma fundamental es la identidad.},
+\[ I = \begin{pmatrix} 1 & 0 \\ 0 & 1 \end{pmatrix} \Rightarrow \|\vec{w}\| = \sqrt{\left(1,1\right)\begin{pmatrix} 1 & 0 \\ 0 & 1 \end{pmatrix}\begin{pmatrix} 1 \\ 1 \end{pmatrix}}=\sqrt{2}.\]
+De esta forma, 
+\[\kappa_{n}\left(\left(1,1\right)_{\mathcal{B}_{ \textbf{x} }}\right)=\frac{1}{\sqrt{2}^{2}}\left(1,1\right)\begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}\begin{pmatrix} 1 \\ 1 \end{pmatrix}= 1 .\]
 \end{enumerate}
-\end{observation}
+\end{eg}
 
 \begin{prop}
-En $\displaystyle \mathcal{B}_{ \textbf{x} } $, 
+Dada una superficie regular $\displaystyle S $ y una parametrización $\displaystyle \textbf{x} \left(u,v\right) $, en la base $\displaystyle \mathcal{B}_{ \textbf{x} } $ se tiene que, 
 \[M_{ \mathcal{B}_{ \textbf{x} }}\left(\mathcal{W}\right)=\begin{pmatrix} a & b \\ c & d \end{pmatrix}=\begin{pmatrix} E & F \\ F & G \end{pmatrix}^{-1}\begin{pmatrix} e & f \\ f & g \end{pmatrix} .\]
 \end{prop}
 \begin{proof}
@@ -256,21 +243,50 @@ Tenemos que
 \[II\left(\left(\alpha, \beta \right), \left(\gamma, \delta \right)\right)=\left(\alpha, \beta \right)\begin{pmatrix} e & f \\ f & g \end{pmatrix}\begin{pmatrix} \gamma \\ \delta  \end{pmatrix} .\]
 Entonces
 \[I\left(\left(\alpha, \beta \right), \mathcal{W}\left(\gamma, \delta \right)\right)=\left(\alpha, \beta \right)\begin{pmatrix} E & F \\ F & G \end{pmatrix}\begin{pmatrix} a & b \\ c & d \end{pmatrix}\begin{pmatrix} \gamma \\ \delta  \end{pmatrix} .\]
-Por tanto, 
-\[\begin{pmatrix} e & f \\ f & g \end{pmatrix}=\begin{pmatrix}  E & F \\ F & G \end{pmatrix}\begin{pmatrix} a & b \\ c & d \end{pmatrix} .\]
+Como $\displaystyle II\left(\vec{v}, \vec{w}\right)=I\left(\vec{v}, \mathcal{W}\left(\vec{w}\right)\right) $ se tiene que  
+\[\begin{pmatrix} e & f \\ f & g \end{pmatrix}=\begin{pmatrix}  E & F \\ F & G \end{pmatrix}\begin{pmatrix} a & b \\ c & d \end{pmatrix} \iff \begin{pmatrix} a & b \\ c & d \end{pmatrix}=\begin{pmatrix} E & F \\ F & G \end{pmatrix}^{-1}\begin{pmatrix} e & f \\ f & g \end{pmatrix}.\]
+\end{proof}
+\begin{observation} Se puede observar que
+\begin{enumerate}
+	\item La matriz $\displaystyle \begin{pmatrix} E & F \\ F & G \end{pmatrix} $ invertible por ser $\displaystyle I $ una forma bilineal definida positiva. 
+	\item Como $\displaystyle \mathcal{W}= - dN $ tenemos que 
+		\[dN = \begin{pmatrix} -a & - b \\ - c & - d \end{pmatrix} \quad \text{con} \quad 
+	\begin{cases}
+	N_{u}=-a \textbf{x} _{u}-c \textbf{x} _{v} = \left(-a,-c\right)_{ \mathcal{B}_{ \textbf{x} }} \\
+ N_{v}=-b \textbf{x} _{u}-d \textbf{x} _{v}= \left(- b, - d\right)_{\mathcal{B}_{ \textbf{x} }}
+	\end{cases}
+	.\]
+	\item Ojo con el orden! En efecto
+		\[\begin{pmatrix} a & b \\ c & d \end{pmatrix}\neq \begin{pmatrix} e & f \\ f& g \end{pmatrix}\begin{pmatrix} E & F\\ F & G \end{pmatrix}^{-1} .\]
+	\item La matriz $\displaystyle \begin{pmatrix} a & b \\ c & d \end{pmatrix} $ en general no es simétrica.
+\end{enumerate}
+\end{observation}
+\begin{eg}[Tipo grafo]
+Consideremos una parametrización tipo grafo con $\displaystyle \textbf{x} \left(x,y\right)=\left(x,y,h\left(x,y\right)\right) $. Por un ejemplo anterior sabemos que 
+\[I = \begin{pmatrix} 1 + h^{2}_{x} & h_{x}h_{y} \\ h_{x}h_{y} & 1 + h_{y}^{2} \end{pmatrix}\quad \text{y} \quad \frac{1}{\sqrt{1 + h^{2}_{x}+h^{2}_{y}}}\begin{pmatrix} h_{x x} & h_{xy} \\ h_{xy} & h_{yy}\end{pmatrix} .\]
+De esta forma la matriz de la aplicación de Weingarten será
+\[\mathcal{W}=\begin{pmatrix} a & b \\ c & d \end{pmatrix}=\begin{pmatrix} 1 + h_{x}^{2} & h_{x}h_{y}\\ h_{x}h_{y} & 1 + h_{y}^{2} \end{pmatrix}^{-1}\frac{1}{\sqrt{1 + h_{x}^{2}+h_{y}^{2}}}\begin{pmatrix} h_{x x} & h_{xy} \\ h_{xy} & h_{yy} \end{pmatrix} .\]
+\end{eg}
+\begin{eg}[La matriz de $\displaystyle \mathcal{W} $ no tiene por qué ser simétrica]
+Consideremos la superficie tipo grafo dada por $\displaystyle h\left(x,y\right)=x^{2}+y^{2} $ con parametrización $\displaystyle \textbf{x} \left(x,y\right)=\left(x,y,x^{2}+y^{2}\right) $. Tenemos que 
+\[I=\begin{pmatrix} 1 + 4x^{2} & 4xy \\ 4xy & 1 + 4y^{2} \end{pmatrix} \quad \text{y} \quad II = \frac{1}{\sqrt{1 + 4x^{2}+4y^{2}}}\begin{pmatrix} 2 & 0 \\ 0 & 2 \end{pmatrix} .\]
+En particular, en el punto $\displaystyle p = \left(1,0,1\right) $ tenemos que 
+\[I\left(p\right)=\begin{pmatrix} 5 & 0 \\ 0 & 1 \end{pmatrix}\quad \text{y} \quad II\left(p\right)=\frac{1}{\sqrt{5}}\begin{pmatrix} 2 & 0 \\ 0 & 2 \end{pmatrix} .\]
+Por lo que
+\[\mathcal{W}\left(p\right)= \frac{1}{\sqrt{5}}\begin{pmatrix} 1 & 0 \\ 0 & 5 \end{pmatrix}\begin{pmatrix} 2 & 0 \\ 0 & 2 \end{pmatrix}=\frac{1}{\sqrt{5}}\begin{pmatrix} 2 & 0 \\ 0 & 10 \end{pmatrix},\]
+que no es una matriz simétrica. % sí es simétrica, no entiendo por qué propuso esto como contraejemplo
+\end{eg}
+
+\section{Curvaturas principales}
+\begin{lema}
+La aplicación de Weingarten es autoadjunta.
+\end{lema}
+\begin{proof}
+Se deduce fácilmente del hecho de que $\displaystyle II $ es simétrica. En efecto, se puede ver que 
+	\[II\left(\vec{v}, \vec{w}\right)=II\left(\vec{w}, \vec{v}\right)\iff \left\langle \vec{v}, -dN\left(\vec{w}\right) \right\rangle = \left\langle \vec{w}, -dN\left(\vec{v}\right) \right\rangle \iff \left\langle \vec{v}, \mathcal{W}\left(\vec{w}\right) \right\rangle =\left\langle \mathcal{W}\left(\vec{v}\right), \vec{w} \right\rangle  .\]
 \end{proof}
 
-\begin{eg}[Tipo grafo]
-Consideremos una parametrización tipo grafo
-\[\mathcal{W}=\begin{pmatrix} a & b \\ c & d \end{pmatrix}=\begin{pmatrix} 1 + h_{x}^{2} & h_{xy}\\ h_{xy} & 1 + h_{y}^{2} \end{pmatrix}^{-1}\frac{1}{\sqrt{1 + h_{x}^{2}+h_{y}^{2}}}\begin{pmatrix} h_{x x} & h_{xy} \\ h_{xy} & h_{yy} \end{pmatrix} .\]
-\end{eg}
-\begin{eg}[Superficie de revolución]
-% copiar de la foto
-	% calcular II
-	% calcular la curvatura
-\end{eg}
-\section{Curvaturas principales}
-\begin{theorem}
+\begin{theorem}[Teorema espectral]
 	Dada una superficie regular $\displaystyle S $ y $\displaystyle p \in S $, existe $\displaystyle \mathcal{B}_{p}= \left\{ \vec{e}_{1}, \vec{e}_{2}\right\}  $ base ortonormal de $\displaystyle T_{p}S $ tal que $\displaystyle M_{\mathcal{B}_{p}}\left(\mathcal{W}\right)=\begin{pmatrix} K_{1} & 0 \\ 0 & K_{2} \end{pmatrix} $. 
 \end{theorem}
 \begin{proof}
@@ -281,12 +297,12 @@ por lo que $\displaystyle \mathcal{W}\left(\vec{e}_{2}\right)\perp \vec{e}_{1} $
 
 \begin{observation} Podemos hacer algunas observaciones:
 \begin{enumerate}
+\item El teorema anterior es básicamente el \textbf{teorema espectral sobre endomorfismos autoadjuntos} que ya vimos en álgebra lineal de primero. 
 \item Lo interesante es que la base $\displaystyle \mathcal{B}_{p} $ es base ortonormal. 
-\item Es un teorema que se llama espectral sobre endomorfismos autoadjuntos. 
-\item La $\displaystyle p $ de $\displaystyle \mathcal{B}_{p} $ viene de 'principal'.
+\item La $\displaystyle p $ de $\displaystyle \mathcal{B}_{p} $ viene de 'principal' y no del punto $\displaystyle p $.
 \item Se puede ver que $\displaystyle M_{\mathcal{B}_{p}}\left(I\right)=Id $ si y sólo si es base ortonormal. 
-\item Diagonalizamos $\displaystyle I, II, \mathcal{W} $ a la vez.
-\item Los endomorfismos tienen autovalores pero las formas cuadráticas no.
+\item Una consecuencia de este teorema es que podemos diagonalizar las matrices de $\displaystyle I, II$ y $\displaystyle \mathcal{W} $ a la vez.
+\item Los endomorfismos tienen autovalores pero las formas cuadráticas no, es decir, cuando hablamos de diagonalizar $\displaystyle II $ o $\displaystyle I $ no multiplicamos a izquierda y derecha por una matriz y su inversa, sino por su transpuesta.
 \end{enumerate}
 \end{observation}
 \begin{definition}[Curvaturas y direcciones principales]

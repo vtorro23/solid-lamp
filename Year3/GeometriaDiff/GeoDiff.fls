@@ -472,6 +472,10 @@ INPUT /usr/local/texlive/2024/texmf-dist/fonts/tfm/public/amsfonts/symbols/msbm1
 INPUT /usr/local/texlive/2024/texmf-dist/fonts/tfm/public/amsfonts/symbols/msbm7.tfm
 INPUT /usr/local/texlive/2024/texmf-dist/fonts/tfm/public/amsfonts/symbols/msbm5.tfm
 OUTPUT GeoDiff.toc
+INPUT /usr/local/texlive/2024/texmf-dist/tex/latex/lm/t1lmss.fd
+INPUT /usr/local/texlive/2024/texmf-dist/tex/latex/lm/t1lmss.fd
+INPUT /usr/local/texlive/2024/texmf-dist/tex/latex/lm/t1lmss.fd
+INPUT /usr/local/texlive/2024/texmf-dist/fonts/tfm/public/lm/ec-lmss10.tfm
 INPUT /usr/local/texlive/2024/texmf-dist/tex/latex/lm/ts1lmr.fd
 INPUT /usr/local/texlive/2024/texmf-dist/tex/latex/lm/ts1lmr.fd
 INPUT /usr/local/texlive/2024/texmf-dist/tex/latex/lm/ts1lmr.fd
@@ -479,10 +483,6 @@ INPUT /usr/local/texlive/2024/texmf-dist/fonts/tfm/public/lm/ts1-lmr10.tfm
 INPUT ./Chap1.tex
 INPUT ./Chap1.tex
 INPUT Chap1.tex
-INPUT /usr/local/texlive/2024/texmf-dist/tex/latex/lm/t1lmss.fd
-INPUT /usr/local/texlive/2024/texmf-dist/tex/latex/lm/t1lmss.fd
-INPUT /usr/local/texlive/2024/texmf-dist/tex/latex/lm/t1lmss.fd
-INPUT /usr/local/texlive/2024/texmf-dist/fonts/tfm/public/lm/ec-lmss10.tfm
 INPUT /usr/local/texlive/2024/texmf-dist/fonts/enc/dvips/lm/lm-ts1.enc
 INPUT /usr/local/texlive/2024/texmf-dist/fonts/tfm/public/lm/ec-lmr17.tfm
 INPUT /usr/local/texlive/2024/texmf-dist/fonts/tfm/public/lm/ec-lmbx12.tfm
