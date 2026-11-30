@@ -45,7 +45,7 @@ Aplicando el teorema de Green y las ecuaciones de Cauchy-Riemann,
 \end{proof}
 \begin{theorem}[Fórmula integral de Cauchy para conjuntos múltiplemente conexos]
 Sean $\displaystyle \Omega, U_{1}, \ldots, U_{m} $ satisfaciendo las condiciones del teorema anterior y $\displaystyle f \in \mathcal{H}\left(\overline{\Omega } \backslash \bigcup_{j = 1}^{m}U_{j}\right) $. Entonces, para cada $\displaystyle z \in \Omega \backslash \bigcup_{j = 1}^{m}\overline{U}_{j} $ se tiene que 
-\[f\left(z\right)=\frac{1}{2\pi i}\int _{\partial \Omega }\frac{f\left(\xi\right)}{\xi - z} \; d\xi - \sum^{m}_{j = 1}\int _{\partial U_{j}}\frac{f\left(\xi\right)}{\xi - z} \; d\xi .\]
+\[f\left(z\right)=\frac{1}{2\pi i}\int _{\partial \Omega }\frac{f\left(\xi\right)}{\xi - z} \; d\xi - \frac{1}{2\pi i}\sum^{m}_{j = 1}\int _{\partial U_{j}}\frac{f\left(\xi\right)}{\xi - z} \; d\xi .\]
 Y además, 
 \[f^{\left(n\right)}\left(z\right)=\frac{n!}{2\pi i}\int _{\partial \Omega }\frac{f\left(\xi\right)}{\left(\xi - z\right)^{n+1}} \; d\xi - \frac{n!}{2\pi i}\sum^{m}_{j = 1}\int _{\partial U_{j}}\frac{f\left(\xi\right)}{\left(\xi-z\right)^{n+1}} \; d\xi ,\]
 para todo $\displaystyle n \in \N $, con $\displaystyle \partial \Omega  $ y $\displaystyle \partial U_{j} $ orientadas positivamente para cada $\displaystyle j \in \left\{ 1, \ldots, m\right\}  $. 
