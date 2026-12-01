@@ -524,42 +524,42 @@ En particular para el toro se tiene que
 \begin{definition}[Línea de curvatura]
 Dada una superficie regular $\displaystyle S $, se llama \textbf{línea de curvatura} a una curva regular $\displaystyle \alpha : I \to S $ en $\displaystyle S $ con $\displaystyle \alpha'\left(t\right) $ dirección principal para todo $\displaystyle t \in I $.
 \end{definition}
-\begin{observation}
+\begin{observation} Podemos hacer algunas observaciones:
 \begin{enumerate}
-	\item Sea $\displaystyle Umb = \left\{ p \in S \; : \; p \; \text{umbilical}\right\}  $. Para todo $\displaystyle p \in S \backslash Umb $ se tiene que existen $\displaystyle \left\{ \vec{e}_{1}\left(p\right), \vec{e}_{2}\left(p\right)\right\}  $ direcciones principales y $\displaystyle K_{1}\left(p\right), K_{2}\left(p\right) $ curvaturas principales. 
+	\item Sea $\displaystyle \text{Umb} = \left\{ p \in S \; : \; p \; \text{umbilical}\right\}  $. Para todo $\displaystyle p \in S \backslash \text{Umb} $ se tiene que existen $\displaystyle \left\{ \vec{e}_{1}\left(p\right), \vec{e}_{2}\left(p\right)\right\}  $ direcciones principales y $\displaystyle K_{1}\left(p\right), K_{2}\left(p\right) $ curvaturas principales. 
 	Así, $\displaystyle \alpha\left(t\right) $ es la línea de curvatura si $\displaystyle \alpha'\left(t\right)=\lambda\left(t\right)\vec{e}_{i}\left(\alpha\left(t\right)\right) $. 
-\item Se pueden tomar campos de vectores $\displaystyle E_{1}, E_{2} $ en $\displaystyle S \backslash Umb $ que son $\displaystyle \mathcal{C}^{\infty } $ y dan las direcciones principales. La forma de sacarlos es, $\displaystyle \mathcal{W}\left(p\right)\vec{v}=\lambda \vec{v} $, esto es, 
+\item Se pueden tomar campos de vectores $\displaystyle E_{1}, E_{2} $ en $\displaystyle S \backslash \text{Umb} $ que son $\displaystyle \mathcal{C}^{\infty } $ y dan las direcciones principales. En efecto, si calculamos las curvaturas principales como autovalores de $\displaystyle \mathcal{W} $ para un punto $\displaystyle p \in S \backslash \text{Umb} $: $\displaystyle \mathcal{W}\left(p\right)\vec{v}=\lambda \vec{v} $, esto es, 
 	\[\begin{pmatrix} a & b \\ c & d \end{pmatrix}_{p}\begin{pmatrix} v_{1} \\ v_{2} \end{pmatrix}=\lambda \begin{pmatrix} v_{1} \\ v_{2} \end{pmatrix} ,\]
-	con $\displaystyle \lambda = H\pm \sqrt{H^{2}-K} $ que son $\displaystyle \mathcal{C}^{\infty } $. Así, para $\displaystyle i = 1,2 $, 
+	con $\displaystyle \lambda = H\pm \sqrt{H^{2}-K} $ que son $\displaystyle \mathcal{C}^{\infty } $ \footnote{Esto se debe a que no estamos tratando puntos umbilicales en los que recordamos que $\displaystyle H^{2}=K $.} . Así, para $\displaystyle i = 1,2 $, 
 	\[\begin{pmatrix} a-K_{i} & b \\ c & d-K_{i} \end{pmatrix}\begin{pmatrix} v_{1} \\ v_{2} \end{pmatrix}=\begin{pmatrix} 0 \\ 0 \end{pmatrix}\Rightarrow \begin{pmatrix} v_{1} \\ v_{2} \end{pmatrix}=\begin{pmatrix} -b \\ a - K_{1} \end{pmatrix} .\]
 	Así, tenemos que 
 	\[\tilde{E}_{i}=\begin{pmatrix} -b \\ a - K_{i} \end{pmatrix}\quad \text{y} \quad E_{i}=\frac{\tilde{E}_{i}}{\|\tilde{E}_{i}\|} ,\]
-	que son ambas $\displaystyle \mathcal{C}^{\infty } $. Además, $\displaystyle E_{1}\perp E_{2} $. Las líneas de flujos de $\displaystyle E_{1} $ y las de $\displaystyle E_{2} $ dan dos familias de curvas que son lineales de curvatura y que se cortan perpendicularmente. 
-\item En cada $\displaystyle p \in S\backslash Umb $ hay dos líneas de curvatura. 
+	que son ambas $\displaystyle \mathcal{C}^{\infty } $ y además $\displaystyle E_{1}\perp E_{2} $. Las líneas de flujos de $\displaystyle E_{1} $ y las de $\displaystyle E_{2} $ dan dos familias de curvas que son líneas de curvatura y que se cortan perpendicularmente. 
+\item Por lo visto en \textbf{(2)}, en cada $\displaystyle p \in S\backslash \text{Umb} $ hay dos líneas de curvatura. 
 \item Con esta definición podemos reparametrizar por arco si y sólo si $\displaystyle \alpha'  $ es unitario y $\displaystyle \alpha'\left(s\right)=E_{i}\left(\alpha\left(s\right)\right) $. Si tomamos $\displaystyle \tilde{E}_{i} $ no unitarios, son curvas no parametrizadas por arco. 
 \item Queremos que $\displaystyle -dN\left(\alpha'\left(t\right)\right) $ sea paralelo a $\displaystyle \alpha'\left(t\right) $, que es equivalente a que $\displaystyle \left(N\circ \alpha \right)' $ sea paralelo a $\displaystyle \alpha'\left(t\right) $ o que $\displaystyle \alpha'\left(t\right) $ es autovalor de $\displaystyle \mathcal{W} $. La bóveda celeste cabecea de alante a atrás según movemos. 
 \end{enumerate}
 \end{observation}
-\begin{eg}
-Consideremos una superficie de revolución
+\begin{eg}[Superficie de revolución]
+Consideremos una superficie de revolución generada por la curva $\displaystyle \gamma\left(v\right)=\left(r\left(v\right), z\left(v\right)\right) $ y parametrizada por
 \[ \textbf{x} \left(\varphi, v\right)=\left(r\left(v\right)\cos \varphi, r\left(v\right)\sin \varphi, z\left(v\right)\right) .\]
-Tenemos que 
+Anteriormente hemos calculado 
 \[\mathcal{W}=\begin{pmatrix} -\frac{z'}{r\|\gamma'\|} & 0 \\ 0 & -\kappa_{\gamma } \end{pmatrix} .\]
-Si $\displaystyle F = f = 0 $, el caso en el que $\displaystyle \mathcal{W} $ es diagonal, se tiene que $\displaystyle \tilde{E}_{1}= \textbf{x} _{\varphi} $ y $\displaystyle \tilde{E}_{2}= \textbf{x} _{v} $ son las direcciones principales. Así, en este caso las líneas coordenadas $\displaystyle \alpha\left(t\right)= \textbf{x} \left(t, c_{0}\right) $ y $\displaystyle \alpha\left(t\right)= \textbf{x} \left(c_{0}, t\right) $ son las líneas de curvatura.
+Como las matrices de $\displaystyle I $ e $\displaystyle II $ también son diagonales (se han calculado en un ejemplo anterior) se tiene que $\displaystyle \tilde{E}_{1}= \textbf{x} _{\varphi} $ y $\displaystyle \tilde{E}_{2}= \textbf{x} _{v} $ son las direcciones principales. Así, en este caso las líneas coordenadas $\displaystyle \alpha\left(t\right)= \textbf{x} \left(t, c_{0}\right) $ y $\displaystyle \alpha\left(t\right)= \textbf{x} \left(c_{0}, t\right) $ son las líneas de curvatura.
 \end{eg}
 \begin{eg}[Silla de montar]
 Consideremos la silla de montar parametrizada por $\displaystyle \textbf{x} \left(u,v\right)=\left(u,v,uv\right) $. Habíamos visto que 
 \[K_{i}=\frac{-uv \pm \sqrt{\left(1 + u^{2}\right)\left(1 + v^{2}\right)}}{\left(1 + u^{2}+v^{2}\right)^{\frac{3}{2}}} .\]
 De esta forma, 
 \[\tilde{E}_{i}=\begin{pmatrix} \sqrt{1 + u^{2}} \\ \pm \sqrt{1 + v^{2}} \end{pmatrix} .\]
-Así, nos queda que la línea de curvatura de $\displaystyle E_{i} $ es $\displaystyle \alpha\left(t\right)= \textbf{x} \left(u\left(t\right), v\left(t\right)\right) $ con $\displaystyle \alpha'\left(t\right)=\left(u', v'\right)_{\mathcal{B}_{ \textbf{x} }} $. Así, tenemos que $\displaystyle \alpha'\left(t\right)=E_{i}\left(\alpha \left(t\right)\right) $. Nos queda el sistema de EDOS, 
+Así, nos queda que la línea de curvatura de $\displaystyle E_{i} $ es $\displaystyle \alpha\left(t\right)= \textbf{x} \left(u\left(t\right), v\left(t\right)\right) $ con $\displaystyle \alpha'\left(t\right)=\left(u', v'\right)_{\mathcal{B}_{ \textbf{x} }} $ y $\displaystyle \alpha'\left(t\right)=E_{i}\left(\alpha \left(t\right)\right) $. Nos queda el sistema de EDOS, 
 \[
 \begin{cases}
 u' = \sqrt{1 + u^{2}} \\
 v' = \sqrt{1 + v^{2}}
 \end{cases}
 .\]
-La solución es
+No es difícil calcular que la solución es
 \[
 \begin{cases}
 u\left(t\right)=\sinh\left(t + K_{1}\right) \\
@@ -569,41 +569,41 @@ v\left(t\right)=\sinh\left(t + K_{2}\right)
 \end{eg}
 % ejercicio 6 resuelto en foto
 \begin{definition}[Direcciones asintóticas]
-Sea $\displaystyle p \in S $ un punto hiperbólico $\displaystyle K\left(p\right)<0 $. Las direcciones $\displaystyle \vec{v}_{1} $, $\displaystyle \vec{v}_{2} $ on $\displaystyle \kappa_{n}\left(\vec{v}_{i}\right)=0 $ y $\displaystyle II\left(\vec{v}_{i}\right)=0 $ se llaman \textbf{direcciones asintóticas}. 
+Sea $\displaystyle p \in S $ un punto hiperbólico, es decir, $\displaystyle K\left(p\right)<0 $. Las direcciones $\displaystyle \vec{v}_{1} $, $\displaystyle \vec{v}_{2} $ no nulas con $\displaystyle \kappa_{n}\left(\vec{v}_{i}\right)= II_{p}\left(\vec{v}_{i}\right)=0 $ se llaman \textbf{direcciones asintóticas}. 
 \end{definition}
-\begin{observation}
+\begin{observation} Se pueden hacer algunas observaciones:
 \begin{enumerate}
 \item En general, $\displaystyle \vec{v}_{1} $ y $\displaystyle \vec{v}_{2} $ no son perpendiculares, pero $\displaystyle \vec{e}_{1} $ y $\displaystyle \vec{e}_{2} $ bisecan a $\displaystyle \mathcal{L}\left(\vec{v}_{1}\right) $, $\displaystyle \mathcal{L}\left(\vec{v}_{2}\right) $. 
-\item Sólo hay en puntos hiperbólicos. En efecto, si $\displaystyle K > 0 $ no tenemos que $\displaystyle \kappa_{n}\left(\vec{v}\right)=0 $. Si $\displaystyle K = 0 $ hay una dirección principal en $\displaystyle \kappa_{n}\left(\vec{e}_{1}\right)=0 $. 
-\item En $\displaystyle Hip = \left\{ p \in S \; : \; K\left(p\right)< 0\right\}  $ hay dos cambos de vectores $\displaystyle \mathcal{C}^{\infty } $, $\displaystyle V_{1} $ y $\displaystyle V_{2} $ con $\displaystyle II\left(V_{i}, V_{i}\right)=0 $ y $\displaystyle V_{i}=\left(a_{i}, b_{i}\right) $. En efecto, vienen dadas como solución de la ecuación
+\item Sólo hay en puntos hiperbólicos. En efecto, si $\displaystyle K > 0 $ no tenemos que $\displaystyle \kappa_{n}\left(\vec{v}\right)=0 $. Si $\displaystyle K = 0 $ hay una dirección principal con $\displaystyle \kappa_{n}\left(\vec{e}_{1}\right)=0 $, por lo que también es dirección asintótica \footnote{No realmente puesto que sólo hemos definido las direcciones asintóticas en el caso de puntos hiperbólicos.}. 
+\item En $\displaystyle \text{Hip} = \left\{ p \in S \; : \; K\left(p\right)< 0\right\}  $ hay dos campos de vectores $\displaystyle \mathcal{C}^{\infty } $, $\displaystyle V_{1} $ y $\displaystyle V_{2} $ con $\displaystyle II\left(V_{i}, V_{i}\right)=0 $ y $\displaystyle V_{i}=\left(a_{i}, b_{i}\right) $. En efecto, vienen dadas como solución de la ecuación
 	\[\left(a_{i}, b_{i}\right)\begin{pmatrix} e & f \\ f & g \end{pmatrix}\begin{pmatrix}  a_{i} \\ b_{i} \end{pmatrix}=0 \Rightarrow  a_{i}^{2}e + 2a_{i}b_{i} f + b_{i}^{2}g = 0.\]
 	Así, nos queda que 
 	\[e + \frac{2b_{i}}{a_{i}}f + \frac{b_{i}^{2}}{a_{i}^{2}}g = 0 \Rightarrow \frac{b_{i}}{a_{i}}=-f \pm \sqrt{f^{2}-eg} .\]
-Así, tenemos que $\displaystyle V_{i}=\left(1, -f \pm \sqrt{f^{2}-eg}\right) $ es $\displaystyle \mathcal{C}^{\infty } $ puesto que la raíz nunca se anula (porque es el numerador de la curvatura).
+Así, tenemos que $\displaystyle V_{i}=\left(1, -f \pm \sqrt{f^{2}-eg}\right) $ que es $\displaystyle \mathcal{C}^{\infty } $ puesto que la raíz nunca se anula (porque es el numerador de la curvatura, véase el teorema 3.5).
 \end{enumerate}
 \end{observation}
 \begin{eg}[Silla de montar]
 	Recordamos que para $\displaystyle \textbf{x} \left(u,v\right)=\left(u,v,uv\right) $ teníamos que 
 	\[ II = \frac{1}{1 + u^{2}+v^{2}}\begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix} .\]
-	Tenemos que 
+	Calculamos los campos de vectores que nos den las direcciones asintóticas: 
 	\[\left(a,b\right)\begin{pmatrix} e & f \\ f & g \end{pmatrix}\begin{pmatrix}  a \\ b \end{pmatrix} = 0 \Rightarrow ab = 0 .\]
 Obtenemos $\displaystyle V_{1} = \left(0,1\right)_{\mathcal{B}_{ \textbf{x} }} $ y $\displaystyle V_{2}=\left(1,0\right)_{\mathcal{B}_{ \textbf{x} }} $. 
 \end{eg}
 \begin{definition}[Línea asintótica]
-Se llama \textbf{línea asintótica} a $\displaystyle \alpha : J \to Hip\subset S $ regular con $\displaystyle II\left(\alpha'\left(t\right)\right)\equiv 0 $, $\displaystyle \forall t \in J $. 
+Se llama \textbf{línea asintótica} a la curva $\displaystyle \alpha : J \to \text{Hip}\subset S $ regular con $\displaystyle II\left(\alpha'\left(t\right)\right)\equiv 0 $, $\displaystyle \forall t \in J $. 
 \end{definition}
 \begin{observation}
 Podemos hacer algunas observaciones:
 \begin{enumerate}
-\item $\displaystyle \alpha\left(t\right) $ línea asintótica suge direcciones principales.
-\item $\displaystyle V_{1} $, $\displaystyle V_{2} $ campos $\displaystyle \mathcal{C}^{\infty } $ linealmente independientes en $\displaystyle Hip\subset S $, las lineas asintóticas son las líneas de flujo de $\displaystyle V_{1} $ y $\displaystyle V_{2} $ (existen y son $\displaystyle \mathcal{C}^{\infty } $).
-\item $\displaystyle \kappa_{n}\left(\alpha'\left(t\right)\right)\equiv 0 $, $\displaystyle \forall t \in J $ y $\displaystyle \left\langle \alpha''\left(t\right), N \right\rangle \equiv 0 $, $\displaystyle \forall t \in J $.
-\item No existen si $\displaystyle K \geq 0 $. 
-\item Interpretación geométrica. Recordamos que cuando hablábamos de líneas de curvatura $\displaystyle \mathcal{W} \cdot \alpha' | | \alpha' $. Cuando hablamos de líneas asintóticas $\displaystyle \mathcal{W} \cdot \alpha' \perp \alpha ' $. Esto es equivalente a que 
+\item Las líneas asintóticas no existen si $\displaystyle K \geq 0 $ puesto que en este caso no están definidas las direcciones asintóticas.
+\item Los campos $\displaystyle V_{1} $, $\displaystyle V_{2} $ de clase $\displaystyle \mathcal{C}^{\infty } $ calculados en la observación anterior linealmente independientes en $\displaystyle \text{Hip}\subset S $ y las lineas asintóticas son las líneas de flujo de $\displaystyle V_{1} $ y $\displaystyle V_{2} $ (existen y son $\displaystyle \mathcal{C}^{\infty } $, como se ha visto en la observación anterior). 
+\item Por \textbf{(2)} es fácil concluir que por cada punto $\displaystyle p \in S $ con $\displaystyle K\left(p\right)<0 $ pasan dos líneas asintóticas.
+\item Por definición, son equivalentes que $\displaystyle \kappa_{n}\left(\alpha'\left(t\right)\right)\equiv 0 $, $\displaystyle \forall t \in J $ y $\displaystyle \left\langle \alpha''\left(t\right), N \right\rangle \equiv 0 $, $\displaystyle \forall t \in J $. 
+\item Interpretación geométrica. Recordamos que cuando hablábamos de líneas de curvatura estudiábamos el caso en el que $\displaystyle \mathcal{W}( \alpha') | | \alpha' $. Cuando hablamos de líneas asintóticas estudiamos el caso $\displaystyle \mathcal{W} ( \alpha') \perp \alpha ' $. Esto es equivalente a que 
 	\[ II\left(\alpha'\right)=\left\langle \mathcal{W} \cdot \alpha', \alpha' \right\rangle \equiv 0 \iff -dN\left(\alpha'\right)\perp \alpha' \iff \left(N\circ \alpha \right)'\left(t\right)\perp \alpha'\left(t\right), \; \forall t \in J .\]
 \item La EDO a resolver es 
-	\[\left(u', v'\right)\begin{pmatrix} e & f \\ f & g \end{pmatrix}\begin{pmatrix} u'\\ v' \end{pmatrix}\equiv 0 .\]
-	Nos queda
+	\[\left(u', v'\right)\begin{pmatrix} e & f \\ f & g \end{pmatrix}\begin{pmatrix} u'\\ v' \end{pmatrix}\equiv 0 ,\]
+es decir
 	\[e\left(u'\right)^{2}+2fu'v' + g\left(v'\right)^{2}=0 .\]
 \end{enumerate}
 \end{observation}
@@ -616,24 +616,42 @@ Además,
 \[K = \frac{eg-f^{2}}{EG-F^{2}}=\frac{\frac{z'r\kappa_{\gamma }\|\gamma'\|^{2}}{\|\gamma'\|}}{r^{2}\|\gamma'\|^{2}}=\frac{z'\kappa_{\gamma }}{r\|\gamma'\|} .\]
 Por otro lado
 \[N = \left(\frac{z'}{\|\gamma'\|}\cos \varphi, \frac{z'}{\|\gamma'\|}\sin \varphi, -\frac{\gamma'}{\|\gamma'\|}\right)\quad \text{y} \quad \kappa^{pl}_{\gamma } = \frac{\begin{vmatrix} r' & r'' \\ z' & z'' \end{vmatrix} }{\|\gamma'\|^{3}} .\]
-Tenemos que $\displaystyle \alpha' = \left(\varphi', v'\right)_{\mathcal{B}_{ \textbf{x} }} $. Esto es, 
+Consideremos $\displaystyle \alpha' = \left(\varphi', v'\right)_{\mathcal{B}_{ \textbf{x} }} $ línea asintótica. Tendremos que 
 \[e\left(\varphi'\right)^{2} + 2f\varphi' v' g\left(v'\right)^{2}=0 .\]
+Sustituyendo los valores con los que hemos calculado antes,
 \[ -\frac{z'r}{\|\gamma'\|}\left(\gamma'\right)^{2}-\kappa_{\gamma }\|\gamma'\|^{2}\left(v'\right)^{2}=0 \Rightarrow \left(v'\right)^{2} = -\frac{z'r}{\|\gamma'\|^{3}\kappa_{\gamma }}\left(\varphi'\right)^{2}.\]
 De donde se deduce
 \[\frac{dv}{dt}=\pm \sqrt{-\frac{z'r}{\|\gamma'\|^{3}\kappa_{\gamma }}}\frac{d\varphi}{dt} \iff \int \frac{1}{\sqrt{-\frac{z'\left(v\right)r\left(v\right)}{\|\gamma'\left(v\right)\|^{3}\kappa_{\gamma }\left(v\right)}}} \; dv = \pm \int  \; d\varphi .\]
 \end{eg}
-\begin{eg}[Hiperboloide]
-	Aplicar lo del ejemplo anterior con la curva $\displaystyle \gamma\left(v\right)=\left(\cosh v, \sinh v\right) $. 
-	% terminar el ejemplo
-	La solución nos da $\displaystyle \varphi = \pm 2\arctan\left(e^{v}\right) + K $ y $\displaystyle v = \log\left(\tan\left(\frac{\varphi-K}{2}\right)\right) $. La $\displaystyle K $ traslada a la derecha, es decir, es la rotación en el hiperboloide. Por tanto, podemos limitarnos a estudiar el caso $\displaystyle K = 0 $, esto es $\displaystyle v = \log\left(\tan \frac{\varphi}{2}\right) $, $\displaystyle \varphi\left(0, \pi \right) $. Tenemos que 
-	\[\cosh v=\frac{e^{v}+e^{-v}}{2}=\frac{\tan\frac{\varphi}{2}+c\tan\frac{\varphi}{2}}{2} \quad \text{y} \quad \sinh v = \frac{e^{v}-e^{-v}}{2}=\frac{\tan\frac{\varphi}{2}-c\tan\frac{\varphi}{2}}{2} .\]
+\begin{eg}[Hiperboloide de una hoja]
+	Apliquemos los cálculos del ejemplo anterior al hiperboloide de una hoja, que se puede ver como la superficie de revolución generada por la curva $\displaystyle \gamma\left(v\right)=\left(\cosh v, \sinh v\right) $ y viene parametrizado por
+	\[ \textbf{x} \left(\varphi, v\right)=\left(\cos \varphi \cosh v, \sin \varphi \cosh v, \sinh v\right) .\]
+	Tenemos que 
+	\[\gamma'\left(v\right)=\left(\sinh v, \cosh v\right), \quad \|\gamma'\| = \sqrt{\sinh^{2}v + \cosh^{2}v} \quad \text{y} \quad \gamma''=\left(\cosh v, \sinh v\right) .\]
+Además, 
+\[\kappa_{\gamma }=\frac{\begin{vmatrix} \sinh v & \cosh v\\ \cosh v & \sinh v \end{vmatrix} }{\|\gamma'\|}=-\frac{1}{\|\gamma'\|^{3}} .\]
+Calculando ahora la línea asintótica con la ecuación que dedujimos del ejemplo anterior:
+\[\pm \varphi + K = \int \frac{dv}{\cosh v}  .\]
+	De esta forma obtenemos  
+	\[\varphi = \pm 2\arctan\left(e^{v}\right) + K\quad \text{y} \quad v = \log\left(\tan\left(\frac{\varphi-K}{2}\right)\right) .\]
+	 La $\displaystyle K $ traslada a la derecha, es decir, es la rotación en el hiperboloide. Por tanto, podemos limitarnos a estudiar el caso $\displaystyle K = 0 $, esto es $\displaystyle v = \log\left(\tan \frac{\varphi}{2}\right) $ con $\displaystyle \varphi \in\left(0, \pi \right) $. Tenemos que 
+	\[\cosh v=\frac{e^{v}+e^{-v}}{2}=\frac{\tan\frac{\varphi}{2}+\cot\frac{\varphi}{2}}{2} \quad \text{y} \quad \sinh v = \frac{e^{v}-e^{-v}}{2}=\frac{\tan\frac{\varphi}{2}-\cot\frac{\varphi}{2}}{2} .\]
 	Así, nos queda
-	\[\alpha\left(\varphi\right)=\left(\cosh v \cos \varphi, \cosh v \sin \varphi, \sinh v\right)= \ldots .\]
-	% rellenar con lo de la ecuación anterior
-	% supuestamente esto es una recta
-	% completar con foto
+	\[
+	\begin{split}
+		\alpha\left(\varphi\right)= &\left(\cosh v \cos \varphi, \cosh v \sin \varphi, \sinh v\right)\\
+		= & \left(\frac{1}{2}\left(\tan \frac{\varphi}{2}+\cot \frac{\varphi}{2}\right)\cos \varphi, \frac{1}{2}\left(\tan \frac{\varphi}{2} + \cot\frac{\varphi}{2}\right)\sin \varphi, \frac{1}{2}\left(\tan \frac{\varphi}{2}-\cot \frac{\varphi}{2}\right)\right).
+	\end{split}
+	\]
+Si simplificamos llegamos a que esto es una recta!	
 \end{eg}
-% completar con el lema de la foto
+\begin{lema}
+Toda recta en $\displaystyle S $ es línea asintótica.
+\end{lema}
+\begin{proof}
+Consideremos una recta $\displaystyle \beta  $ contenida en $\displaystyle S $. Basta con ver que $\displaystyle \kappa_{n}\left(\beta \right)=\left\langle \beta''\left(0\right), N \right\rangle =0 $ puesto que $\displaystyle \beta''\left(s\right)\equiv 0 $ si está parametrizada por arco.
+\end{proof}
+
 \section{Curvatura geodésica. Geodésicas}
 Sea $\displaystyle S $ una superficie regular y $\displaystyle \alpha : J \to S $ una curva regular p.p.a. 
 \begin{definition}[Triedro de Darboux]

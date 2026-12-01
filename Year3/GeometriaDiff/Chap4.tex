@@ -1,5 +1,5 @@
 \chapter{Geometría intrínseca}
-% 23/10/26
+% 23/11/26
 Estudia $\displaystyle S $ desde dentro. Lo que mide Planito. Lo que sale de conocer la primera forma fundamental.
 \begin{definition}[Distancia dentro de una superficie]
 Dados $\displaystyle P,Q\in S $ en $\displaystyle S $ conexa se define la distancia entre $\displaystyle P $ y $\displaystyle Q $ como
@@ -348,4 +348,80 @@ Tenemos que
 	= & u'' \textbf{x} _{u} + v'' \textbf{x} _{v} + u'^{2} \left(\Gamma^{1}_{11} \textbf{x} _{u} + \Gamma^{2}_{11} \textbf{x} _{v} + e N\right) + 2u'v'\left(\Gamma^{1}_{12} \textbf{x} _{u}+ \Gamma^{2}_{12} \textbf{x} _{v} + fN\right) + v'^{2}\left(\Gamma^{1}_{22} \textbf{x} _{u} + \Gamma^{2}_{22} \textbf{x} _{v} + gN\right) | | N.
 \end{split}
 \]
+% 30/11/26
+Sea $\displaystyle \gamma\left(t\right)= \textbf{x} \left(u\left(t\right), v\left(t\right)\right) $ geodésica. Tenemos que la EDO de la geodésica es
+\[
+\begin{cases}
+u'' = -\Gamma^{1}_{11}u'^{2} -2\Gamma^{1}_{12}u'v'-\Gamma^{1}_{22}v'^{2} \\
+v'' = -\Gamma^{2}_{11}u'^{2} -2\Gamma^{2}_{12}u'v' -\Gamma^{2}_{22}v'^{2}
+\end{cases}
+.\]
+\begin{observation}
+\begin{enumerate}
+\item Las geodésicas son intrínsecas. 
+\item Si $\displaystyle F : S_{1}\to S_{2} $ es una isometría local y $\displaystyle \gamma\left(t\right) $ es una curva en $\displaystyle S_{1} $, se tiene que $\displaystyle \gamma\left(t\right) $ es geodésica en $\displaystyle S_{1} $ si y sólo si $\displaystyle F\circ \gamma\left(t\right) $ es geodésica en $\displaystyle S_{2} $. 
+\end{enumerate}
+\end{observation}
+\begin{eg}[Ejercicio 13, Hoja 5]
+Todas las geodésicas del cilindro son
+\[F : S_{1}\to S_{2} : \left(u,v,0\right)\to \left(\cos u, \sin u, v\right) ,\]
+isometría, con $\displaystyle S_{1} $ el plano y $\displaystyle S_{2} $ el cilindro. Tenemos que 
+\[\gamma\left(t\right)=\left(at + b, ct + d, 0\right) ,\]
+es geodésica en $\displaystyle S_{1} $, así casi salen todas. De esta forma, 
+\[F\circ \gamma\left(t\right) = \left(\cos\left(at + b\right), \sin \left(at + b\right), ct + d\right) ,\]
+es geodésica en $\displaystyle S_{2} $. Es una hélice. 
+% mirar foto
+\end{eg}
+% añadir una observación que esta en la foto y no me ha dado tiempo a copiar
+\begin{prop}
+Dado $\displaystyle p = \textbf{x} \left(u_{0}, v_{0}\right) $ y $\displaystyle \vec{v}=\left(a,b\right)_{\mathcal{B}_{ \textbf{x} }}\in T_{p}S $, existe una única geodésica $\displaystyle \gamma_{p, \vec{v}}\left(t\right) $ tal que 
+\[
+\begin{cases}
+\gamma_{p,\vec{v}}\left(0\right)=p \\
+\gamma'_{p,\vec{v}}\left(0\right)=\vec{v}
+\end{cases}
+.\]
+\end{prop}
+\begin{eg}
+En $\displaystyle \mathbb{S}^{2} $ tenemos que cada $\displaystyle p \in \mathbb{S}^{2} $ y $\displaystyle \vec{v}\in T_{p}\mathbb{S}^{2} $ existe un círculo máximo: $\displaystyle \mathcal{L}\left(p, \vec{v}\right)\cap \mathbb{S}^{2} $, que da una geodésica por $\displaystyle p $ con velocidad $\displaystyle \vec{v} $. Así, todas las geodésicas en $\displaystyle \mathbb{S}^{2} $ son círculos máximos.
+\end{eg}
+%continuación de la obserción, concretamente es la #4
+\begin{observation}
+$\displaystyle \|\gamma'_{p, \vec{v}}\left(t\right)\| \equiv c_{0}= \|\vec{v}\| $.
+\end{observation}
+\begin{eg}[Cono]
+	Consideremos el cono parametrizado por 
+	\[ \textbf{x} \left(\varphi, s\right)=\left(s \sin a \cos \varphi, s \sin a \sin \varphi, s \cos a\right) .\]
+	Se puede comprobar que los símbolos de Christoffel son:
+	\[\Gamma^{2}_{11}=-s \sin ^{2}a, \quad \Gamma^{1}_{12} = \frac{1}{s}, \quad \Gamma^{k}_{ij}\equiv 0 \; \text{el resto} .\]
+Queremos calcular las geodésicas del cono, cogemos $\displaystyle \gamma\left(t\right)= \textbf{x} \left(\varphi\left(t\right), s\left(t\right)\right) $. Buscamos la solución de la EDO,
+\[
+\begin{cases}
+\varphi'' = -\frac{2}{s}s'\varphi'\\
+s'' = s\varphi'^{2}\sin ^{2}a
+\end{cases}
+.\]
+% lo hemos intentado resolver pero es un coñazo
+\end{eg}
+\begin{observation}
+	Tenemos $\displaystyle d _{S}\left(p,q\right)= \inf \left\{ \ell\left(\alpha \right)\; : \; \alpha : \left[0,1\right] \to S, \; \alpha\left(0\right)=p, \; \alpha\left(1\right)=q\right\}  $. 
+\end{observation}
+\begin{theorem}
+$\displaystyle d _{S} $ es una distancia y además $\displaystyle \mathcal{T}_{d _{S}}=\mathcal{T}_{u} $. 
+\end{theorem}
+% continuamos con las observaciones
+\begin{observation}
+	\begin{enumerate}
+	\item Si existe $\displaystyle \gamma: \left[0,1\right] \to S $ con $\displaystyle \gamma\left(0\right)=p $ y $\displaystyle \gamma\left(1\right)=q $ tal que $\displaystyle \ell\left(\gamma \right)= d _{S}\left(p,q\right) $, entonces es geodésica.
+	\item Puede ser que no haya geodésica. Basta con considerar $\displaystyle \mathbb{S}^{2} \backslash \left\{ a,b\right\}  $ (le quitamos dos puntos) que están en la geodésica de $\displaystyle p $ y $\displaystyle q $. Entonces no hay geodésica que une $\displaystyle p $ con $\displaystyle q $. Si sólo le quitamos un punto, entonces sí hay una geodésica pero es bastante larga. 
+		% poner imagen de la foto
+	\end{enumerate}
+\end{observation}
+\begin{prop}
+\begin{enumerate}
+\item Si $\displaystyle p $ y $\displaystyle q $ están cerca de forma que $\displaystyle d _{S}\left(p,q\right)<\epsilon _{0} $ o $\displaystyle q \in B_{\epsilon _{0}}\left(p\right) $, entonces existe una única geodésica $\displaystyle \gamma  $ tal que $\displaystyle d _{S}\left(p,q\right) = \ell\left(\gamma \right) $ y además está en la bola.
+\item Si $\displaystyle S $ es compacta, siempre existe una geodésica minimizante.
+\end{enumerate}
+\end{prop}
+
 
