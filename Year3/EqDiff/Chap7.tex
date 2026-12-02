@@ -76,7 +76,7 @@ La unicidad es consecuencia inmediata del lema anterior. La existencia se deduce
 Por el corolario anterior podemos denotar por $\displaystyle \gamma_{x_{0}} $ a la única órbita que contiene a $\displaystyle x_{0}\in \Omega  $. 
 \end{notation}
 \begin{observation}
-	Si $\displaystyle x_{0} $ es un punto de equilibrio, tendremos que $\displaystyle \gamma_{x_{0}} = \left\{ x_{0}\right\}  $. En caso contrario, $\displaystyle \gamma_{x_{0}} $ no puede incluir ningún punto de equilibrio. Además, en este caso tendríamos que $\displaystyle f\left(x\right)\neq 0 $, $\displaystyle \forall x \in \gamma_{x_{0}} $. 
+	Si $\displaystyle x_{0} $ es un punto de equilibrio, tendremos que $\displaystyle \gamma_{x_{0}} = \left\{ x_{0}\right\}  $. En caso contrario, $\displaystyle \gamma_{x_{0}} $ no puede incluir ningún punto de equilibrio. Además, en este caso tendremos que $\displaystyle f\left(x\right)\neq 0 $, $\displaystyle \forall x \in \gamma_{x_{0}} $. 
 \end{observation}
 \begin{prop}
 Si $\displaystyle x_{0}\in \Omega  $ no es un punto de equilibrio entonces $\displaystyle \gamma_{x_{0}} $ es una curva regular de clase $\displaystyle \mathcal{C}^{2} $ cuyo vector tangente unitario en $\displaystyle \overline{x}\in \gamma_{x_{0}} $ es $\displaystyle \frac{f\left(\overline{x}\right)}{ \left|f\left(\overline{x}\right)\right|} $. 
@@ -90,20 +90,26 @@ puesto que $\displaystyle \varphi\left(t; x_{0}\right) $ nunca es punto de equil
 \[\frac{\frac{\partial \varphi}{\partial t}\left(t; x_{0}\right)}{ \left|\frac{\partial \varphi}{\partial t}\left(t; x_{0}\right)\right|}=\frac{f\left(\varphi\left(t; x_{0}\right)\right)}{ \left|f\left(\varphi\left(t; x_{0}\right)\right)\right|} .\]
 \end{proof}
 \begin{prop}
-	Si $\displaystyle y\left(t\right) $ es solución del sistema autónomo $\displaystyle x' = f\left(x\right) $ tal que $\displaystyle y\left(t\right)\xrightarrow{t \to \beta_{+ }} \xi \in \Omega $, entonces $\displaystyle \xi $ es un punto de equilibrio del sistema. 
+	Si $\displaystyle y\left(t\right) $ es solución del sistema autónomo $\displaystyle x' = f\left(x\right) $ tal que 
+	\[y\left(t\right)\xrightarrow{t \to \beta_{\pm }} \xi \in \Omega ,\]
+	entonces $\displaystyle \xi $ es un punto de equilibrio del sistema y $\displaystyle \beta_{\pm}=\pm \infty $. 
 \end{prop}
 \begin{proof}
-Por definición de convergencia, tenemos que existe $\displaystyle T \in [0, \beta_{+}) $ tal que $\displaystyle \left|y\left(t\right)-\xi\right|<1 $, $\displaystyle \forall t \in [T, \beta_{+}) $. Aplicando la desigualdad triangular, 
+Lo demostramos sólo para el caso de $\displaystyle \lim_{t \to \beta_{+}}y\left(t\right)=\xi $ puesto que el caso de $\displaystyle \beta_{-} $ es análogo. 
+\begin{itemize}
+\item Por definición de convergencia, tenemos que existe $\displaystyle T \in [0, \beta_{+}) $ tal que $\displaystyle \left|y\left(t\right)-\xi\right|<1 $, $\displaystyle \forall t \in [T, \beta_{+}) $. Aplicando la desigualdad triangular, 
 \[ \left|y\left(t\right)\right|\leq 1 + \left|\xi\right|, \; \forall t \in [T, \beta_{+}) .\]
 Por otro lado, como $\displaystyle y $ es continua tenemos que $\displaystyle \left|y\right| $ está a cotado en $\displaystyle t \in \left[0, T\right]  $. Así, $\displaystyle y\left(t\right) $ está acotada en $\displaystyle [0, \beta_{+}) $ por lo que existe $\displaystyle C \in \R $ tal que 
 \[ \left|y\left(t\right)\right|\leq C, \; \forall t \in [0, \beta_{+}) .\]
-Como consecuencia del teorema de fuga de compactos debe ser que $\displaystyle \beta_{+ }= \infty $. Fijando $\displaystyle h > 0 $ tenemos que para cada $\displaystyle j \in \left\{ 1, \ldots, n\right\}  $ 
+Como consecuencia del teorema de fuga de compactos debe ser que $\displaystyle \beta_{+ }= \infty $.
+\item Fijando $\displaystyle h > 0 $ tenemos que aplicando el teorema del valor medio para cada $\displaystyle j \in \left\{ 1, \ldots, n\right\}  $ 
 \[y_{j}\left(t + h\right)-y_{j}\left(t\right) = hy_{j}'\left(\tau_{th}\right),\]
-donde $\displaystyle \tau_{th}\in \left(t, t+ h\right) $ viene dado por el teorema del valor medio. Así, 
+con $\displaystyle \tau_{th}\in \left(t, t+ h\right) $. Así, 
 \[y_{j}\left(t + h\right)-y_{j}\left(t\right)=hf_{j}\left(y\left(\tau_{th}\right)\right).\]
 Haciendo $\displaystyle t \to \infty $, 
 \[0 = \xi_{j}-\xi_{j} = hf_{j}\left(\xi\right), \; \forall j \in \left\{ 1, \ldots, n\right\}  .\]
 Así, tenemos que $\displaystyle f\left(\xi\right)=0 $ por lo que $\displaystyle \xi $ es un punto de equilibrio.
+\end{itemize}
 \end{proof}
 \begin{definition}[Órbitas homoclínicas y heteroclínicas]
 Sea $\displaystyle \gamma = \gamma\left(y\right) $ una órbita del sistema $\displaystyle x' = f\left(x\right) $, entonces decimos que es
@@ -122,7 +128,7 @@ Diremos que una función $\displaystyle y : \R \to \R^{n} $ es
 \end{itemize}
 \end{definition}
 \begin{observation}
-Si $\displaystyle y $ no es continua, puede no tener periodo minimal. Basta con considerar la función de Dirichlet
+Supongamos que $\displaystyle y $ es una función $\displaystyle T $-periódica. Si $\displaystyle y $ no es continua, puede no tener periodo minimal. Basta con considerar la función de Dirichlet
 \[x \to 
 \begin{cases}
 0, \; x \not\in \Q \\
@@ -136,7 +142,7 @@ Si $\displaystyle y\left(t\right) $ es solución de un sistema autónomo tal que
 \end{prop}
 \begin{proof}
 Si $\displaystyle x_{0}:=y\left(t_{1}\right)=y\left(t_{2}\right) $, tenemos que 
-\[y\left(t\right)=\varphi\left(t; t_{1}, x_{0}\right)=\varphi\left(t-t_{1}; x_{0}\right)\quad \text{y} \quad y\left(t\right)=\varphi\left(t; t_{2}, x_{0}\right)=\varphi\left(t_{1}-t_{2}; x_{0}\right) .\]
+\[y\left(t\right)=\varphi\left(t; t_{1}, x_{0}\right)=\varphi\left(t-t_{1}; x_{0}\right)\quad \text{y} \quad y\left(t\right)=\varphi\left(t; t_{2}, x_{0}\right)=\varphi\left(t-t_{2}; x_{0}\right) .\]
 De esta forma, $\displaystyle y\left(t\right)=y\left(t+t_{1}-t_{2}\right) $, $\displaystyle \forall t  $, por lo que $\displaystyle y $ es $\displaystyle \left|t_{1}-t_{2}\right| $-periódica. 
 \end{proof}
 \begin{observation}
@@ -154,15 +160,19 @@ obtenemos la solución $\displaystyle \left(x\left(t\right), y\left(t\right)\rig
 \[\begin{pmatrix} \sin 0 \\ \cos 0  \end{pmatrix}=\begin{pmatrix} 0 \\ 1 \end{pmatrix}\neq \begin{pmatrix} 0 \\ - 1 \end{pmatrix}=\begin{pmatrix} \sin \pi \\ \cos \pi \end{pmatrix} .\]
 \end{eg}
 \begin{definition}[Curva simple]
-Decimos $\displaystyle \Gamma \subset \R^{n} $ es una \textbf{curva simple} si $\displaystyle \forall p \in \gamma  $, existe $\displaystyle \epsilon > 0 $ y $\displaystyle g \in \mathcal{C}\left(\left(0,1\right), \R^{n}\right) $ tal que $\displaystyle \Gamma \cap B_{\epsilon }\left(p\right)=\Imagen\left(g\right) $. Además, diremos que es:
+Decimos $\displaystyle \Gamma \subset \R^{n} $ es una \textbf{curva simple} si $\displaystyle \forall p \in \gamma  $, existe $\displaystyle \epsilon > 0 $ y $\displaystyle g : \left(0,1\right)\to \Gamma \cap B_{\epsilon }\left(p\right) $ homeomorfismo. Además, diremos que es:
 \begin{itemize}
 \item \textbf{simple abierta} si existe $\displaystyle g \in \mathcal{C}\left(\left(0,1\right), \R^{n}\right) $ inyectiva tal que $\displaystyle \Gamma = \Imagen\left(g\right) $.
 \item \textbf{simple cerrada} si existe $\displaystyle g \in \mathcal{C}\left(\left[0,1\right] , \R^{n}\right) $ inyectiva en $\displaystyle [0,1) $ con $\displaystyle g\left(0\right)=g\left(1\right) $ y $\displaystyle \Gamma = \Imagen\left(g\right) $. 
 \end{itemize}
 
 \end{definition}
-\begin{observation}
-La definición de curva simple es equivalente a que $\displaystyle \Gamma  $ no tiene autointersecciones. 
+\begin{observation} Podemos hacer algunas observaciones:
+	\begin{enumerate}
+	\item La definición de curva simple es equivalente a que $\displaystyle \Gamma  $ no tenga autointersecciones.
+	\item Toda curva simple es necesariamente abierta o cerrada, de forma excluyente. 
+	\item Por compacidad, una curva simple abierta nunca puede contener a una cerrada.
+	\end{enumerate} 
 \end{observation}
 \begin{theorem}[Clasificación de órbitas]
 Sea $\displaystyle \gamma\subset \R^{n} $ órbita de un sistema autónomo, entonces se puede dar una de estas tres posibilidades:

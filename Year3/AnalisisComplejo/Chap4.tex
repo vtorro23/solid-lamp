@@ -214,7 +214,7 @@ Vamos a ver ahora que el segundo término va a 0 si $\displaystyle \epsilon \to 
 \]
 Hemos usado que $\displaystyle \left|\xi-z\right|\geq d\left(z, \partial D\left(z_{0}, \epsilon \right)\right) $. Así, nos queda que si $\displaystyle \epsilon \to 0^{+} $, 
 \[f\left(z\right)=\frac{1}{2\pi i}\int _{ \left|z-z_{0}\right|=r}\frac{f\left(\xi\right)}{\xi-z} \; d\xi, \; \forall z \in D\left(z_{0}, r\right)\backslash \left\{ z_{0}\right\}  .\]
-Por el teorema de derivación bajo el signo de la integral, la parte derecha de la igualdad anteriores una función holomorfa en $\displaystyle D\left(z_{0}, r\right) $ y coincide con $\displaystyle f $ en $\displaystyle D\left(z_{0}, r\right)\backslash \left\{ z_{0}\right\}  $. 
+Por el teorema de derivación bajo el signo de la integral, la parte derecha de la igualdad anterior es una función holomorfa en $\displaystyle D\left(z_{0}, r\right) $ y coincide con $\displaystyle f $ en $\displaystyle D\left(z_{0}, r\right)\backslash \left\{ z_{0}\right\}  $. 
 \end{proof}
 \begin{observation}
 El recíproco del teorema anterior es obvio por lo que obtenemos una caracterización de las singularidades evitables para funciones holomorfas.
@@ -258,13 +258,13 @@ Así, si $\displaystyle 0 < \left|z-z_{0}\right|<\delta_{1} $, es
 	,\]
 	es tal que $\displaystyle g \in \mathcal{H}\left(D\left(z_{0}, \epsilon \right)\backslash \left\{ z_{0}\right\} \right) $ puesto que $\displaystyle \lim_{z \to z_{0}} \left|f\left(z\right)\right|=\infty  $. Además, $\displaystyle g $ es continua en $\displaystyle z_{0} $ por lo que está acotada en $\displaystyle D\left(z_{0}, \epsilon \right)\backslash \left\{ z_{0}\right\}  $. Por el teorema de Riemann, se tiene que 
 	\[g\in \mathcal{H}\left(D\left(z_{0}, \epsilon \right)\right) .\]
-\item[(3) $\displaystyle \Rightarrow $ (4)] Puesto que $\displaystyle g $ no es idénticamente nula podemos escribir
+\item[(3) $\displaystyle \Rightarrow $ (4)] Puesto que $\displaystyle g $ no es idénticamente nula existe $\displaystyle N \in \N $ tal que
 	\[g\left(z\right)=\left(z-z_{0}\right)^{N}\sum^{\infty}_{k = 0}c_{k}\left(z-z_{0}\right)^{k}, \; c_{0}\neq 0 .\]
 Así, 
-\[f\left(z\right)=\frac{1}{\left(z-z_{0}\right)^{n}\sum^{\infty}_{k = 0}c_{k}\left(z-z_{0}\right)tdk} .\]
+\[f\left(z\right)=\frac{1}{\left(z-z_{0}\right)^{N}\sum^{\infty}_{k = 0}c_{k}\left(z-z_{0}\right)tdk} .\]
 Así, ya que $\displaystyle \frac{1}{\sum^{\infty}_{k = 0}c_{k}\left(z-z_{0}\right)^{k}} $ es holomorfa en $\displaystyle D\left(z_{0}, \epsilon \right) $ para algún $\displaystyle \epsilon > 0 $ (puesto que $\displaystyle c_{0}\neq 0 $), tenemos que 
 \[f\left(z\right)=\frac{h\left(z\right)}{\left(z-z_{0}\right)^{N}}\quad \text{y} \quad h\left(z_{0}\right)\neq 0 .\]
-\item[(4) $\displaystyle \Rightarrow $ (1)] Si $\displaystyle f \left(z\right)=\frac{h\left(z\right)}{\left(z-z_{0}\right)^{N}} $ con $\displaystyle h \in \mathcal{H}\left(D\left(z_{0}, \epsilon \right)\right) $ y $\displaystyle h\left(z_{0}\right)\neq 0 $, expandiendo en serie tenemos que 
+\item[(4) $\displaystyle \Rightarrow $ (1)] Si $\displaystyle f \left(z\right)=\frac{h\left(z\right)}{\left(z-z_{0}\right)^{N}} $ con $\displaystyle h \in \mathcal{H}\left(D\left(z_{0}, \epsilon \right)\right) $ y $\displaystyle h\left(z_{0}\right)\neq 0 $, expandiendo $\displaystyle h $ en su serie de Taylor tenemos que 
 	\[f\left(z\right)=\frac{1}{\left(z-z_{0}\right)^{N}}\sum^{\infty}_{n = 0}a_{n}\left(z-z_{0}\right)^{n} = \frac{a_{0}}{\left(z-z_{0}\right)^{N}}+ \cdots + 
 	\frac{a_{N-1}}{z-z_{0}}+a_{N}+\sum^{\infty }_{n = 1}a_{n+ N}\left(z-z_{0}\right)^{n + N}.\]
 	Por tanto, $\displaystyle f $ tiene un polo de orden $\displaystyle N $ en $\displaystyle z = z_{0} $. 

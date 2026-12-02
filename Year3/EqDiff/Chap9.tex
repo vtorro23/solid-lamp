@@ -1,0 +1,61 @@
+\chapter{Dinámica local en puntos de equilibrio}
+\begin{definition}[Punto de equilibrio hiperbólico]
+Diremos que $\displaystyle \overline{x}\in \Omega  $ es un \textbf{punto de equilibrio hiperbólico} de $\displaystyle x' = f\left(x\right) $ si $\displaystyle f\left(\overline{x}\right)=0 $ y además $\displaystyle Df\left(\overline{x}\right) $ no tiene autovalores con parte real nula.
+\end{definition}
+\begin{observation}
+En los puntos de equilibrio hiperbólicos linealización siempre decide la estabilidad.
+\end{observation}
+Vamos a ver que cerca de estos puntos el diagrama de fases del sistema no lineal $\displaystyle x' = f\left(x\right) $ es similar al de $\displaystyle y' = Df\left(\overline{x}\right)y $. 
+\begin{theorem}[Teorema de Hardman-Gronman]
+Sea $\displaystyle \overline{x}\in \Omega  $ un punto de equilibrio hiperbólico del sistema $\displaystyle x' = f\left(x\right) $. Entonces, existe un entorno $\displaystyle U $ de $\displaystyle \overline{x} $ y un entorno $\displaystyle V $ del origen tales que 
+\[h\circ \varphi=e^{tDf\left(\overline{x}\right)}\circ h ,\]
+con $\displaystyle h : U \to V $ es un homeomorfismo y $\displaystyle \varphi $ es el flujo del sistema $\displaystyle x' = f\left(x\right) $. 
+\end{theorem}
+\begin{observation} Se pueden hacer un par de observaciones:
+	\begin{enumerate}
+	\item Es sencillo ver que, con las hipótesis del teorema anterior, $\displaystyle e^{tDf\left(\overline{x}\right)} $ es el flujo del sistema $\displaystyle y' = Df\left(\overline{x}\right)y $.
+	\item La función $\displaystyle h $ transforma órbitas del sistema no lineal en órbitas del sistema lineal. Así, el diagrama de fases de $\displaystyle x'=f\left(x\right) $ en $\displaystyle U $ es una deformación del de $\displaystyle y = Df\left(\overline{x}\right)y $. 
+	\end{enumerate}
+\end{observation}
+\begin{definition}[Subespacio estable e inestable]
+Dada una matriz $\displaystyle A \in \R^{n \times n}$ tal que $\displaystyle 0 \not\in \Re\left(\sigma\left(A\right)\right) $, que descompone por Jordan como $\displaystyle A = PJP^{-1} $ con $\displaystyle J $ matriz de Jordan ordenda por parte real de los autovalores de menor a mayor. Así, podemos suponer que los primeros $\displaystyle \ell $ autovalores tienen parte real negativa y el resto tienen parte real positiva. Se define:
+\begin{itemize}
+\item El \textbf{subespacio estable} como
+	\[E^{S} = \left\{ x_{0}\in \R^{n} \; : \; \left(P^{-1}x_{0}\right)_{i} = 0, \; \forall i \in \left\{ \ell + 1, \ldots, n\right\} \right\}  .\]
+\item El \textbf{subespacio inestable} como 
+	\[E^{I}= \left\{ x_{0}\in \R^{n} \; : \; \left(P^{-1}x_{0}\right)_{i}=0, \; \forall i \in \left\{ 1, \ldots, \ell\right\} \right\}  .\]
+\end{itemize}
+\end{definition}
+\begin{observation}
+	Si $\displaystyle A $ es diagonalizable, tenemos que 
+	\begin{itemize}
+	\item $\displaystyle E^{S}=\mathcal{L}\left( \left\{ v_{1}, \ldots, v_{\ell}\right\} \right) $ autovectores con $\displaystyle \Re\left(\lambda_{i}\right)<0 $.
+	\item $\displaystyle E^{I}=\mathcal{L}\left( \left\{ v_{\ell + 1}, \ldots, v_{n}\right\} \right) $ autovectores con $\displaystyle \Re\left(\lambda_{i}\right)>0 $. 
+	\end{itemize} 
+	En cualquier caso $\displaystyle \R^{n} = E^{S}\oplus E^{I} $. Además, si $\displaystyle x_{0}\in E^{S}\cup E^{I} $ se tiene que $\displaystyle Ax_{0}\in E^{S}\cup E^{I} $. Se sigue que también $\displaystyle e^{tA}x_{0}\in E^{S}\cup E^{I} $, $\displaystyle \forall t \in \R $. Por tanto, $\displaystyle E^{S} $ y $\displaystyle E^{I} $ son invariantes para el sistema lineal $\displaystyle y' = Ay $. 
+\end{observation}
+\begin{lema}
+Dado $\displaystyle x_{0}\in E^{S} $, entonces $\displaystyle e^{tA}x_{0}\in E^{S} $ y además 
+\[ \left|e^{tA}x_{0}\right|\leq C e^{-\gamma t} \left|x_{0}\right| , \; \forall t \geq 0\]
+donde $\displaystyle C \geq 0 $ constante y $\displaystyle 0 < \gamma < \min_{\Re\left(\lambda \right)<0} \left|\Re\left(\lambda_{i}\right)\right| $. Análogamente, si $\displaystyle x_{0}\in E^{I} $ entonces $\displaystyle e^{tA}x_{0}\in E^{I} $ y además
+\[ \left|e^{tA}x_{0}\right|\leq Ce^{\gamma t} \left|x_{0}\right|, \; \forall t \leq 0 ,\]
+con $\displaystyle C \geq 0 $ constante y $\displaystyle 0 < \gamma < \min_{\Re\left(\lambda \right)>0}\Re\left(\lambda_{i}\right) $. 
+\end{lema}
+\begin{observation}
+	Una consecuencia importante del lema anterior es que $\displaystyle e^{tA}x_{0}\xrightarrow{t \to \infty} 0$ si $\displaystyle x_{0}\in E^{S} $ y $\displaystyle e^{tA}\xrightarrow{t \to -\infty} 0$ si $\displaystyle x_{0}\in E^{I} $. De hecho, también se tiene que 
+	\[e^{tA}x_{0}\xrightarrow{t \to \infty}0 \Rightarrow x_{0}\in E^{S} \quad \text{y} \quad e^{tA}x_{0}\xrightarrow{t \to - \infty}0 \Rightarrow x_{0}\in E^{I} ,\]
+	pero esto último no se deduce de las cotas del lema anterior. 
+\end{observation}
+\begin{definition}[Conjunto estable e inestable local]
+Dado un punto de equilibrio hiperbólico $\displaystyle \overline{x} $ del sistema $\displaystyle x' = f\left(x\right) $ y $\displaystyle \varphi $ el flujo del sistema, para cada abierto $\displaystyle U $ con $\displaystyle \overline{x}\in U $ se define
+\begin{itemize}
+\item El \textbf{conjunto estable local} 
+	\[W^{S}_{}\left(\overline{x}, U\right)= \left\{ z \in U \; : \; \varphi\left(t; z\right)\in U, \; \forall t \geq 0 \; \text{y} \; \varphi\left(t;z\right)\xrightarrow{t \to \infty} \overline{x}\right\}  .\]
+\item El \textbf{conjunto inestable local}
+	\[W^{I}_{}\left(\overline{x}, U\right)= \left\{ z \in U \; : \; \varphi\left(t; z\right)\in U, \; \forall t \geq 0 \; \text{y} \; \varphi\left(t; z\right)\xrightarrow{t \to -\infty}\overline{x}\right\}  .\]
+\end{itemize}
+\end{definition}
+\begin{observation}
+Si el sistema es lineal se tiene que $\displaystyle W^{S/I}\left(0,U\right)=E^{S/I}\cap U $. 
+\end{observation}
+

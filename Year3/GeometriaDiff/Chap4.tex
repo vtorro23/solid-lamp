@@ -423,5 +423,86 @@ $\displaystyle d _{S} $ es una distancia y además $\displaystyle \mathcal{T}_{d
 \item Si $\displaystyle S $ es compacta, siempre existe una geodésica minimizante.
 \end{enumerate}
 \end{prop}
-
+% 1/12/26
+\section{Teorema Egregium de Gauss}
+\begin{theorem}
+$\displaystyle K $ es intrínseco.
+\end{theorem}
+\begin{observation}
+\begin{enumerate}
+\item Hay una fórmula de $\displaystyle K $ con $\displaystyle E $, $\displaystyle F $ y $\displaystyle G $. Comparar con $\displaystyle K = \frac{eg-f^{2}}{EG-F^{2}} $. 
+\item Si $\displaystyle F: S_{1}\to S_{2} $ es isometría local entonces $\displaystyle K_{S_{1}}\left(p\right)=K_{S_{2}}\left(F\left(p\right)\right) $. Un caso es el del plano con el cilindro que ambos tienen curvatura nula.
+\item Si $\displaystyle K_{S_{1}}\neq K_{S_{2}} $ entonces $\displaystyle S_{1} $ y $\displaystyle S_{2} $ no son isométricas ni localmente isométricas.
+\item En $\displaystyle \mathbb{S}^{2} $ tenemos que $\displaystyle K_{\mathbb{S}^{2}}\equiv 1 $ y el plano tiene $\displaystyle K_{\R^{2}}\equiv 0 $, por lo que $\displaystyle \mathbb{S}^{2} $ no es isométrico a $\displaystyle \R^{2} $, esto es, no existen mapas perfectos.
+\end{enumerate}
+\end{observation}
+\begin{eg} Recordamos que para la silla de montar $\displaystyle z = xy $ teníamos $\displaystyle K_{S} = -\frac{1}{\left(1 + x^{2}+y^{2}\right)^{\frac{3}{2}}} $. Ahora, para la silla del mono que viene dada por $\displaystyle z = xy\left(x-y\right) $, por el ejercicio 19 de la hoja 4, $\displaystyle K_{M}\left(p\right)\leq 0 $ y $\displaystyle K_{M}\left(0,0\right)=0 $. Como $\displaystyle K_{S}<0 $ siempre, tendremos que por \textbf{(2)} de la observación anterior, la silla de montar no es localmente isométrica a la silla del mono.
+\end{eg}
+\begin{proof}
+Demostración del teorema del principio. Consideremos la parametrización $\displaystyle \textbf{x} \left(u,v\right) $. Tenemos que
+\[
+\begin{cases}
+\textbf{x} _{uu}=\Gamma^{1}_{11} \textbf{x} _{u} + \Gamma^{2}_{11} \textbf{x} _{v} + eN \\
+\textbf{x} _{uv} = \Gamma^{1}_{12} \textbf{x} _{u} + \Gamma^{2}_{12} \textbf{x} _{v} + fN \\
+\textbf{x} _{vv} = \Gamma^{1}_{22} \textbf{x} _{u} + \Gamma^{2}_{22} \textbf{x} _{v} + gN
+\end{cases}
+.\]
+Hacemos los siguientes cálculos:
+\[\left\langle \textbf{x} _{uu}, \textbf{x} _{vv} \right\rangle =\left\langle \Gamma^{1}_{11} \textbf{x} _{u}+\Gamma^{2}_{11} \textbf{x} _{v}, \Gamma^{1}_{22} \textbf{x} _{u} + \Gamma^{2}_{22} \textbf{x} _{v} \right\rangle +eg .\]
+\[ \left\langle \textbf{x} _{uv}, \textbf{x} _{uv} \right\rangle =\left\langle \Gamma^{1}_{12} \textbf{x} _{u}+\Gamma^{2}_{12} \textbf{x} _{v}, \Gamma^{1}_{12} \textbf{x} _{u} + \Gamma^{2}_{12} \textbf{x} _{v} \right\rangle +f^{2} .\]
+Restando ambas expresiones:
+\[
+\begin{split}
+	\left\langle \textbf{x} _{uu}, \textbf{x} _{vv} \right\rangle -\left\langle \textbf{x} _{uv}, \textbf{x} _{uv} \right\rangle = & \\
+	= & \Gamma^{1}_{11}\Gamma^{1}_{22}E + \Gamma^{1}_{11}\Gamma^{2}_{22}F + \Gamma^{2}_{11}\Gamma^{1}_{22}F + \Gamma^{1}_{11}\Gamma^{2}_{22}G \\
+	- & \Gamma^{1}_{12}\Gamma^{1}_{12}E-\Gamma^{1}_{12}\Gamma^{2}_{12}F-\Gamma^{1}_{12}\Gamma^{2}_{12}F-\Gamma^{2}_{12}\Gamma^{2}_{12}G \\
+	+ & eg - f^{2}.
+\end{split}
+\]
+Por otro lado, recordamos que 
+\[\left\langle \textbf{x} _{uu}, \textbf{x} _{vv} \right\rangle = \left(\left\langle \textbf{x} _{uu}, \textbf{x} _{v} \right\rangle \right)_{v}-\left\langle \textbf{x} _{uuv}, \textbf{x} _{v} \right\rangle  .\]
+\[ \left\langle \textbf{x} _{uv}, \textbf{x} _{uv} \right\rangle =\left(\left\langle \textbf{x} _{uv}, \textbf{x} _{v} \right\rangle \right)_{u}-\left\langle \textbf{x} _{uvu}, \textbf{x} _{v} \right\rangle  .\]
+Así, nos queda que 
+\[
+\begin{split}
+	\left\langle \textbf{x} _{uu}, \textbf{x} _{vv} \right\rangle -\left\langle \textbf{x} _{uv}, \textbf{x} _{uv} \right\rangle =& \left(\left\langle \textbf{x} _{uu}, \textbf{x} _{v} \right\rangle \right)_{v}-\left(\left\langle \textbf{x} _{uu}, \textbf{x} _{v} \right\rangle \right)_{u} \\
+	= & \left(\left\langle \Gamma^{1}_{11} \textbf{x} _{u} + \Gamma^{2}_{11} \textbf{x} _{v}, \textbf{x} _{v} \right\rangle \right)_{ v}- \left(\left\langle \Gamma^{1}_{12} \textbf{x} _{u} + \Gamma^{2}_{12} \textbf{x} _{v}, \textbf{x} _{v} \right\rangle \right)_{u} \\
+	= & \left(\Gamma^{1}_{11}F + \Gamma^{2}_{11}G\right)_{v} -\left(\Gamma^{1}_{12}F + \Gamma^{2}_{12}G\right)_{u}.
+\end{split}
+\]
+Así, nos queda $\displaystyle eg-f^{2}=\mathcal{F}\left(E,G,F\right) $ por lo que $\displaystyle K $ es intrínseca.
+\end{proof}
+\begin{theorem}
+	En coordenadas ortogonales tenemos que $\displaystyle F = 0 $, es decir, $\displaystyle I = \begin{pmatrix}  E & 0 \\ 0 & G \end{pmatrix} $, que siempre existen, se tiene 
+	\[K = -\frac{1}{2\sqrt{EG}}\left(\left(\frac{E_{v}}{\sqrt{EG}}\right)_{v}+\left(\frac{G_{u}}{\sqrt{EG}}\right)_{u}\right) .\]
+\end{theorem}
+\begin{proof}
+Recordamos que 
+\[\begin{pmatrix} \Gamma^{1}_{11} \\ \Gamma^{2}_{11} \end{pmatrix}=\begin{pmatrix} E & 0 \\ 0 & G \end{pmatrix}^{-1}\begin{pmatrix} \frac{1}{2}E_{u} \\ -\frac{1}{2}E_{v} \end{pmatrix} =\begin{pmatrix} \frac{E_{u}}{2E} \\ -\frac{E_{v}}{2G} \end{pmatrix} .\]
+\[\begin{pmatrix} \Gamma^{1}_{12}\\ \Gamma^{2}_{12} \end{pmatrix}=\begin{pmatrix} E & 0 \\ 0 & G \end{pmatrix}^{-1}\begin{pmatrix} \frac{1}{2}E_{v} \\ \frac{1}{2}G_{u} \end{pmatrix}=\begin{pmatrix} \frac{E_{v}}{2E} \\ \frac{G_{u}}{2G} \end{pmatrix} .\]
+\[\begin{pmatrix} \Gamma^{1}_{22} \\ \Gamma^{2}_{22} \end{pmatrix}=\begin{pmatrix} E & 0 \\ 0 & G \end{pmatrix}^{-1}\begin{pmatrix} -\frac{1}{2}G_{u} \\ \frac{1}{2}G_{v} \end{pmatrix}=\begin{pmatrix} -\frac{G_{u}}{2E} \\ \frac{G_{v}}{2G} \end{pmatrix} .\]
+Tenemos pues que, 
+\[
+\begin{split}
+	\left(-\frac{E_{v}}{2G}G\right)_{v}-\left(\frac{G_{u}}{2G}G\right)_{u} = & eg-f^{2}  .
+\end{split}
+\]
+% copiar de la foto
+\end{proof}
+\begin{eg}[Superficie de revolución]
+	Consideremos la superficie de revolución generada por $\displaystyle \gamma\left(v\right)=\left(r\left(v\right), z\left(v\right)\right) $. Distinguimos varios casos:
+	\begin{itemize}
+		\item Si $\displaystyle \gamma\left(s\right) $ p.p.a se tiene que $\displaystyle I = \begin{pmatrix} r\left(v\right)^{2} & 0 \\ 0 & 1 \end{pmatrix} $. En este caso tenemos que, aplicando la fórmula del teorema anterior, por ser $\displaystyle G \equiv 1 $,
+			\[K = \frac{E^{2}_{v}}{4E^{2}}-\frac{E_{vv}}{2E} .\]
+		Como $\displaystyle E = r^{2} $, $\displaystyle E_{s}=2rr' $ y $\displaystyle E_{ss}=2rr'' + 2r'^{2} $, así, 
+		\[K = \frac{\left(2rr'\right)^{2}}{4r^{4}} - \frac{2rr'' + 2r'^{2}}{2r^{2}} = \frac{r'^{2}}{r^{2}}-\frac{r''}{r}-\frac{r'^{2}}{r^{2}}=-\frac{r''}{r} .\]
+		Coincide con lo que habíamos calculado en un ejemplo anterior.
+	\item En el caso de $\displaystyle \gamma\left(v\right) $ general, tenemos que $\displaystyle G = \|\gamma'\left(v\right)\| $ por lo que $\displaystyle G_{u}\equiv 0 $. Así, 
+\[ K = -\frac{1}{2r\|\gamma'\|}\left(\frac{\left(r^{2}\right)'}{r\|\gamma'\|}\right)'=-\frac{1}{r\|\gamma'\|}\left(\frac{r'}{\|\gamma'\|}\right)' .\]
+	\end{itemize}
+\end{eg}
+\begin{eg}[Toro]
+	Como $\displaystyle \gamma\left(s\right)=\left(2 + \cos s, \sin s\right) $, por el ejemplo anterior tenemos que
+	\[K = -\frac{r''\left(s\right)}{r\left(s\right)}=\frac{\cos s}{2 + \cos s} .\]
+\end{eg}
 
