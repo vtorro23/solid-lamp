@@ -1,0 +1,69 @@
+\chapter{Teorema de la aplicación abierta y teorema de la aplicación de Riemann}
+\begin{theorem}[Teorema de la aplicación abierta]
+Sea $\displaystyle \Omega\subset\C $ conexo y sea $\displaystyle f \in \mathcal{H}\left(\Omega \right) $ no constante. Entonces $\displaystyle f\left(\Omega \right) $ es un abierto de $\displaystyle \C $. 
+\end{theorem}
+\begin{proof}
+	Sea $\displaystyle w_{0}\in f\left(\Omega \right) $. Supongamos que $\displaystyle z_{0}\in \Omega  $ es tal que $\displaystyle f\left(z_{0}\right)=w_{0} $. Vamos a encontrar $\displaystyle \epsilon > 0 $ tal que $\displaystyle D\left(w_{0}, \epsilon \right)\subset f\left(\Omega \right) $. Como $\displaystyle f $ no es constante, existe $\displaystyle \delta > 0 $ tal que $\displaystyle \overline{D}\left(z_{0}, \delta \right)\subset \Omega  $ y $\displaystyle f\left(z\right)\neq w_{0} $ si $\displaystyle z \in \overline{D}\left(z_{0}, \delta \right)\backslash \left\{ z_{0}\right\}  $. 
+	Si no fuese así, tendríamos que existe una sucesión $\displaystyle \left\{ z_{n}\right\} _{n\in\N} $ con $\displaystyle z_{n}\to z_{0} $ tal que $\displaystyle f\left(z_{n}\right)\to w_{0} $. Por ser $\displaystyle \Omega  $ conexo, por el teorema de la identidad se seguiría que $\displaystyle f \equiv w_{0} $ en $\displaystyle \Omega  $, que es contradicción con la hipótesis de que $\displaystyle f $ no sea constante. 
+	Ahora, $\displaystyle \partial D\left(z_{0}, \delta \right) $ es compacto y $\displaystyle f \left(z\right)-w_{0}$ es continua en $\displaystyle \partial D\left(z_{0}, \delta \right) $ y no se anula. Así, debe existir $\displaystyle \epsilon > 0 $ tal que 
+	\[ \left|f\left(z\right)-w_{0}\right|\geq \epsilon, \; \forall z \in \partial D\left(z_{0}, \delta \right) .\]
+	Veamos que $\displaystyle D\left(w_{0}, \epsilon \right)\subset f\left(\Omega \right) $. Sea $\displaystyle w \in D\left(w_{0}, \epsilon \right) $ y póngase
+	\[
+	\begin{cases}
+	g\left(z\right)=f\left(z\right)-w \\
+	F\left(z\right)=f\left(z\right)-w_{0} \\
+	G\left(z\right)=w_{0}-w
+	\end{cases}
+	.\]
+	Por construcción, $\displaystyle g, F, G \in \mathcal{H}\left(\Omega \right) $. Además, $\displaystyle F\left(z\right)+G\left(z\right)=g\left(z\right) $. Asímismo, $\displaystyle \left|F\left(z\right)\right| > \left|G\left(z\right)\right| $, $\displaystyle zz a \in \partial D\left(z_{0}, \delta \right) $. Como $\displaystyle F,G \in \mathcal{H}\left(\overline{D}\left(z_{0}, \delta \right)\right) $ en particular, se sigue por Rouché que $\displaystyle F $ y $\displaystyle g = F + G $ tienen el mismo número de ceros en $\displaystyle D\left(z_{0}, \delta \right) $. 
+	Como $\displaystyle F\left(z_{0}\right)=z_{0} $, tenemos que $\displaystyle G\left(z\right)+F\left(z\right)=0 $ para algún $\displaystyle z \in D\left(z_{0}, \delta \right) $. En otras palabras, $\displaystyle g\left(z\right)=0 $ por lo que $\displaystyle f\left(z\right)=w $ y $\displaystyle w \in f\left(\Omega \right) $. 
+	Se sigue que $\displaystyle D\left(w_{0}, \epsilon \right)\subset f\left(\Omega \right) $ y $\displaystyle f\left(\Omega \right) $ es abierto.
+\end{proof}
+\section{Consecuencias del teorema de la aplicación abierta}
+\begin{theorem}[Principio del módulo máximo]
+Sea $\displaystyle \Omega\subset \C $ abierto conexo y $\displaystyle f \in \mathcal{H}\left(\Omega \right) $ con $\displaystyle f $ no constante. Entonces $\displaystyle \left|f\right| $ no tiene máximo en $\displaystyle \Omega  $. 
+\end{theorem}
+\begin{proof}
+Supongamos que $\displaystyle f\left(\Omega \right)\subset \overline{D}\left(0, \left|f\left(z_{0}\right)\right|\right) $, asumiendo que $\displaystyle z_{0}\in \Omega  $ es un máximo de $\displaystyle \left|f\right| $. Por el teorema de la aplicación abierta, tenemos que $\displaystyle f\left(\Omega \right) $ es abierto por lo que $\displaystyle f\left(\Omega \right)\subset D\left(0, \left|f\left(z_{0}\right)\right|\right) $, pero entonces $\displaystyle f\left(z_{0}\right)\in D\left(0, \left|f\left(z_{0}\right)\right|\right) $ por lo que $\displaystyle \left|f\left(z_{0}\right)\right|< \left|f\left(z_{0}\right)\right| $, lo que es una contradicción.
+\end{proof}
+\begin{colorary}
+Sea $\displaystyle \Omega\subset\C $ abierto conexo y acotado y $\displaystyle f : \overline{\Omega }\to \C $ continua y $\displaystyle f \in \mathcal{H}\left(\Omega \right) $. Entonces 
+\[ \max_{z\in\overline{\Omega }} \left|f\left(z\right)\right| = \max_{z\in \partial \Omega } \left|f\left(z\right)\right| .\]
+\end{colorary}
+\begin{proof}
+Si $\displaystyle f $ es constante el resultado es trivial. En caso contrario, se sigue del principio del módulo máximo. En efecto, si el máximo no está en el borde debe estar en el interior, pero esto no puede ser por el teorema anterior.
+\end{proof}
+\begin{observation}
+En el corolario anterior no podemos quitar la hipótesis de que $\displaystyle \Omega  $ sea acotado. Por el siguiente ejemplo:
+\[f\left(z\right)=e^{-iz^{2}} \quad \text{en} \quad \left\{ z \in \C \; : \; \Re\left(z\right) > 0, \; \Imagen\left(z\right)>0\right\} =\Omega  ,\]
+donde $\displaystyle f \in \mathcal{H}\left(\Omega \right) $ y $\displaystyle \Omega  $ no es acotado. Se puede ver que $\displaystyle f\left(t\right)=e^{-it ^{2}} $ cumple $\displaystyle \left|f\left(t\right)\right|=1 $, $\displaystyle \forall t > 0 $ y además $\displaystyle f\left(it\right)=e^{i t^{2}} $ con $\displaystyle \left|f\left(it\right)\right|=1 $, $\displaystyle \forall t > 0 $. Sin embargo, 
+\[ e^{t ^{2}}= \left|f\left(te^{i\frac{\pi }{4}}\right)\right|\xrightarrow{t \to \infty}\infty .\]
+\end{observation}
+\begin{theorem}[Teorema de Hurwitz]
+Sea $\displaystyle \Omega\subset \C $ abierto conexo y $\displaystyle f_{n}\in \mathcal{H}\left(\Omega \right) $, $\displaystyle \forall n\in\N $. Supongamos que $\displaystyle \lim_{n \to \infty}f_{n}\left(z\right)=f\left(z\right) $ uniformemente en cada compacto $\displaystyle K\subset \Omega  $. Si $\displaystyle f $ tiene un cero de orden $\displaystyle N $ en $\displaystyle z_{0}\in \Omega  $, existe $\displaystyle \rho > 0 $ y $\displaystyle n_{0}\in \N $ tal que $\displaystyle \forall n \geq n_{0} $, $\displaystyle f_{n} $ tiene $\displaystyle N $ ceros en $\displaystyle D\left(z_{0}, \rho \right) $ y dichos ceros convergen a $\displaystyle z_{0} $ cuando $\displaystyle n \to \infty $.
+\end{theorem}
+\begin{proof}
+	Vimos que como consecuencia del teorema de Morera, $\displaystyle f \in \mathcal{H}\left(\Omega \right) $. Si $\displaystyle f $ no es constante en $\displaystyle \Omega  $, existe $\displaystyle \rho > 0 $ tal que $\displaystyle \overline{D}\left(z_{0}, \rho\right)\subset \Omega  $ con $\displaystyle f\left(z\right)\neq f\left(z_{0}\right) $, $\displaystyle \forall z \in \overline{D}\left(z_{0}, \rho\right)\backslash \left\{ z_{0}\right\}  $. 
+Como $\displaystyle f_{n}\to f $ uniformemente en $\displaystyle \overline{D}\left(z_{0}, \rho\right) $, poniendo $\displaystyle \epsilon:=\min_{z\in\partial D\left(z_{0}, \rho\right)} \left|f\left(z\right)\right|>0 $, entonces existe $\displaystyle n_{0}\in \N $ tal que $\displaystyle \forall n \geq n_{0} $, 
+\[ \left|f_{n}\left(z\right)-f\left(z\right)\right|\leq \frac{\epsilon }{2}, \; \forall z \in \overline{D}\left(z_{0}, \rho\right) .\]
+Escribiendo 
+\[f_{n}\left(z\right)=\underbrace{f_{n}\left(z\right)-f\left(z\right)}_{g_{n}\left(z\right)}+f\left(z\right) ,\]
+se tiene que $\displaystyle g_{n}\in \mathcal{H}\left(\Omega \right) $, $\displaystyle \forall n \geq n_{0} $ y además por la cota anterior
+\[ \left|g_{n}\left(z\right)\right|\leq \frac{\epsilon }{2} < \epsilon \leq \left|f\left(z\right)\right|, \; \forall z \in \partial D\left(z_{0}, \rho\right) .\]
+Por el teorema de Rouché, se sigue que $\displaystyle f\left(z\right) $ y $\displaystyle f\left(z\right)+g_{n}\left(z\right) $ tienen el mismo número de cero con multiplicidades en $\displaystyle D\left(z_{0}, \rho\right) $. Por tanto, $\displaystyle f_{n}\left(z\right) $ tiene $\displaystyle N $ ceros en $\displaystyle D\left(z_{0}, \rho\right) $. 
+Por la libertad de hacer $\displaystyle \rho > 0 $ más pequeño junto a un argumento de diagonalización se sigue que los $\displaystyle N $ ceros de $\displaystyle f_{n} $ convergen a $\displaystyle z_{0} $ cuando $\displaystyle n \to \infty $.
+\end{proof}
+\begin{colorary}
+	Sea $\displaystyle \left\{ f_{n}\right\} _{n\in\N} $ una sucesión de funciones inyectivas con $\displaystyle f_{n}\in\mathcal{H}\left(\Omega \right) $ con $\displaystyle \Omega\subset \C $ abierto conexo, y supongamos que $\displaystyle f_{n}\to f $ puntualmente y además lo hace uniformemente en cada $\displaystyle K\subset \C $ compacto. Hay dos opciones:
+	\begin{enumerate}
+	\item $\displaystyle f $ es constante.
+	\item $\displaystyle f $ es inyectiva.
+	\end{enumerate}
+\end{colorary}
+\begin{proof}
+El caso en el que $\displaystyle f $ es constante es trivial. Supongamos pues que $\displaystyle f $ no es constante. Supongamos que $\displaystyle f\left(z_{0}\right)=f\left(\xi_{0}\right)=w_{0} $ para dados $\displaystyle z_{0}, \xi_{0}\in \Omega  $. Veremos que $\displaystyle z_{0} = \xi_{0} $. 
+Al ser $\displaystyle f $ no constante, $\displaystyle z_{0} $ y $\displaystyle \xi_{0} $ son ceros de orden finito de $\displaystyle g\left(z\right)=f\left(z\right)-w_{0} $. Por el teorema de Hurwitz podemos encontrar sucesiones $\displaystyle z_{n}\to z_{0} $ y $\displaystyle \xi_{n}\to \xi_{0} $ tales que 
+\[0 = f_{n}\left(z_{n}\right)-w_{0}=f_{n}\left(\xi_{n}\right)-w_{0} ,\]
+puesto que $\displaystyle g_{n}:=f_{n}-w_{0} $ cumple las hipótesis del teorema de Hurwitz. En otras palabras, $\displaystyle f_{n}\left(z_{n}\right)=f_{n}\left(\xi_{n}\right) $. Como las $\displaystyle f_{n} $ sí son inyectivas, tendremos que $\displaystyle z_{n}=\xi_{n} $, $\displaystyle \forall n \geq n_{0} $. Así, tomando límites tendremos que $\displaystyle z_{0}=\xi_{0} $. 
+\end{proof}
+

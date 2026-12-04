@@ -1,0 +1,59 @@
+\chapter{Dinámica de sistemas planos}
+Consideremos el siguiente sistema en $\displaystyle \R^{2} $ 
+\[
+\begin{cases}
+x'=f_{1}\left(x,y\right) \\
+y' =f_{2}\left(x,y\right)
+\end{cases}
+.\]
+\section{Coordenadas polares}
+Pasamos el sistema a coordenadas polares, es decir 
+\[
+\begin{cases}
+x\left(t\right)=r\left(t\right)\cos\theta\left(t\right) \\
+y\left(t\right)=r\left(t\right)\sin\theta\left(t\right)
+\end{cases}
+\iff 
+\begin{cases}
+r\left(t\right)=\sqrt{x^{2}\left(t\right)+y^{2}\left(t\right)} \\
+\theta \left(t\right)=\arctan\left(\frac{y\left(t\right)}{x\left(t\right)}\right)
+\end{cases}
+.\]
+Esto lo hacemos cuando estamos lejos del origen para asegurar que tenemos una biyección. Podemos ver que 
+\[\frac{d}{dt}r\left(t\right)^{2}=2r\left(t\right)r'\left(t\right)=2x\left(t\right)x'\left(t\right)+2y\left(t\right)y'\left(t\right) .\]
+Escribiendo $\displaystyle x $ e $\displaystyle y $ en coordenadas polares,
+\[r\left(t\right)r'\left(t\right)=r\left(t\right)\cos\theta\left(t\right)f_{1}\left(r\left(t\right)\cos\theta\left(t\right), r\left(t\right)\sin\theta\left(t\right)\right) + r\left(t\right)\sin\theta\left(t\right)f_{2}\left(r\left(t\right)\cos\theta\left(t\right), r\left(t\right)\sin\theta\left(t\right)\right) .\]
+Dividiendo entre $\displaystyle r\left(t\right) $ a ambos lados obtenemos 
+\[\boxed{r' = \cos\theta f_{1}\left(r\cos\theta, r\sin\theta\right)+\sin\theta f_{2}\left(r\cos\theta, r\sin\theta\right)} .\]
+Por otro lado, tenemos que 
+\[
+	x'\left(t\right)=  r'\left(t\right)\cos\theta\left(t\right)-r\left(t\right)\sin\theta\left(t\right)\theta'\left(t\right).
+\]
+Nos queda que,
+\[
+\begin{split}
+	r\theta'\sin\theta = & r'\cos\theta -f_{1}\left(r\cos\theta, r \sin\theta\right) \\
+	= & \cos ^{2}\theta f_{1}\left(r\cos\theta, r \sin \theta \right) + \sin \theta \cos \theta f_{2}\left(r \cos \theta, r \sin \theta \right) -f_{1}\left(r\cos\theta, r \sin \theta \right) \\
+	= & -\sin ^{2}\theta f_{1}\left(r\cos\theta, r \sin \theta \right) + \sin \theta \cos \theta f_{2}\left(r\cos\theta, r \sin\theta \right) .
+\end{split}
+\]
+Despejando $\displaystyle \theta' $ del lado izquierdo, 
+\[ \boxed{\theta' = -\frac{\sin\theta}{r}f_{1}\left(r\cos\theta, r \sin \theta \right) + \frac{\cos\theta }{r}f_{2}\left(r\cos\theta, r \sin \theta \right)} .\]
+\begin{eg}
+Consideremos el sistema 
+\[
+\begin{cases}
+x' = x - y + \frac{xy-x^{2}-xy^{2}}{\sqrt{x^{2}+y^{2}}} \\
+y' = x + y - \frac{x^{2}+x^{2}y+y^{3}}{\sqrt{x^{2}+y^{2}}}
+\end{cases}
+.\]
+En coordenadas polares
+\[
+\begin{cases}
+r' = r\left(1-r\right)\\
+\theta' = 1-\cos\theta 
+\end{cases}
+.\]
+% mirar fotos en el movil, 3/12/26
+\end{eg}
+

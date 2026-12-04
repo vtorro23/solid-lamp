@@ -454,16 +454,17 @@ Sea $\displaystyle S $ una superficie regular y $\displaystyle p \in S $.
 \begin{enumerate}
 \item Si $\displaystyle K\left(p\right) < 0 $, decimos que $\displaystyle p $ es un \textbf{punto hiperbólico}. 
 \item Si $\displaystyle K\left(p\right) = 0 $, decimos que $\displaystyle p $ es un \textbf{punto parabólico}. 	
+	\begin{enumerate}
+	\item Si $\displaystyle K_{1}\left(p\right) > 0 $ diremos que $\displaystyle p $ es un \textbf{punto cilíndrico}.
+	\item Si $\displaystyle K_{1}\left(p\right)=K_{2}\left(p\right)=0 $ diremos que $\displaystyle p $ es un \textbf{punto plano}.
+	\end{enumerate}
 \item Si $\displaystyle K\left(p\right)> 0 $, decimos que $\displaystyle p $ es un \textbf{punto elíptico}. 
 \end{enumerate}
 \end{definition}
 \begin{definition}[Punto umbílico]
-Dada una superficie regular $\displaystyle S $ y $\displaystyle p \in S $, diremos que $\displaystyle p $ es un \textbf{punto umbílico} si $\displaystyle K_{1}= K_{2} $, esto es, $\displaystyle K = H^{2} $. Además:
-\begin{enumerate}
-\item Si $\displaystyle K_{1} > 0 $ diremos que $\displaystyle p $ es un \textbf{punto cilíndrico} \footnote{En este caso tenemos que $\displaystyle \kappa_{n}\left(\vec{v}\right) $ es constante.}. 
-\item Si $\displaystyle K_{1}= 0 $ diremos que $\displaystyle p $ es un \textbf{punto plano} \footnote{En estos casos la segunda forma fundamental es idénticamente nula.}. 
-\end{enumerate}
+Dada una superficie regular $\displaystyle S $ y $\displaystyle p \in S $, diremos que $\displaystyle p $ es un \textbf{punto umbílico} si $\displaystyle K_{1}= K_{2} $, esto es, $\displaystyle K = H^{2} $. 
 \end{definition}
+
 \begin{center}
     \includegraphics[width=0.8\textwidth]{~/Desktop/Images/GeoDiff15.png}
 \end{center}
@@ -487,37 +488,11 @@ Distinguimos varios casos:
 No hay puntos umbilicales. En efecto, 
 \[K_{1}=K_{2}\iff -\frac{\cos v}{2 + \cos v}= - 1 \iff \cos v = 2 + \cos v !.\]
 \end{eg}
-\begin{eg}[Ejercicio 1, Hoja 5]
-Se define la curvatura total de $\displaystyle S $ como
-\[\int \int _{S}K  .\]
-Es sencillo ver que en el caso de una superficie de revolución
-\[
-\begin{split}
-	\int \int _{S}K = & \int^{b}_{a} \int^{2\pi }_{0} K\left(\varphi, v\right)\sqrt{EG-F^{2}} \; d\varphi \; dv = \int^{b}_{a} \int^{2\pi }_{0} \frac{z'\kappa_{\gamma }}{r\|\gamma'\|}r\|\gamma'\| \; d\varphi \; dv\\
-	= & \int^{b}_{a} \int^{2\pi }_{0} z'\kappa_{\gamma } \; d\varphi \; dv = 2\pi \int^{b}_{a} z'\kappa_{\gamma } \; dv.
-\end{split}
-\]
-En particular para el toro se tiene que 
-\[\int \int _{T}K =2\pi \int^{2\pi }_{0} \cos v \; dv = 0 .\]
-\end{eg}
+
  \begin{eg}
  En la esfera todos los puntos son elípticos puesto que $\displaystyle K > 0 $. De hecho todos son umbílicos puesto que, como se ha visto en un ejemplo anterior, $\displaystyle K_{1} = K_{2}=-1 $. En este caso la curvatura total no se anula. 
  \end{eg}
-\begin{eg}[Ejercicio 2, Hoja 5]
-	Demostrar que 
-	\[K = \frac{\det\left(N_{u}, N_{v}, N\right)}{\| \textbf{x} _{u} \times \textbf{x} _{v}\|} .\]
-	Tenemos que $\displaystyle N_{u}= a \textbf{x} _{u} + b \textbf{x} _{v} $ y $\displaystyle N_{v}= c \textbf{x} _{u} + d \textbf{x} _{v}$. De esta forma, 
-	\[
-	\begin{split}
-		\det\left(N_{u}, N_{v}, N\right)= & \begin{pmatrix} a & b & 0 \\ c & d & 0 \\ 0 & 0 & \frac{1}{\| \textbf{x} _{u} \times \textbf{x} _{v}\|} \end{pmatrix}\det\left( \textbf{x} _{u}, \textbf{x} _{v}, \textbf{x} _{u}\times \textbf{x} _{v}\right) = \det\left(\mathcal{W}\right)\frac{1}{\| \textbf{x} _{u}\times \textbf{x} _{v}\|}\| \textbf{x} _{u} \times \textbf{x} _{v}\|^{2}\\
-		= & K\| \textbf{x} _{u} \times \textbf{x} _{v}\| .
-	\end{split}
-	\]
-	El corolario es 
-	\[K = \frac{\left\langle N_{u} \times N_{v}, N \right\rangle }{\| \textbf{x} _{u} \times \textbf{x} _{v}\|}= \frac{\lambda }{\| \textbf{x} _{u} \times \textbf{x} _{v}\|} .\]
-	Tenemos que $\displaystyle N_{u}\perp N $ y $\displaystyle N_{v}\perp N $ por lo que $\displaystyle N_{u}\times N_{v}$ paralelo a $\displaystyle N $. Así, $\displaystyle N_{u} \times N_{v}=\lambda N $. Así, 
-	\[N_{u} \times N_{v} = K\| \textbf{x} _{u} \times \textbf{x} _{v}\|N .\]
-\end{eg}
+
 % poner aquí lo de las superficies minimales aunque no entra 
 
 \section{Líneas de curvatura y líneas asintóticas}
@@ -735,7 +710,7 @@ Dada una superficie regular $\displaystyle S $ y $\displaystyle \alpha  $ una cu
 \item Si $\displaystyle \alpha\left(s\right) $ p.p.a, 
 	\[\kappa_{g} = \det\left(\alpha'', N, \alpha '\right) .\]
 \item Si $\displaystyle \alpha \left(t\right) $ no es p.p.a,
-\[\kappa_{g}=\frac{\det\left(\alpha, \alpha'', N\right)}{\|\alpha'\|^{3}} .\]
+\[\kappa_{g}=\frac{\det\left(\alpha', \alpha'', N\right)}{\|\alpha'\|^{3}} .\]
 \end{enumerate}
 \end{prop}
 \begin{proof}

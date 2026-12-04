@@ -505,4 +505,84 @@ Tenemos pues que,
 	Como $\displaystyle \gamma\left(s\right)=\left(2 + \cos s, \sin s\right) $, por el ejemplo anterior tenemos que
 	\[K = -\frac{r''\left(s\right)}{r\left(s\right)}=\frac{\cos s}{2 + \cos s} .\]
 \end{eg}
+% 2 / 12 / 26
+\begin{eg}[Coordenadas conformes]
+	Tenemos que $\displaystyle I = \begin{pmatrix} E & 0 \\ 0 & E \end{pmatrix}=\mu Id $ con $\displaystyle \mu = \lambda^{2} > 0 $. Si $\displaystyle \lambda = e^{\varphi} $ y $\displaystyle \varphi = \log \lambda \in \mathcal{C}^{\infty }\left(U\right) $, nos queda $\displaystyle I = \begin{pmatrix} e^{2\varphi} & 0 \\ 0 & e^{2\varphi } \end{pmatrix} $. Así, tenemos que 
+	\[K = -\frac{1}{2E}\left(\left(\frac{E_{v}}{E}\right)_{v}+\left(\frac{E_{u}}{E}\right)_{u}\right) = -\frac{1}{2e^{2\varphi}}\left(\left(\frac{e^{2\varphi}2\varphi_{v}}{e^{2\varphi}}\right)_{v} + \left(\frac{ e^{2\varphi }2\varph_{u}}{e^{2\varphi }}\right)_{u}\right)  = -\frac{1}{e^{2\varphi}} \left(\varphi_{vv} + \varphi_{uu}\right)=-e^{-2\varphi}\Delta \varphi,\]
+donde $\displaystyle \Delta  $ es el Laplaciano.
+\end{eg}
+\begin{eg}
+En $\displaystyle \mathbb{S}^{2} $ con las coordenadas, 
+\[ \textbf{x} \left(u,v\right)=\left(\frac{2u}{1 +u^{2}+v^{2}}, \frac{2v}{1 + u^{2}+v^{2}}, \frac{u^{2}+v^{2}-1}{1 + u^{2}+v^{2}}\right) .\]
+Así, nos queda
+\[I = \begin{pmatrix} \frac{4}{\left(1 + u^{2}+v^{2}\right)^{2}} & 0 \\ 0 & \frac{4}{\left(1 +u^{2}+v^{2}\right)^{2}} \end{pmatrix} .\]
+Con $\displaystyle e^{\varphi}=\frac{4}{\left(1 +u^{2}+v^{2}\right)^{2}} $ nos queda
+\[\varphi = \frac{1}{2}\log\frac{4}{\left(1 +u^{2}+v^{2}\right)^{2}}=\log 2 -\log\left(1 +u^{2}+v^{2}\right) .\]
+% calcular la curvatura como en el ejemplo anterior, está en la foto
+\end{eg}
+% 3/12/26
+\section{La curvatura geodésica es intrínseca}
+Consideremos $\displaystyle \alpha\left(s\right)= \textbf{x} \left(u\left(s\right), v\left(s\right)\right) $ p.p.a, recordamos que dado el triedro de Darboux, $\displaystyle \left\{ \hat{t}, v, N\right\}  $, $\displaystyle \textbf{k} _{\alpha }=\frac{d\hat{t}}{d s} $ y $\displaystyle \kappa_{g}=\left\langle \frac{d\hat{t}}{d s}, v \right\rangle  $. También para una curva $\displaystyle \alpha\left(t\right) $ regular,
+\[\kappa_{g}=\frac{\det\left(\alpha', \alpha'', N\right)}{\|\alpha'\|^{3}} .\]
+\begin{prop}
+La curvatura geodésica $\displaystyle \kappa_{g} $ es intrínseca. 
+\end{prop}
+\begin{proof}
+Tenemos que $\displaystyle \alpha\left(t\right)= \textbf{x} \left(u\left(t\right), v\left(t\right)\right) $ por lo que $\displaystyle \alpha' = u' \textbf{x} _{u} + v' \textbf{x} _{v} $, de donde se sigue que
+\[\alpha'' = \left(u'' + \Gamma^{1}_{11}u'^{2} + 2\Gamma^{1}_{12}u'v' + \Gamma^{1}_{22}v'^{2}\right) \textbf{x} _{u} + \left(v'' + \Gamma^{2}_{11}u'^{2} + 2\Gamma^{2}_{12}u'v'
++\Gamma^{2}_{22}v'^{2}\right) \textbf{x} _{v} 
++\left(eu'^{2} + 2fu'v' + gv'^{2}\right)N.\]
+Tenemos que, llamando $\displaystyle \alpha'' = A \textbf{x} _{u} + B \textbf{x} _{v} + C N $, tenemos que 
+\[
+\begin{split}
+	\det\left(\alpha', \alpha'', N\right)= &\begin{vmatrix} u' & A & 0 \\ v' & B & 0 \\ 0 & C & 1\end{vmatrix} \det\left( \textbf{x} _{u}, \textbf{x} _{v}, N\right)=\begin{vmatrix} u' & A \\ v' & B \end{vmatrix} \left\langle \textbf{x} _{u} \times \textbf{x} _{v}, \frac{ \textbf{x} _{u} \times \textbf{x} _{v}}{\| \textbf{x} _{u} \times \textbf{x} _{v}\|} \right\rangle\\
+	= & \left(u'B-v'A\right)\| \textbf{x} _{u} \times \textbf{x} _{v}\| = \left(u'B-v'A\right)\sqrt{EG-F^{2}}.
+\end{split}
+\]
+Esta última fórmula es intrínseca puesto que $\displaystyle A $ y $\displaystyle B $ son intrínsecos. 
+\end{proof}
+\begin{prop}
+	En coordenadas ortogonales en las que $\displaystyle I = \begin{pmatrix} E & 0 \\ 0 & G \end{pmatrix} $, es decir, $\displaystyle F \equiv 0 $, entonces
+	\[\kappa_{g}=\frac{1}{2\sqrt{EG}}\left(G_{u}\frac{dv}{d s} - E_{v}\frac{du}{d s}\right)+\frac{d\theta }{d s} .\]
+	% cambiar la v por V cuando estamos hablando del triedro
+\end{prop}
+\begin{observation}
+Generaliza la curvatura de curvas planas. En efecto, si $\displaystyle S = \R^{2} $ es un plano, tenemos que $\displaystyle \kappa_{\alpha }=\frac{d\theta }{d s} $, tenemos $\displaystyle \kappa_{g}=0 +\frac{d\theta }{d s}=\kappa_{\alpha } $ y $\displaystyle \theta\left(s\right)=\widehat{\alpha'\left(s\right), \vec{e}_{1}} $. 
+\end{observation}
+\begin{proof}
+Tenemos que $\displaystyle E_{1}= \frac{ \textbf{x} _{u}}{\sqrt{E}} $ y $\displaystyle E_{2}= \frac{ \textbf{x} _{v}}{\sqrt{G}} $ forman una base ortonormal. Así, tenemos que $\displaystyle \theta\left(s\right)=\widehat{\hat{t}\left(s\right), E_{1}} $, por lo que 
+\[\hat{t}\left(s\right)=\cos\theta\left(s\right)E_{1}+\sin\theta\left(s\right)E_{2} \quad \text{y} \quad V\left(s\right)=-\sin\theta\left(s\right)E_{1}+\cos\theta\left(s\right)E_{2} .\]
+Así, tenemos que 
+\[
+\begin{split}
+	\kappa_{g}= &\left\langle \frac{d\hat{t}}{d s}, V \right\rangle \\
+	= & \left\langle -\sin\theta \frac{d\theta }{d s}E_{1} + \cos\theta\left(s\right)\frac{dE_{1}}{d s} + \cos\theta\left(s\right)\frac{d\theta }{d s}E_{2}+\sin\theta\left(s\right)\frac{dE_{2}}{d s}, -\sin\theta\left(s\right)E_{1}+\cos\theta\left(s\right)E_{2} \right\rangle \\
+	= & \sin ^{2}\theta\left(s\right)\frac{d\theta }{d s} + \cos ^{2}\left(s\right)\frac{d\theta }{d s} + \cos ^{2}\theta \left\langle \frac{dE_{1}}{d s}, E_{2} \right\rangle -\sin ^{2}\theta\left(s\right)\left\langle \frac{dE_{2}}{d s}, E_{1} \right\rangle \\
+	= & \frac{d\theta }{d s} + \cos ^{2}\theta\left\langle \frac{dE_{1}}{d s}, E_{2} \right\rangle +\sin ^{2}\theta \left\langle \frac{dE_{1}}{d s}, E_{2} \right\rangle = \frac{d\theta }{d s} + \left\langle \frac{dE_{1}}{d s}, E_{2} \right\rangle .
+\end{split}
+\]
+Podemos ver que 
+\[
+\begin{split}
+	\left\langle \frac{dE_{1}}{d s}, E_{2} \right\rangle = & \left\langle \left(\frac{ \textbf{x} _{u}}{\sqrt{E}}\right)_{u}\frac{du}{d s} + \left( \frac{ \textbf{x} _{u}}{\sqrt{E}}\right)_{v}\frac{dv}{d s}, \frac{ \textbf{x} _{v}}{\sqrt{G}} \right\rangle \\
+	= & \left\langle \left( \frac{ \textbf{x} _{uu}}{\sqrt{E}} + \frac{ \textbf{x} _{u}}{E^{\frac{3}{2}}}\left(-\frac{1}{2}\right)E_{u}\right)\frac{du}{d s} + \left(\frac{ \textbf{x} _{vv}}{\sqrt{E}}+ \frac{ \textbf{x} _{v}}{E^{\frac{3}{2}}}\left(-\frac{1}{2}\right)E_{v}\right)\frac{dv}{d s},\frac{ \textbf{x} _{v}}{\sqrt{G}}  \right\rangle \\
+	= & \frac{1}{\sqrt{EG}}\left\langle \left(\Gamma^{1}_{11} \textbf{x} _{u} + \Gamma^{2}_{11} \textbf{x} _{v}\right)\frac{du}{d s} + \left(\Gamma^{1}_{12} \textbf{x} _{u}+\Gamma^{2}_{12} \textbf{x} _{v}\right)\frac{dv}{d s}, \textbf{x} _{v} \right\rangle \\
+	= & \frac{G}{\sqrt{EG}}\left(\Gamma^{1}_{11}\frac{du}{d s} + \Gamma^{2}_{12}\frac{dv}{d s}\right) = \frac{G}{\sqrt{EG}}\left(-\frac{E_{v}}{2G}\frac{du}{d s} + \frac{G_{u}}{2G}\frac{dv}{d s}\right)\\
+	= & \frac{1}{2\sqrt{EG}}\left(G_{u}\frac{dv}{d s} -E_{v}\frac{du}{d s}\right).
+\end{split}
+\]
+\end{proof}
+\begin{eg}[Superficie de revolución, Ejercicio 6 de la Hoja 6]
+Consideremos la superficie de revolución generada por $\displaystyle \gamma\left(v\right)=\left(r\left(v\right), z\left(v\right)\right) $ y parametrizada por 
+\[ \textbf{x} \left(\varphi, v\right)=\left(\cos\varphi r\left(v\right), \sin\varphi r\left(v\right), z\left(v\right)\right) .\]
+Estas coordenadas son ortogonales y además sólo dependen de $\displaystyle v $. Tenemos que 
+\[K = -\frac{1}{2\sqrt{EG}}\left(\left(\frac{E_{v}}{\sqrt{EG}}\right)_{v} + \left(\frac{G_{u}}{\sqrt{EG}}\right)_{u}\right)=-\frac{1}{2\sqrt{EG}}\left(\frac{E_{v}}{\sqrt{EG}}\right)_{v} .\]
+Por otro lado, 
+\[\kappa_{g}=\frac{d\theta }{d s}+\frac{1}{2\sqrt{EG}}\left(G_{u}v' -E_{v}u'\right) = \frac{d\theta }{d s}-\frac{E_{v}}{2\sqrt{EG}}\frac{du}{d s} .\]
+Los meridianos vienen dados por la curva $\displaystyle \alpha\left(t\right)= \textbf{x} \left(\varphi_{0}, t\right) $. Tenemos que $\displaystyle \theta\left(s\right)\equiv \frac{\pi }{2} $. Así, nos queda
+\[\kappa_{g}=0 .\]
+Hemos usado que $\displaystyle u\left(s\right)\equiv \varphi_{0} $ por lo que $\displaystyle u'\left(s\right)\equiv 0 $. Por tanto, los meridianos son geodésicas. Veamos ahora el caso de los paralelos. Estos vienen dados por $\displaystyle \alpha\left(t\right)= \textbf{x} \left(t,v_{0}\right) $ y $\displaystyle \theta\left(s\right)\equiv 0 $. Nos queda pues
+\[\kappa_{g}=-\frac{2r\left(v_{0}\right)r'\left(v_{0}\right)}{2r\left(v_{0}\right)\|\gamma'\left(v_{0}\right)\|}\frac{dt}{d s}=-\frac{r'\left(v_{0}\right)}{\|\gamma'\left(v_{0}\right)\|}\frac{1}{\|\alpha'\|}\equiv 0 \iff r''\left(v_{0}\right)=0.\]
+Así, los paralelos son geodésicas en los extremos relativos de $\displaystyle r\left(v\right) $. 
+\end{eg}
 

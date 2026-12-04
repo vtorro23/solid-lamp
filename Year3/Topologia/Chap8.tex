@@ -1,0 +1,58 @@
+\chapter{Homotopía y homotopía por caminos}
+\section{Homotopía}
+\subsection{Concepto fundamental}
+\begin{definition}[Homotopía]
+Una \textbf{homotopía} entre dos aplicaciones continuas $\displaystyle f : Y \to X $ y $\displaystyle g : Y \to X $ es una aplicación continua 
+\[ H: Y \times \left[0,1\right] \to X ,\]
+de modo que para cada $\displaystyle y \in Y $ se tiene que $\displaystyle H\left(y,0\right)=f\left(y\right) $ y $\displaystyle H\left(y,1\right)=g\left(y\right) $.
+\end{definition}
+\begin{notation}
+	Usaremos con frecuencia la siguiente notación:
+	\begin{itemize}
+	\item Diremos que $\displaystyle f $ y $\displaystyle g $ son \textbf{homótopas} si existe una homotopía entre ellas y escribimos $\displaystyle H : f \cong g $.
+	\item Escribimos $\displaystyle H_{s}\left(y\right):=H\left(y,s\right) $. La aplicación $\displaystyle H_{s}:Y \to X $ es continua.
+	\end{itemize}
+\end{notation}
+
+\begin{observation}
+Hagamos un par de observaciones:
+\begin{enumerate}
+	\item En la definición anterior $\displaystyle \left[0,1\right]  $ tiene la topología usual.
+	\item La homotopía nos da una familia uniparamétrica de aplicaciones continuas 
+		\[\left\{ H_{s} \; : \; s \in \left[0,1\right] \right\} ,\]
+		de forma que $\displaystyle H_{0}=f $ y $\displaystyle H_{1}=g $. Se puede ver esta familia como una deformación continua de la aplicación $\displaystyle f $ en la aplicación $\displaystyle g $.
+\end{enumerate}
+\end{observation}
+
+\begin{prop}
+Podemos definir una relación de equivalencia en el conjunto de las aplicaciones continuas de $\displaystyle Y $ en $\displaystyle X $ dada por
+\[f \sim g \iff \exists H : f \cong g .\]
+\end{prop}
+\begin{proof}
+Veamos que en efecto se trata de una relación de equivalencia. 
+\begin{itemize}
+	\item Se cumple la propiedad reflexiva. En efecto, $\displaystyle f\sim f $, puesto que podemos tomar la homotopía $\displaystyle H\left(y,s\right)=f\left(y\right) $, $\displaystyle \forall s \in \left[0,1\right]  $. 
+	\item Se cumple la propiedad simétrica. En efecti, si $\displaystyle f\sim g $ tenemos que existe $\displaystyle H:f \cong g $, por lo que podemos tomar $\displaystyle H' \left(y,s\right)=H\left(y, 1-s\right) $ es una homotopía de $\displaystyle g $ en $\displaystyle f $. Para comprobarlo, observamos que $\displaystyle H' = H \circ \varphi $ con 
+		\[\varphi: Y \times \left[0,1\right] \to Y \times\left[0,1\right] : \left(y,s\right)\to \left(y,1-s\right) ,\]
+		es continua. 
+	\item Se cumple la propiedad transitiva. En efecto, si $\displaystyle H_{1} : f \cong g $ y $\displaystyle H_{2} : g \cong h $ son homotopías de $\displaystyle f $ en $\displaystyle g $ y de $\displaystyle g $ en $\displaystyle h $, respectivamente, entonces
+		\[H : Y \to \left[0,1\right] \to X : \left(y,s\right) \to 
+		\begin{cases}
+		H_{1}\left(y, 2s\right), \; 0 \leq s \leq \frac{1}{2} \\
+		H_{2}\left(y, 2s-1\right), \; \frac{1}{2}\leq s\leq 1
+		\end{cases}
+		,\]
+		es una homotopía de $\displaystyle f $ a $\displaystyle h $. La continuidad de $\displaystyle H $ es consecuencia del lema de pegado. 
+\end{itemize}
+\end{proof}
+% se puede comprobar el lema del pegado que aparece en los apuntes
+\begin{eg}
+	Sea $\displaystyle X $ un espacio conexo por caminos e $\displaystyle Y $ otro espacio. Consideremos dos aplicaciones constantes $\displaystyle c_{x_{i}} : Y \to X $ con $\displaystyle i \in \left\{ 1,2\right\}  $, definidas por $\displaystyle c_{x_{i}}\left(y\right)=x_{i} $, $\displaystyle \forall y \in Y $. Entonces $\displaystyle c_{x_{1}}\cong c_{x_{2}} $. En efecto, basta tomar un camino $\displaystyle \alpha : \left[0,1\right] \to X $ que una $\displaystyle x_{1} $ con $\displaystyle x_{2} $ y considerar la homotopía $\displaystyle H\left(y,s\right)=\alpha\left(s\right) $.
+\end{eg}
+\begin{definition}[Aplicación nulhomótopa y esencial]
+Decimos que una aplicación $\displaystyle f : Y \to X $ es \textbf{nulhomótopa} si $\displaystyle f\cong c_{x_{0}} $ donde $\displaystyle c_{x_{0}} $ es una aplicación constante. Se dice que $\displaystyle f $ es \textbf{esencial} si no es nulhomótopa.
+\end{definition}
+\begin{eg}
+Si $\displaystyle X \subset \R^{n} $ es estrellado, toda aplicación continua es nulhomótopa. En efecto, se tiene que $\displaystyle f \cong c_{x_{0}} $ suponiendo que $\displaystyle x_{0} $ se puede conectar con todos los puntos de $\displaystyle X $ por un camino. Esto se debe a que podemos considerar la homotopía dada por $\displaystyle H\left(y,s\right)=\left(1-s\right)f\left(y\right)+sx_{0} $. 
+\end{eg}
+

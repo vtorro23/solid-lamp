@@ -50,12 +50,33 @@ con $\displaystyle C \geq 0 $ constante y $\displaystyle 0 < \gamma < \min_{\Re\
 Dado un punto de equilibrio hiperbólico $\displaystyle \overline{x} $ del sistema $\displaystyle x' = f\left(x\right) $ y $\displaystyle \varphi $ el flujo del sistema, para cada abierto $\displaystyle U $ con $\displaystyle \overline{x}\in U $ se define
 \begin{itemize}
 \item El \textbf{conjunto estable local} 
-	\[W^{S}_{}\left(\overline{x}, U\right)= \left\{ z \in U \; : \; \varphi\left(t; z\right)\in U, \; \forall t \geq 0 \; \text{y} \; \varphi\left(t;z\right)\xrightarrow{t \to \infty} \overline{x}\right\}  .\]
+	\[W^{S}_{\text{loc}}\left(\overline{x}, U\right)= \left\{ z \in U \; : \; \varphi\left(t; z\right)\in U, \; \forall t \geq 0 \; \text{y} \; \varphi\left(t;z\right)\xrightarrow{t \to \infty} \overline{x}\right\}  .\]
 \item El \textbf{conjunto inestable local}
-	\[W^{I}_{}\left(\overline{x}, U\right)= \left\{ z \in U \; : \; \varphi\left(t; z\right)\in U, \; \forall t \geq 0 \; \text{y} \; \varphi\left(t; z\right)\xrightarrow{t \to -\infty}\overline{x}\right\}  .\]
+	\[W^{I}_{\text{loc}}\left(\overline{x}, U\right)= \left\{ z \in U \; : \; \varphi\left(t; z\right)\in U, \; \forall t \geq 0 \; \text{y} \; \varphi\left(t; z\right)\xrightarrow{t \to -\infty}\overline{x}\right\}  .\]
 \end{itemize}
 \end{definition}
 \begin{observation}
 Si el sistema es lineal se tiene que $\displaystyle W^{S/I}\left(0,U\right)=E^{S/I}\cap U $. 
 \end{observation}
+\begin{theorem}[Teorema de la variedad estable o inestable]
+Sea $\displaystyle \overline{x}\in \Omega  $ punto de equilibrio hiperbólico del sistema $\displaystyle x' = f\left(x\right) $. Entonces, existe un entorno abierto de $\displaystyle \overline{x} $, $\displaystyle U $ tal que $\displaystyle W^{S/I}_{\text{loc}}\left(\overline{x}, U\right) $ es una variedad diferenciable tal que el espacio tangente en $\displaystyle \overline{x} $ es $\displaystyle \overline{x}+E^{S/I} $ donde $\displaystyle E^{S/I} $ es el subespacio estable/inestable del problema linealizado $\displaystyle y' = Df\left(\overline{x}\right)y $. 
+\end{theorem}
+\begin{eg}
+Consideremos el sistema 
+\[
+\begin{cases}
+x' = - x \\
+y' = y + x^{2}
+\end{cases}
+.\]
+Podemos obtener la solución explícitamente:
+\[x\left(t\right)=x_{0}e^{-t}\quad \text{y} \quad y\left(t\right)=\left(y_{0}+\frac{1}{3}x_{0}^{2}\right)e^{t}-\frac{1}{3}x_{0}^{2}e^{-2t} .\]
+Es sencillo ver que $\displaystyle \left(x\left(t\right), y\left(t\right)\right)\xrightarrow{t \to \infty} 0 $ si y sólo si $\displaystyle y_{0}=-\frac{1}{3}x_{0}^{2} $. Deducimos que 
+\[W^{S}_{\text{loc}}\left(\left(0,0\right), U\right)= \left\{ y_{0}+\frac{1}{3}x_{0}^{2}=0\right\} ,\]
+para cualquier entorno abierto del origen $\displaystyle U $. 
+Por otro lado, tenemos que $\displaystyle \left(x\left(t\right), y\left(t\right)\right)\xrightarrow{t \to - \infty} 0$ si y sólo si $\displaystyle x_{0}=0 $, por lo que
+\[W^{I}_{\text{loc}}\left(\left(0,0\right), U\right)= \left\{ x_{0}=0\right\}  ,\]
+para cualquier entorno abierto del origen $\displaystyle U $. 
+% poner foto
+\end{eg}
 
