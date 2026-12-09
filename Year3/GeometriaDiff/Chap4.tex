@@ -6,10 +6,27 @@ Dados $\displaystyle P,Q\in S $ en $\displaystyle S $ conexa se define la distan
 \[d _{S}\left(P,Q\right)=\inf \left\{ \ell^{1}_{0}\left(\alpha \right) \; : \; \alpha: \left[0,1\right] \to S, \; \alpha\left(0\right)=P, \; \alpha\left(1\right)=Q\right\}  .\]
 \end{definition}
 % tabla de cualidades intrínsecas y extrínsecas
+
 \begin{definition}[Intrínseco y extrínseco]
 Una noción es \textbf{intrínseca} si se escribe como $\displaystyle \mathcal{F}\left(E, F, G\right) $. Es \textbf{extrínseca} si se escribe como $\displaystyle \mathcal{F}\left(E, F, G, e, f, g\right) $ pero no como $\displaystyle \mathcal{F}\left(E, F, G\right) $. 
 \end{definition}
-\section{Isometrías}
+\begin{definition}[Difeomorfismo local y difeomorfismo]
+Dada una aplicación diferenciable $\displaystyle F : S_{1}\to S_{2} $ decimos que 
+\begin{enumerate}
+\item $\displaystyle F $ es \textbf{difeomorfismo local} si $\displaystyle d _{p}F : T_{p}S_{1}\to T_{F\left(p\right)}S_{2} $ es isomorfismo local en cada $\displaystyle p \in S_{1} $. 
+\item $\displaystyle F $ es \textbf{difeomorfismo} si es difeomorfismo local y además es biyectiva.
+\end{enumerate}
+\end{definition}
+\begin{observation} Podemos hacer un par de observaciones.
+\begin{enumerate}
+\item La definición de difeomorfismo local es equivalente a que para cada $\displaystyle p \in S_{1} $ exista un entorno $\displaystyle U^{p}\subset S_{1} $ y un difeomorfismo $\displaystyle F : U^{p}\to F\left(U^{p}\right)\subset S_{2} $. 
+	% esto es lo que se ve con la primera parte de la definición anterior
+	% poner imagen
+\item Si $\displaystyle F $ es difeomorfismo, entonces $\displaystyle S_{1} $ y $\displaystyle S_{2} $ son equivalentes desde el punto de vista de la geometría diferencial.
+\end{enumerate}
+\end{observation}
+\section{Aplicaciones diferenciables especiales}
+\subsection{Isometrías}
 \begin{definition}[Isometría]
 Una aplicación $\displaystyle F : S_{1}\to S_{2} $ diferenciable es:
 \begin{enumerate}
@@ -17,64 +34,63 @@ Una aplicación $\displaystyle F : S_{1}\to S_{2} $ diferenciable es:
 \item \textbf{isometría} si $\displaystyle F $ es isometría local y es biyectiva.
 \end{enumerate}
 \end{definition}
-\begin{definition}[Difeomorfismo local y difeomorfismo]
-Dada una aplicación diferenciable $\displaystyle F $ decimos que 
+
+\begin{observation} Podemos hacer algunas observaciones:
 \begin{enumerate}
-\item $\displaystyle F $ es difeomorfismo local si $\displaystyle d _{p}F : T_{p}S_{1}\to T_{F\left(p\right)}S_{2} $ es isomorfismo local en cada $\displaystyle p \in S_{1} $. 
-\item $\displaystyle F $ es difeomorfismo si es difeomorfismo local y además es biyectiva.
-\end{enumerate}
-\end{definition}
-\begin{observation}
-\begin{enumerate}
-\item A efectos de derivabilidad de objetos son equivalentes. 
-	% esto es lo que se ve con la primera parte de la definición anterior
-	% poner imagen
-\item Si $\displaystyle F $ es difeomorfismo, entonces $\displaystyle S_{1} $ y $\displaystyle S_{2} $ son equivalentes desde el punto de vista de la geometría diferencial.
 \item Si $\displaystyle F: S_{1}\to S_{2} $ es isometría local, entonces $\displaystyle d _{p}F : T_{p}S_{1} \to T_{F\left(P\right)}S_{2} $ es isometría. Es decir, $\displaystyle \|d _{p}F\left(\vec{v}\right)\|_{S_{2}}=\|\vec{v}\|_{S_{1}} $, $\displaystyle \forall \vec{v}\in T_{p}S_{1} $, $\displaystyle \forall p \in S_{1} $. 
 \item Cuando se preservan las normas se preservan los ángulos, por lo que 
-	\[L\left(d _{p}F\left(\vec{v}\right), d _{p}F\left(\vec{w}\right)\right)=L\left(\vec{v}, \vec{w}\right) .\]
-\item Se tiene que 
+	\[\widehat{\left(d _{p}F\left(\vec{v}\right), d _{p}F\left(\vec{w}\right)\right)}=\widehat{\left(\vec{v}, \vec{w}\right)} .\]
+\item Se conservan también las longitudes de las curvas:
 	\[\ell^{b}_{a}\left(F\circ \alpha \right)=\int^{b}_{a} \|\left(F\circ \alpha \right)'\left(t\right)\| \; dt = \int^{b}_{a} \| dF\left(\alpha'\left(t\right)\right)\| \; dt = \int^{b}_{a} \|\alpha'\left(t\right)\| \; dt = \ell^{b}_{a}\left(\alpha \right) .\]
 \end{enumerate}
 \end{observation}
 
 \begin{theorem}
-Si $\displaystyle F $ es isometría local, existe coordenadas locales $\displaystyle \textbf{x} \left(u,v\right) $ en $\displaystyle U^{p}\subset S_{1} $, $\displaystyle \textbf{y} \left(u,v\right) $ en $\displaystyle F\left(U^{p}\right)\subset S_{2} $ (con los mismo parámetros $\displaystyle \left(u,v\right) $) tales que 
-\[ \begin{pmatrix} E_{ \textbf{x} } & F _{ \textbf{x} } \\ F_{ \textbf{x} } & G _{ \textbf{x} } \end{pmatrix}=\begin{pmatrix} E_{ \textbf{y} } & F_{ \textbf{y} } \\ F_{ \textbf{y} } & G_{ \textbf{y} } \end{pmatrix} ,\]
-y conversamente.
+Dadas dos superficies $\displaystyle S_{1} $ y $\displaystyle S_{2} $, existe una isometría local $\displaystyle F : S_{1}\to S_{2} $ si y sólo si existen parametrizaciones $\displaystyle \textbf{x} : U \to S_{1} $ e $\displaystyle \textbf{y} : U \to S_{2} $ tales que 
+\[\begin{pmatrix} E_{ \textbf{x} } & F _{ \textbf{x} } \\ F_{ \textbf{x} } & G_{ \textbf{x} } \end{pmatrix}=\begin{pmatrix} E_{ \textbf{y} } & F_{ \textbf{y} } \\ F_{ \textbf{y} } & G_{ \textbf{y} } \end{pmatrix} .\]
 \end{theorem}
-
 \begin{proof}
-% poner foto del diagrama
-% aparentemente toda la demostración es una foto
-	Tenemos que existen $\displaystyle \mathcal{B}_{ \textbf{x} } = \left\{ \textbf{x} _{u}, \textbf{x} _{v}\right\}  $ y $\displaystyle \mathcal{B}_{ \textbf{y} }= \left\{ \textbf{y} _{ w}, \textbf{y} _{s}\right\}  $, de forma que 
-	\[M_{ \mathcal{B}_{ \textbf{x} }}\left(I_{S_{1}}\right)=\begin{pmatrix} E_{ \textbf{x} } & F_{ \textbf{x} } \\ F_{ \textbf{x} } & G_{ \textbf{x} } \end{pmatrix} \quad \text{y} \quad M_{ \mathcal{B}_{ \textbf{y} }}\left(I_{S_{2}}\right)=\begin{pmatrix} E_{ \textbf{y} } & F_{ \textbf{y} } \\ F_{ \textbf{y} } & G_{ \textbf{y} } \end{pmatrix} .\]
-	Si tomamos la base $\displaystyle \mathcal{B}_{1}= \left\{ \oplu_{p}F\left( \textbf{x} _{u}\right), d _{p}F\left( \textbf{x} _{v}\right)\right\}  $, tenemos que $\displaystyle d _{p}F $ es isometría lineal si y sólo si $\displaystyle M_{ \mathcal{B}_{ \textbf{x} }}\left(\left\langle ,  \right\rangle \right)=M_{ \mathcal{B}_{1}}\left(\left\langle ,  \right\rangle \right) $. De esta forma, 
-	\[M_{ \mathcal{B}_{ \textbf{y} }}\left(\left\langle ,  \right\rangle \right) = M_{\mathcal{B}_{1}\mathcal{B}_{ \textbf{y} }}^{t}M_{\mathcal{B}_{1}}\left(\left\langle ,  \right\rangle \right)M_{\mathcal{B}_{1}\mathcal{B}_{ \textbf{y} }} .\]
-Se sigue que 
+Por definición, $F : S_1 \to S_2$ es una isometría local si y sólo si para cada punto $p \in S_1$ existe un entorno abierto $W \subset S_1$ de $p$ tal que $F|_W : W \to F(W)$ es un difeomorfismo y la diferencial $d_q F : T_q S_1 \to T_{F(q)} S_2$ es una isometría lineal para todo $q \in W$.
+\begin{description}
+\item[($\displaystyle \Rightarrow $)] Supongamos que $F$ es una isometría local. Dado $p \in S_1$, tomamos una parametrización $\mathbf{x} : U \to S_1$ alrededor de $p$ (con $U \subset \mathbb{R}^2$ abierto) suficientemente pequeña para que $F|_{\mathbf{x}(U)}$ sea un difeomorfismo sobre su imagen. Definimos $\mathbf{y} = F \circ \mathbf{x} : U \to S_2$, que resulta ser una parametrización de $S_2$ alrededor de $F(p)$ con el mismo dominio $U$.
+
+Por la regla de la cadena, para cada $(u,v) \in U$ y $q = \mathbf{x}(u,v)$, los vectores de la base coordenada $\mathcal{B}_{\mathbf{y}} = \{\mathbf{y}_u, \mathbf{y}_v\}$ satisfacen
+\[
+\mathbf{y}_u(u,v) = d_q F(\mathbf{x}_u(u,v)) \quad \text{y} \quad \mathbf{y}_v(u,v) = d_q F(\mathbf{x}_v(u,v)).
+\]
+Como $d_q F$ es una isometría lineal, conserva el producto escalar euclídeo de $\mathbb{R}^3$. Por tanto, los coeficientes de la primera forma fundamental coinciden en todo $U$:
+\[
+E_{\mathbf{y}} = \langle \mathbf{y}_u, \mathbf{y}_u \rangle = \langle d_q F(\mathbf{x}_u), d_q F(\mathbf{x}_u) \rangle = \langle \mathbf{x}_u, \mathbf{x}_u \rangle = E_{\mathbf{x}},
+\]
+y análogamente $F_{\mathbf{y}} = F_{\mathbf{x}}$ y $G_{\mathbf{y}} = G_{\mathbf{x}}$. En forma matricial, $I_{\mathbf{x}} = I_{\mathbf{y}}$.
+\item[($\displaystyle \Leftarrow $)] Recíprocamente, sea $p \in S_1$ y supongamos que existen parametrizaciones $\mathbf{x} : U \to S_1$ (alrededor de $p$) e $\mathbf{y} : U \to S_2$ (alrededor de $F(p)$) tales que $I_{\mathbf{x}} = I_{\mathbf{y}}$ en $U$.
+
+Consideremos la expresión local de $F$, dada por $\tilde{F} = \mathbf{y}^{-1} \circ F \circ \mathbf{x} : U \to U$, con $\tilde{F}(u,v) = (w(u,v), s(u,v))$ (restringiendo $U$ si es necesario para que $F(\mathbf{x}(U)) \subset \mathbf{y}(U)$). Si en la hipótesis se cumple directamente $\mathbf{y} = F \circ \mathbf{x}$, entonces $\tilde{F} = \mathrm{id}_U$ es un difeomorfismo y $J\tilde{F} = I_2$. En general, para cualquier $q = \mathbf{x}(u,v)$, la regla de la cadena da:
 \[
 \begin{cases}
-d _{p}F\left( \textbf{x} _{u}\right)=\frac{\partial w}{\partial u} \textbf{y} _{w} + \frac{\partial s}{\partial u} \textbf{y} _{s} \\
-d _{p}F\left( \textbf{x} _{v}\right)=\frac{\partial w}{\partial v} \textbf{y} _{w} + \frac{\partial s}{\partial v} \textbf{y} _{s}
+d_q F(\mathbf{x}_u) = \dfrac{\partial w}{\partial u}\mathbf{y}_w + \dfrac{\partial s}{\partial u}\mathbf{y}_s, \\[6pt]
+d_q F(\mathbf{x}_v) = \dfrac{\partial w}{\partial v}\mathbf{y}_w + \dfrac{\partial s}{\partial v}\mathbf{y}_s.
 \end{cases}
-.\]
-Como $\displaystyle M_{ \mathcal{B}_{ \textbf{y} }\mathcal{B}_{1}} = J\tilde{F} $. Se sigue que 
-\[M_{\mathcal{B}_{ \textbf{x} }}\left(\left\langle ,  \right\rangle \right)=M_{ \mathcal{B}_{1}}\left(\left\langle ,  \right\rangle \right)=\left(J\tilde{F}\right)^{t}M_{ \mathcal{B}_{ \textbf{y} }}\left(\left\langle ,  \right\rangle \right)\left(J\tilde{F}\right) .\]
-Así, 
-\[I_{ \textbf{x} }=\left(J\tilde{F}\right)^{t}I_{ \textbf{y} }\left(J\tilde{F}\right) .\]
-Por tanto $\displaystyle I_{ \textbf{x} }= I_{ \textbf{y} } $ si tomo $\displaystyle \textbf{y} =F\circ \textbf{x}  $.
+\]
+En términos de las matrices de la primera forma fundamental $I_{\mathbf{x}} = M_{\mathcal{B}_{\mathbf{x}}}(I_{S_1})$ e $I_{\mathbf{y}} = M_{\mathcal{B}_{\mathbf{y}}}(I_{S_2})$, la matriz asociada a la forma bilineal $(X, Y) \mapsto \langle d_q F(X), d_q F(Y) \rangle$ en la base $\mathcal{B}_{\mathbf{x}}$ es
+\[
+M_{\mathcal{B}_{\mathbf{x}}}(F^* I_{S_2}) = (J\tilde{F})^t \, I_{\mathbf{y}} \, (J\tilde{F}).
+\]
+Cuando $\mathbf{y} = F \circ \mathbf{x}$ (es decir, $J\tilde{F} = I_2$), la condición $I_{\mathbf{x}} = I_{\mathbf{y}}$ implica directamente que $M_{\mathcal{B}_{\mathbf{x}}}(F^* I_{S_2}) = I_{\mathbf{x}}$, por lo que $d_q F$ preserva el producto escalar en todo $\mathbf{x}(U)$ y, en consecuencia, $F$ es una isometría local.
+\end{description}
 \end{proof}
-\begin{observation}
+\begin{observation} Podemos hacer un par de observaciones:
 \begin{enumerate}
-\item Una isometría local puede no ser sobreyectiva. % considerar la foto
-\item Una isometría local puede no ser inyectiva. Consideremos el plano $\displaystyle S_{1}= \left\{ \left(u,v,0\right)\right\}  $ y $\displaystyle \left\{ x^{2}+y^{2} = 1\right\}  $. Tenemos que el difeomorfismo local es $\displaystyle F\left(u,v\right)=\left(\cos u, \sin u, v\right) $. Tenemos que, cogiendo $\displaystyle \textbf{y} \left(\varphi,w\right)=\left(\cos \varphi, \sin \varphi, w\right) $, tenemos que 
+\item Una isometría local puede no ser sobreyectiva. Basta con considerar el disco abierto $\displaystyle \mathbb{S}^{1} $ y el plano $\displaystyle \R^{2} $, así como la isometría $\displaystyle F :\mathbb{S}^{1}\to \R^{2} : \left(u,v\right)\to \left(u,v\right) $. 
+\item Una isometría local puede no ser inyectiva. Consideremos el plano $\displaystyle S_{1}= \left\{ \left(u,v,0\right)\right\}  $ y el cilindro $\displaystyle S_{2}=\left\{ x^{2}+y^{2} = 1\right\}  $. Tenemos existe un difeomorfismo local: $\displaystyle F\left(u,v\right)=\left(\cos u, \sin u, v\right) $. Cogiendo $\displaystyle \textbf{y} \left(\varphi,w\right)=\left(\cos \varphi, \sin \varphi, w\right) $, tenemos que 
 	\[I_{S_{1}}=\begin{pmatrix} 1 & 0 \\ 0 & 1 \end{pmatrix}\quad \text{y} \quad I_{S_{2}}=\begin{pmatrix} r\left(v\right)^{2} & 0 \\ 0 & \|\gamma'\left(v\right)\|^{2} \end{pmatrix}=\begin{pmatrix} 1 & 0 \\ 0 & 1 \end{pmatrix} .\]
-	Es isometría local. En el caso de que no sea inyectiva no se respetan las áreas. 
-	%poner foto del cilindro
-	% el ejemplo continua con algo de longitudes, foto de lo hecho en clase
-	% no se conserva la curva más corta
+	Así, es isometría local pero no es inyectiva puesto que $\displaystyle F\left(u + 2k\pi , v\right)=F\left(u,v\right) $, $\displaystyle \forall k \in \Z $.  
 \end{enumerate}
 \end{observation}
+\begin{observation}
+En el ejemplo anterior del cilindro y el plano se puede comprobar que no se conservan las áreas ni las longitudes de las distancias más cortas. 
+\end{observation}
+
 \begin{prop}
 Si $\displaystyle F : S_{1}\to S_{2} $ es isometría (global) entonces:
 \begin{enumerate}
@@ -82,54 +98,70 @@ Si $\displaystyle F : S_{1}\to S_{2} $ es isometría (global) entonces:
 \item $\displaystyle d _{S_{1}}\left(p,q\right)=d _{S_{2}}\left(F\left(p\right), F\left(q\right)\right) $.
 \end{enumerate}
 \end{prop}
-\begin{definition}
-Una noción es intrínseca si es invariante por isometría local. 
+\begin{definition}[Propiedad intrínseca]
+Una propiedad o noción es \textbf{intrínseca} si es invariante por isometría local. 
 \end{definition}
-Estas sutilezas son de carácter global.
+\begin{observation}
+Es sencillo observar que:
+\begin{enumerate}
+\item Isometría $\displaystyle \Rightarrow $ Difeomorfismo $\displaystyle \Rightarrow $ Homeomorfismo.
+\item Difeomorfismo $\displaystyle \not\Rightarrow  $ Isometría. Basta con tomar como ejemplo la esfera y el disco que son difeomorfos pero no isométricos.
+\end{enumerate}
+\end{observation}
 % 24/11/26
-Sea $\displaystyle T : \R^{3}\to \R^{3} $ un movimiento rígido, esto es, $\displaystyle T\left(X\right)=AX + B $ con $\displaystyle A^{t}A = I $ y $\displaystyle A \in O_{3}\left(\R\right) $. 
+\subsection{Superficies congruentes}
+\begin{notation}[Movimiento rígido]
+Recordamos que $\displaystyle T : \R^{3}\to \R^{3} $ es un movimiento rígido si $\displaystyle T\left(X\right)=AX + B $ con $\displaystyle A^{t}A = I $ y $\displaystyle A \in O_{3}\left(\R\right) $.
+\end{notation} 
 \begin{definition}[Superficies congruentes]
 Decimos que dos superficies $\displaystyle S_{1} $ y $\displaystyle S_{2} $ son \textbf{congruentes} si existe un movimiento rígido $\displaystyle T $ tal que $\displaystyle T\left(S_{1}\right)=S_{2} $.
 \end{definition}
-% poner dibujo de la foto
-\begin{observation}
-Si tomamos la parametrización $\displaystyle \textbf{x} \left(u,v\right) $ de $\displaystyle S_{1} $ y entonces 
+
+\begin{prop}
+Si $\displaystyle S_{1} $ y $\displaystyle S_{2} $ son contruentes, entonces son isométricas.
+\end{prop}
+\begin{proof}
+Supongamos que $\displaystyle S_{1} $ y $\displaystyle S_{2} $ son congruentes, es decir, existe un movimiento rígido $\displaystyle T $ tal que $\displaystyle T\left(S_{1}\right)=S_{2} $. Si tomamos la parametrización $\displaystyle \textbf{x} \left(u,v\right) $ de $\displaystyle S_{1} $ y entonces 
 \[ \textbf{y} \left(u,v\right)=T\left( \textbf{x} \left(u,v\right)\right)=A \textbf{x} \left(u,v\right)+B ,\]
 es parametrización de $\displaystyle S_{2} $. En este caso podemos observar que tenemos las igualdades:
 \[ \textbf{y} _{u}= A \textbf{x} _{u} , \quad \textbf{y} _{v}= A \textbf{x} _{v}, \quad \textbf{y} _{u}\times \textbf{y} _{v}= A \textbf{x} _{u} \times A \textbf{x} _{v} = \epsilon A\left( \textbf{x} _{u} \times \textbf{x} _{v}\right) .\]
 Así, 
 \[ N_{ \textbf{y} }= \frac{ \textbf{y} _{u} \times \textbf{y} _{v}}{\| \textbf{y} _{u} \times \textbf{y} _{v}\|}=\frac{\epsilon A\left( \textbf{x} _{u}\times \textbf{x} _{v}\right)}{\| \textbf{x} _{u}\times \textbf{x} _{v}\|}=\epsilon AN_{ \textbf{x} } .\]
-También se puede ver
-% hacer cálculos
+Entonces, 
 \[\begin{pmatrix} E_{ \textbf{x} } & F_{ \textbf{x} } \\ F_{ \textbf{x} } & G_{ \textbf{x} } \end{pmatrix}=\begin{pmatrix} E_{ \textbf{y} } & F _{ \textbf{y} } \\ F_{ \textbf{y} } & G_{ \textbf{y} } \end{pmatrix}\quad \text{y} \quad \begin{pmatrix} e_{ \textbf{y} } & f_{ \textbf{y} } \\ f_{ \textbf{y} } & g_{ \textbf{y} } \end{pmatrix}=\pm \begin{pmatrix} e_{ \textbf{x} } & f_{ \textbf{x} } \\ f_{ \textbf{x} } & g_{ \textbf{x} } \end{pmatrix} .\]
-\end{observation}
-\begin{colorary}
-Si $\displaystyle S_{1} $ y $\displaystyle S_{2} $ son contruentes, entonces son isométricas. 
-\end{colorary}
+En efecto, basta con ver que $\displaystyle E_{ \textbf{y} }=\| \textbf{y} _{u}\|^{2}=\| A \textbf{x} _{u}\|^{2}= \| \textbf{x} _{u}\|^{2}=E_{ \textbf{x} } $. El resto de igualdades se deducen de forma análoga.
+\end{proof}
+
 \begin{colorary}
 Las superficies congruentes comparten (con cartas adoptadas) la primera y segunda forma fundamental.
 \end{colorary}
-% demostraciones están en la observación anterior
-% copiar el esquema de implicaciones de la foto
-% que no tengan la misma primera forma fundamental no garantizan que no sean isométricas, hay que resolver el sistema $\displaystyle I_S1 \neq (Jh)^t I_S2 (Jh) $ 
-% (c) es cierto para n=2 superficie, pero es un tema muy complicado
-\begin{eg}[Hoja 4, Catenoide]
-Es la superficie de revolución dada por la curva $\displaystyle \gamma\left(v\right)=\left(\cosh v, v\right) $. Así, podemos tomar la parametrización
+
+\begin{observation}
+Que dos superficies no tengan la misma primera forma fundamental no garantiza que no sean isométricas. Para estudiar la isometría hay que estudiar el sistema 
+\[I_{S_{1}}=\left(Jh\right)^{t}I_{S_{2}}\left(Jh\right) .\]
+\end{observation}
+\begin{observation}
+En general tenemos que 
+\[ \text{Congruentes} \Rightarrow \text{Isométricas} \Rightarrow \text{Difeomorfas} \Rightarrow \text{Homeomorfas} .\]
+Estudiemos los recíprocos de las implicaciones anteriores:
+\begin{enumerate}
+\item No es cierto que isometría implique congruencia. Basta con ver que el plano $\displaystyle \R^{2} $ es isométrico al cilindro pero sus segundas formas fundamentales no coinciden. 
+\item Ya hemos visto que el ser difeomorfos no implica ser isométrico. En efecto, tenemos que la esfera y el hiperboloide son difeomorfos pero no son isométricos puesto que sus primeras formas fundamentales varían. 
+\item En general es cierto que homeomorfismo implica difeomorfismo en superficies de dimensión 2 pero es un tema muy complicado.
+\end{enumerate}
+\end{observation}
+\begin{eg}[Catenoide y helicoide]
+El catenoide es la superficie de revolución dada por la curva $\displaystyle \gamma\left(v\right)=\left(\cosh v, v\right) $. Así, podemos tomar la parametrización
 \[ \textbf{x} \left(\varphi, v\right)=\left(\cosh v \cos \varphi, \cosh v\sin\varphi, v\right) .\]
 Es sencillo ver que
 \[I = \begin{pmatrix} \cosh^{2}v & 0 \\ 0 & \cosh^{2}v \end{pmatrix}=\begin{pmatrix} r^{2} & 0 \\ 0 & \|\gamma'\|^{2} \end{pmatrix} \quad \text{y} \quad II = \begin{pmatrix} -\frac{r}{\|\gamma'\|} & 0 \\ 0 & \frac{r''}{\|\gamma'\|} \end{pmatrix}=\begin{pmatrix} -1 & 0 \\ 0 & 1 \end{pmatrix}.\]
 De esta forma, obtenemos que 
-\[K = -\frac{r''}{r\|\gamma'\|^{4}} .\]
-Por otro lado, 
 \[\mathcal{W}=\begin{pmatrix} -\frac{1}{\cosh^{2}v} & 0 \\ 0 & \frac{1}{\cosh^{2}v} \end{pmatrix} .\]
-De aquí se deduce que $\displaystyle H = 0 $ y $\displaystyle K = -\frac{1}{\cosh^{4}v} $. Se puede observar que esta superficie es minimal. 
-\end{eg}
-\begin{eg}[Hoja 4, Helicoide]
-Se construye mediante la hélice dada por $\displaystyle \alpha\left(t\right)=\left(\cos t, \sin t, t\right) $. La podemos parametrizar por
+De aquí se deduce que $\displaystyle H = 0 $ y $\displaystyle K = -\frac{1}{\cosh^{4}v} $. 
+%Se puede observar que esta superficie es minimal.
+Consideremos ahora la hélice dada por $\displaystyle \alpha\left(t\right)=\left(\cos t, \sin t, t\right) $. La podemos parametrizar por
 \[ \textbf{x} \left(t, \lambda \right)=\left(\lambda \cos t, \lambda \sin t, t\right) .\]
 Se puede observar que es una superficie reglada. Tenemos que 
-\[ \textbf{x} _{t}=\begin{pmatrix} -\lambda\sin t \\ \lambda \cos t \\ 1 \end{pmatrix}\quad \text{y} \quad \textbf{x} _{\lambda }=\begin{pmatrix} \cos t \\ \sin t \\ 0 \end{pmatrix} .\]
-Así, 
 \[I = \begin{pmatrix} \lambda^{2} + 1 & 0 \\ 0 & 1\end{pmatrix} .\]
 Resulta que es isométrica a la catenoide. En efecto, tomamos 
 \[
@@ -143,104 +175,126 @@ tenemos que,
 Por tanto, $\displaystyle \textbf{y} \left(u,v\right)=\left(\sinh v \cos \varphi, \sinh v \sin \varphi, \varphi\right) $. 
 % poner dibujo de la foto
 Tenemos que 
-\[I _{ \textbf{y} \left(\varphi, t\right)}=\left(J\tilde{F}\right)^{t}\begin{pmatrix} \lambda^{2} + 1 & 0 \\ 0 & 1 \end{pmatrix}\left(J\tilde{F}\right)=\begin{pmatrix} 1& 0 \\ 0 & \cosh v \end{pmatrix}\begin{pmatrix} \sinh^{2}v+1 & 0 \\ 0 & 1 \end{pmatrix}\begin{pmatrix} 1 & 0 \\ 0 & \cosh v \end{pmatrix}=\begin{pmatrix} \cosh^{2}v & 0 \\ 0 & \cosh^{2}v \end{pmatrix},\]
-que es la primera forma fundamental del cateoride. Tenemos que $\displaystyle F : S_{1} \to S_{2} $ (con $\displaystyle S_{1} $ el cateroide y $\displaystyle S_{2}$ el helicoide) es una isometría local. Si cogemos $\displaystyle \varphi\left(0, 2\pi \right) $ y $\displaystyle v \in \left(0, \infty\right) $ tenemos que la aplicación $\displaystyle F $ es biyectiva. 
-% calcular la segunda forma fundamental que viene dada en la foto
-% en la foto de la pizarra hay algo con el signo mal, hacerlo desde cero y ver que da bien como en la otra foto
-Las dos que acabamos de ver son isométricas, no son congruentes, comparten la misma curvatura, es decir $\displaystyle K_{S_{1}}=K_{S_{2}} $. Además, $\displaystyle H_{S_{1}}=H_{S_{2}}=0 $. La curvatura media no es intrínseca, como se verá posteriormente. Sin embargo, sí se puede ver que $\displaystyle \vec{e}_{1}=\left(1,0\right)_{\mathcal{B}_{ \textbf{x} }} $ y $\displaystyle \vec{e}_{2}=\left(0,1\right)_{\mathcal{B}_{ \textbf{x} }} $ de $\displaystyle S_{1} $. Por otro lado, $\displaystyle \vec{e}_{1}=\left(1,-1\right)_{\mathcal{B}_{ \textbf{y} }} $ y $\displaystyle \vec{e}_{2}=\left(1,1\right)_{\mathcal{B}_{ \textbf{y} }} $ en $\displaystyle S_{2} $. 
-Por tanto, las direcciones principales, las direcciones asintóticas, las líneas de curvatura y las líneas asintóticas no son intrínsecas, sino extrínsecas. 
-% poner esto último como teorema
+\[
+\begin{split}
+	I _{ \textbf{y} \left(\varphi, t\right)}= &\left(J\tilde{F}\right)^{t}\begin{pmatrix} \lambda^{2} + 1 & 0 \\ 0 & 1 \end{pmatrix}\left(J\tilde{F}\right)=\begin{pmatrix} 1& 0 \\ 0 & \cosh v \end{pmatrix}\begin{pmatrix} \sinh^{2}v+1 & 0 \\ 0 & 1 \end{pmatrix}\begin{pmatrix} 1 & 0 \\ 0 & \cosh v \end{pmatrix}\\
+	= & \begin{pmatrix} \cosh^{2}v & 0 \\ 0 & \cosh^{2}v \end{pmatrix}.
+\end{split}
+\]
+que es la primera forma fundamental del cateoride. Así, $\displaystyle F : S_{1} \to S_{2} $ (con $\displaystyle S_{1} $ el cateroide y $\displaystyle S_{2}$ el helicoide) es una isometría local. Si cogemos $\displaystyle \varphi\left(0, 2\pi \right) $ y $\displaystyle v \in \left(0, \infty\right) $ tenemos que la aplicación $\displaystyle F $ es biyectiva. Podemos hacer un par más de observaciones:
+\begin{enumerate}
+\item Para el helicoide,
+	\[II = \begin{pmatrix} 0 & - 1 \\ - 1 & 0 \end{pmatrix}\quad \text{y} \quad \mathcal{W}=\begin{pmatrix} 0 & -\frac{1}{\cosh^{2}v} \\ -\frac{1}{\cosh^{2}v} & 0 \end{pmatrix} .\]
+\item De lo que acabamos de ver se deduce que $\displaystyle H = 0 $ y $\displaystyle K = -\frac{1}{\cosh^{4}v} $ para el helicoide.
+\item Estas dos curvas son isométricas pero no congruentes.
+\end{enumerate}
+Las dos que acabamos de ver son isométricas, no son congruentes, comparten la misma curvatura, es decir $\displaystyle K_{S_{1}}=K_{S_{2}} $. Además, $\displaystyle H_{S_{1}}=H_{S_{2}}=0 $.  
 \end{eg}
-% 25/11/26
-\section{Aplicaciones conformes e isoareales}
-\begin{definition}[Isoarial]
-Se dice que $\displaystyle F : S_{1}\to S_{2} $ es \textbf{isoareal} si $\displaystyle \forall R\subset S $ región compacta pequeña, $\displaystyle A\left(F\left(R\right)\right)=A\left(R\right) $. 
-\end{definition}
-\begin{prop}
-	Si $\displaystyle \textbf{x} \left(u,v\right) $ es una parametrización de $\displaystyle S_{1} $ y $\displaystyle \textbf{y} \left(u,v\right)=\left(F\circ \textbf{x} \right)\left(u,v\right) $ parametrización de $\displaystyle S_{2} $ (con las mismas coordenadas). Entonces $\displaystyle F $ es isoareal si y sólo si $\displaystyle \det\left(I_{S_{1}}\right)=\det\left(I_{S_{2}}\right) $. 
-\end{prop}
+\begin{theorem}
+Las direcciones principales, las direcciones asintóticas, las líneas de curvatura y las líneas asintóticas no son intrínsecas sino extrínsecas.
+\end{theorem}
 \begin{proof}
-Se tiene que 
-\[ \sqrt{E_{1}G_{1}-F^{2}_{1}} = \sqrt{E_{2}G_{2}-F_{2}^{2}} \iff dA_{1}=\det\left(I_{1}\right)du\; dv = \det\left(I_{2}\right)du \; dv = dA_{2} .\]
-Entonces, tenemos que 
-\[A\left(R\right)=\int \int _{D}\det\left(I_{1}\right) \; du \; dv = \int \int _{D}\det\left(I_{2}\right) \; du \; dv = A\left(F\left(R\right)\right) .\]
-El converso es cierto para casi todo punto. 
+	El ejemplo anterior muestra que para $\displaystyle S_{1} $ las direcciones principales son: $\displaystyle \left\{ \vec{e}_{1}=\left(1,0\right)_{\mathcal{B}_{ \textbf{x} }}, \vec{e}_{2} = \left(0,1\right)_{\mathcal{B}_{ \textbf{x} }}\right\}  $ pero para $\displaystyle S_{2} $ son $\displaystyle \left\{ \vec{e}_{1}= \left(1, -1\right)_{\mathcal{B}_{ \textbf{y} }}, \vec{e}_{2}=\left(1,1\right)_{\mathcal{B}_{ \textbf{y} }}\right\}  $.
 \end{proof}
 \begin{observation}
-\begin{enumerate}
-\item $\displaystyle \| \textbf{y} _{u} \times \textbf{y} _{v}\| = \| \textbf{x} _{u}\times \textbf{x} _{v}\| \neq 0 $. Tenemos que 
+La curvatura media no es intrínseca pero eso se verá posteriormente.
+\end{observation}
+
+% 25/11/26
+\subsection{Aplicaciones isoareales}
+\begin{definition}[Aplicación isoareal]
+Se dice que $\displaystyle F : S_{1}\to S_{2} $ es una \textbf{aplicación isoareal} si $\displaystyle \forall R\subset S $ región compacta pequeña, $\displaystyle A\left(F\left(R\right)\right)=A\left(R\right) $. 
+\end{definition}
+\begin{prop}
+	Si $\displaystyle \textbf{x} \left(u,v\right) $ es una parametrización de $\displaystyle S_{1} $ e $\displaystyle \textbf{y} \left(u,v\right)=\left(F\circ \textbf{x} \right)\left(u,v\right) $ parametrización de $\displaystyle S_{2} $ (con las mismas coordenadas), entonces $\displaystyle F $ es isoareal si y sólo si $\displaystyle \det\left(I_{S_{1}}\right)=\det\left(I_{S_{2}}\right) $. 
+\end{prop}
+\begin{proof}
+Podemos observar que 
+\[ \sqrt{E_{1}G_{1}-F^{2}_{1}} = \sqrt{E_{2}G_{2}-F_{2}^{2}} \iff dA_{1}=\det\left(I_{S_{1}}\right)du\; dv = \det\left(I_{S_{2}}\right)du \; dv = dA_{2} .\]
+Entonces, tenemos que si $\displaystyle \det\left(I_{S_{1}}\right)=\det\left(I_{S_{2}}\right) $,
+\[A\left(R\right)=\int \int _{D}\det\left(I_{1}\right) \; du \; dv = \int \int _{D}\det\left(I_{2}\right) \; du \; dv = A\left(F\left(R\right)\right) .\]
+Recíprocamente, si las integrales coinciden tendremos que $\displaystyle \det\left(I_{S_{1}}\right)=\det\left(I_{S_{2}}\right) $ en casi todo punto. 
+\end{proof}
+\begin{observation}
+	De acuerdo con el teorema anterior, tenemos que $\displaystyle \| \textbf{y} _{u} \times \textbf{y} _{v}\| = \| \textbf{x} _{u}\times \textbf{x} _{v}\| \neq 0 $. Recordamos que,  
 	\[ \textbf{y} _{u}=dF\left( \textbf{x} _{u}\right)=\left(F\circ \textbf{x} \right)_{u} \quad \text{y} \quad \textbf{y} _{v}=dF\left( \textbf{x} _{v}\right)=\left(F\circ \textbf{x} \right)_{v} .\]
 	Entonces, $\displaystyle \left\{ \textbf{y} _{u}, \textbf{y} _{v}\right\}  $ son linealmente independientes por lo que $\displaystyle dF $ es inyectiva y $\displaystyle F $ es difeomorfismo local.
-\end{enumerate}
 \end{observation}
 \begin{definition}[Difeomorfismo isoareal]
 Decimos que $\displaystyle F $ es \textbf{difeomorfismo isoareal} si $\displaystyle F $ es isoareal y es difeomorfismo. Es decir, el área de $\displaystyle F\left(R\right) $ coincide con el de $\displaystyle R $ en toda región $\displaystyle R $. 
 \end{definition}
-% poner ejemplo de la foto
-% foto del esquema de la pizarra
 
-% no fiarse mucho de estas definiciones porque se las está inventando en el momento
 \begin{definition}[Mapa]
 Un \textbf{mapa} es una parametrización $\displaystyle \textbf{x} : U \subset \R^{2} \to S $.
 \end{definition}
 \begin{definition}[Mapa perfecto]
-Un \textbf{mapa perfecto} es $\displaystyle \textbf{x} : U \subset \R^{2}\to S $ isometría donde la superficie es un plano. 
-% mirar imagen
-Es decir, 
-\[I_{S}=\begin{pmatrix} E & F \\ F & G \end{pmatrix}=\begin{pmatrix} 1 & 0 \\ 0 & 1 \end{pmatrix} .\]
-Así, $\displaystyle \| \textbf{x} _{u}\| = \| \textbf{x} _{v}\| = 1 $ y $\displaystyle \textbf{x} _{u}\perp \textbf{x} _{v} $. 
+Un \textbf{mapa perfecto} es una isometría $\displaystyle \textbf{x} : U \subset \R^{2}\to S $. 
 \end{definition}
+\begin{observation}
+Si una superficie admite un mapa perfecto es isométrica a un plano. Así, tendremos que con una parametrización dada por un mapa perfecto, 
+\[I_{S}=\begin{pmatrix} E & F \\ F & G \end{pmatrix}=\begin{pmatrix} 1 & 0 \\ 0 & 1 \end{pmatrix} .\]
+Así, $\displaystyle \| \textbf{x} _{u}\| = \| \textbf{x} _{v}\| = 1 $ y $\displaystyle \textbf{x} _{u}\perp \textbf{x} _{v} $.
+\end{observation}
+
 \begin{observation}
 Si $\displaystyle \mathbb{S}^{2} $ no tiene un mapa perfecto, por qué? $\displaystyle \mathbb{S}^{2} $ no es localmente isométrica a $\displaystyle \R^{2} $, por qué?
 \end{observation}
 \begin{definition}[Mapa isoareal]
 Un mapa es \textbf{isoareal} si $\displaystyle \textbf{x} : U \to S $ es isoareal, es decir, $\displaystyle \sqrt{EG-F^{2}}=1 $, es decir, $\displaystyle \textbf{x}  $ preserva áreas. 
 \end{definition}
-% copiar ejemplo de la foto
-\begin{eg}
-\[\left(\varphi,z\right)\to \left(\sqrt{1-z^{2}}\cos \varphi, \sqrt{1-z^{2}}\sin \varphi, z\right) .\]
-Mapa de Pitas. 
-Paralelos con latitud $\displaystyle s $. 
+\begin{eg}[Mapa de Peters]
+	El mapa de la esfera dado por
+\[\left(\varphi,z\right)\to \left(\sqrt{1-z^{2}}\cos \varphi, \sqrt{1-z^{2}}\sin \varphi, z\right) ,\]
+recibe el nombre de \textbf{Mapa de Peters} y es isoareal. En efecto, con esta parametrización obtenemos que la primera forma fundamental de la esfera es
+\[I = \begin{pmatrix} 1-z^{2} & 0 \\ 0 & \frac{1}{1-z^{2}} \end{pmatrix}\Rightarrow \det\left(I\right)=1 .\]
 \end{eg}
 \subsection{Aplicaciones conformes}
-\begin{definition}[Aplicación conforme]
-Sea $\displaystyle L : V_{1} \to V_{2} $ una aplicación lineal con $\displaystyle \dim V_{1}=\dim V_{2} $ es \textbf{conforme} si preserva ángulos, esto es
-\[L\left(\vec{u}, \vec{v}\right)=\mathcal{L}\left(L\left(\vec{u}\right), L\left(\vec{v}\right)\right), \; \vec{u},\vec{v}\in V_{1} .\]
+\begin{definition}[Aplicación lineal conforme]
+Dada una aplicación lineal $\displaystyle L : V_{1} \to V_{2} $ con $\displaystyle \dim V_{1}=\dim V_{2} $, decimos que es \textbf{conforme} si preserva ángulos, esto es
+\[\widehat{\left(\vec{u}, \vec{v}\right)}=\widehat{\left(L\left(\vec{u}\right), L\left(\vec{v}\right)\right)}, \; \forall\vec{u},\vec{v}\in V_{1} .\]
 \end{definition}
 \begin{prop}
 	Se tiene que $\displaystyle \psi $ es conforme si y sólo si $\displaystyle \psi = \lambda \tilde{\psi} $ con $\displaystyle \lambda > 0 $ y $\displaystyle \tilde{\psi} : V_{1}\to V_{2} $ es isometría. 
 \end{prop}
 \begin{proof}
-Sean $\displaystyle \vec{u}, \vec{v}\in V_{1} $ perpendiculares y unitarios. Entonces, $\displaystyle \psi\left(\vec{u}\right)\perp \psi\left(\vec{v}\right) $. Cogemos $\displaystyle \lambda_{1}= \|\psi\left(\vec{u}\right)\| $ y $\displaystyle \lambda_{2} = \|\psi\left(\vec{v}\right)\| $. Veamos que $\displaystyle \lambda_{1} = \lambda_{2} $. Tenemos que $\displaystyle \left(\vec{u} + \vec{v}\right)\perp \left(\vec{u}-\vec{v}\right) $. 
-Así, $\displaystyle \psi\left(\vec{u} + \vec{v}\right)\perp \psi\left(\vec{u} -\vec{v}\right) $. Así, 
+	Demostramos ambas implicaciones.
+	\begin{description}
+	\item[($\displaystyle \Rightarrow $)] Supongamos que $\displaystyle \psi $ es conforme. Sean $\displaystyle \vec{u}, \vec{v}\in V_{1} $ perpendiculares y unitarios. Entonces, $\displaystyle \psi\left(\vec{u}\right)\perp \psi\left(\vec{v}\right) $. Sean $\displaystyle \lambda_{1}= \|\psi\left(\vec{u}\right)\| $ y $\displaystyle \lambda_{2} = \|\psi\left(\vec{v}\right)\| $; veamos que $\displaystyle \lambda_{1} = \lambda_{2} $. Tenemos que $\displaystyle \left(\vec{u} + \vec{v}\right)\perp \left(\vec{u}-\vec{v}\right) $, por lo que $\displaystyle \psi\left(\vec{u} + \vec{v}\right)\perp \psi\left(\vec{u} -\vec{v}\right) $. Así, 
 \[0 = \left\langle \psi\left(\vec{u}\right) + \psi\left(\vec{v}\right), \psi\left(\vec{u}\right)-\psi\left(\vec{v}\right) \right\rangle \Rightarrow \|\psi\left(\vec{u}\right)\|^{2} = \|\psi\left(\vec{v}\right)\|^{2} .\]
-Por tanto, $\displaystyle \lambda_{1}= \lambda_{2} $. Tomando $\displaystyle \mathcal{B}= \left\{ \vec{u}_{1}, \ldots, \vec{u}_{n}\right\}  $ base ortonormal, tenemos que $\displaystyle \left\{ \frac{\psi\left(\vec{u}_{1}\right)}{\lambda }, \ldots, \frac{\psi\left(\vec{u}_{n}\right)}{\lambda }\right\}  $ es base ortonormal. Así, $\displaystyle \tilde{\psi} = \frac{\psi}{\lambda } $ es isometría. 
+Por tanto, $\displaystyle \lambda_{1}= \lambda_{2} $. Por otro lado, tomando $\displaystyle \mathcal{B}= \left\{ \vec{u}_{1}, \ldots, \vec{u}_{n}\right\}  $ base ortonormal, tenemos que $\displaystyle \left\{ \frac{\psi\left(\vec{u}_{1}\right)}{\lambda }, \ldots, \frac{\psi\left(\vec{u}_{n}\right)}{\lambda }\right\}  $ es base ortonormal. Así, $\displaystyle \tilde{\psi} = \frac{\psi}{\lambda } $ es isometría.
+\item[($\displaystyle \Leftarrow $)] El recíproco ya se vio cuando tratamos las isometrías. 
+	\end{description} 
 \end{proof}
 \begin{definition}[Aplicación conforme]
-Decimos $\displaystyle F : S_{1}\to S_{2} $ es \textbf{aplicación conforme} si $\displaystyle d _{p}F : T_{p}S_{1}\to T_{F\left(p\right)}S_{2} $ preserva ángulos para todo $\displaystyle p \in S $. Decimos que $\displaystyle F $ es \textbf{difeomorfismo conforme} si es difeomorfismo y conforme.
+Dada una aplicación diferenciable $\displaystyle F : S_{1}\to S_{2} $, decimos que es:
+\begin{itemize}
+\item \textbf{aplicación conforme} si $\displaystyle d _{p}F : T_{p}S_{1}\to T_{F\left(p\right)}S_{2} $ es una aplicación lineal conforme para cada $\displaystyle p \in S $.
+\item  \textbf{difeomorfismo conforme} si es difeomorfismo y conforme.
+\end{itemize}
 \end{definition}
 \begin{prop}
-Si $\displaystyle \textbf{x} \left(u,v\right) $ es parametrización de $\displaystyle S_{1} $ e $\displaystyle \textbf{y} \left(u,v\right)=\left(F\circ \textbf{x} \right)\left(u,v\right) $ parametrización de $\displaystyle S_{2} $, en las mismas coordenadas, entonces $\displaystyle F $ es conforme si y sólo si $\displaystyle \exists\lambda\left(u,v\right)> 0 $ tal que 
+Si $\displaystyle \textbf{x} \left(u,v\right) $ es parametrización de $\displaystyle S_{1} $ e $\displaystyle \textbf{y} \left(u,v\right)=\left(F\circ \textbf{x} \right)\left(u,v\right) $ parametrización de $\displaystyle S_{2} $ (en las mismas coordenadas), entonces $\displaystyle F $ es conforme si y sólo si $\displaystyle \exists\lambda\left(u,v\right)> 0 $ tal que 
 \[\begin{pmatrix} E_{2} & F_{2} \\ F_{2} & G_{2} \end{pmatrix}=\lambda^{2}\begin{pmatrix} E_{1} & F_{1} \\ F_{1} & G_{1} \end{pmatrix} .\]
 \end{prop}
 \begin{proof}
-	Si $\displaystyle d _{p}F = \lambda\tilde{\psi} $, entonces 
+	La segunda implicación es trivial por lo que nos limitamos a estudiar sólo la primera. 
+	Si $\displaystyle F $ es conforme entonces $\displaystyle d _{p}F = \lambda\tilde{\psi} $ con $\displaystyle \tilde{\psi} $ isometría lineal. Se sigue que 
 	\[ \textbf{y} _{u} = \lambda \tilde{\psi}\left( \textbf{x} _{u}\right) \quad \text{y} \quad \textbf{y} _{v} = \lambda\tilde{\psi}\left( \textbf{x} _{v}\right) .\]
-	Entonces, 
-	\[I_{ \textbf{y} } = M_{\mathcal{B}_{ \textbf{y} }}I = \lambda^{2}M_{ } .\]
-	
-% terminar con la foto	
+	Así, 
+	\[I_{ \textbf{y} } = M_{\mathcal{B}_{ \textbf{y} }}I = \lambda^{2}M_{ \left\{ \tilde{\psi}\left( \textbf{x} _{u}\right), \tilde{\psi}\left( \textbf{x} _{v}\right)\right\} } \left(\left\langle ,  \right\rangle \right) = \lambda^{2}M_{\mathcal{B}_{ \textbf{x} }}\left(\left\langle ,  \right\rangle \right) = \lambda^{2}I_{ \textbf{x} } .\]
 \end{proof}
 
-\begin{notation}
-A $\displaystyle \lambda^{2} $ se le llama \textbf{factor conforme}. 
+\begin{notation}[Factor conforme]
+A $\displaystyle \lambda^{2} $ de la proposición anterior se le llama \textbf{factor conforme}. 
 \end{notation}
 \begin{definition}[Mapa conforme]
 Una \textbf{mapa conforme} es $\displaystyle \textbf{x} : U \subset \R^{2}\to S $ aplicación conforme, es decir 
 \[I_{S}=\begin{pmatrix}  E & F \\ F & G \end{pmatrix}=\lambda^{2}\begin{pmatrix} 1 & 0 \\ 0 & 1 \end{pmatrix} .\]
 \end{definition}
 % 26/11/26
-% ejemplo de Mapa de Mercator que está subido en el campus, que es conforme
+\begin{eg}[Mapa de Mercator]
+Es mapa conforme el \textbf{Mapa de Mercator}, que está subido en el campus.
+\end{eg}
 \begin{eg}[Proyección estereográfica]
 Consideremos la parametrización
 \[ \textbf{x} \left(u,v\right)=\left(\frac{2u}{1+u^{2}+v^{2}}, \frac{2v}{1+u^{2}+v^{2}}, \frac{-1+u^{2}+v^{2}}{1+u^{2}+v^{2}}\right) .\]
@@ -250,9 +304,14 @@ Calculamos la primera forma fundamental,
 \[E = \frac{4}{\left(1+u^{2}+v^{2}\right)^{2}}, \quad F = \frac{4}{\left(1+u^{2}+v^{2}\right)^{2}}=0, \quad G = \frac{4}{\left(1+u^{2}+v^{2}\right)^{2}} .\]
 Así, tenemos que 
 \[I= \begin{pmatrix} \frac{4}{\left(1+u^{2}+v^{2}\right)^{2}} & 0 \\ 0 & \frac{4}{\left(1+u^{2}+v^{2}\right)^{2}} \end{pmatrix} .\]
-Así, se trata de un mapa conforme. Una observación interesante es que 
+Por tanto, la proyección estereográfica es un mapa conforme. Una observación interesante es que 
 \[A = \int^{\infty}_{-\infty} \int^{\infty}_{-\infty} \frac{4}{\left(1+u^{2}+v^{2}\right)^{2}} \; du \; dv = 4\pi  .\]
 \end{eg}
+\subsection*{Resumen de las implicaciones}
+\begin{center}
+    \includegraphics[width=0.8\textwidth]{~/Desktop/Images/GeoDiff17.png}
+\end{center}
+% resumen de implicaciones, hay foto del día 25/11 y otras en la parte de isometrías, etc
 \section{Sistemas especiales de coordenadas}
 Recordamos que una parametrización $\displaystyle \textbf{x} \left(u,v\right): U \subset \R^{2}\to S $ son coordenadas:
 \begin{itemize}

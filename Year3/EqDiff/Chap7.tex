@@ -146,6 +146,10 @@ Si $\displaystyle x_{0}:=y\left(t_{1}\right)=y\left(t_{2}\right) $, tenemos que
 De esta forma, $\displaystyle y\left(t\right)=y\left(t+t_{1}-t_{2}\right) $, $\displaystyle \forall t  $, por lo que $\displaystyle y $ es $\displaystyle \left|t_{1}-t_{2}\right| $-periódica. 
 \end{proof}
 \begin{observation}
+Si $\displaystyle y\left(t\right) $ es una solución periódica de un sistema autónomo es sencillo ver que $\displaystyle \left(\beta_{-}, \beta_{+}\right)=\R $. 
+\end{observation}
+
+\begin{observation}
 Como las soluciones $\displaystyle y : \R \to \R^{n} $ tales que $\displaystyle y\left(t_{1}\right)=y\left(t_{2}\right) $, las $\displaystyle n $ componentes de $\displaystyle y\left(t_{1}\right) $ coinciden con las de $\displaystyle y\left(t_{2}\right) $.
 \end{observation}
 \begin{eg}
@@ -160,7 +164,7 @@ obtenemos la solución $\displaystyle \left(x\left(t\right), y\left(t\right)\rig
 \[\begin{pmatrix} \sin 0 \\ \cos 0  \end{pmatrix}=\begin{pmatrix} 0 \\ 1 \end{pmatrix}\neq \begin{pmatrix} 0 \\ - 1 \end{pmatrix}=\begin{pmatrix} \sin \pi \\ \cos \pi \end{pmatrix} .\]
 \end{eg}
 \begin{definition}[Curva simple]
-Decimos $\displaystyle \Gamma \subset \R^{n} $ es una \textbf{curva simple} si $\displaystyle \forall p \in \gamma  $, existe $\displaystyle \epsilon > 0 $ y $\displaystyle g : \left(0,1\right)\to \Gamma \cap B_{\epsilon }\left(p\right) $ homeomorfismo. Además, diremos que es:
+Decimos $\displaystyle \Gamma \subset \R^{n} $ es una \textbf{curva simple} si $\displaystyle \forall p \in \Gamma  $, existe $\displaystyle \epsilon > 0 $ y $\displaystyle g : \left(0,1\right)\to \Gamma \cap B_{\epsilon }\left(p\right) $ homeomorfismo. Además, diremos que es:
 \begin{itemize}
 \item \textbf{simple abierta} si existe $\displaystyle g \in \mathcal{C}\left(\left(0,1\right), \R^{n}\right) $ inyectiva tal que $\displaystyle \Gamma = \Imagen\left(g\right) $.
 \item \textbf{simple cerrada} si existe $\displaystyle g \in \mathcal{C}\left(\left[0,1\right] , \R^{n}\right) $ inyectiva en $\displaystyle [0,1) $ con $\displaystyle g\left(0\right)=g\left(1\right) $ y $\displaystyle \Gamma = \Imagen\left(g\right) $. 
@@ -175,7 +179,7 @@ Decimos $\displaystyle \Gamma \subset \R^{n} $ es una \textbf{curva simple} si $
 	\end{enumerate} 
 \end{observation}
 \begin{theorem}[Clasificación de órbitas]
-Sea $\displaystyle \gamma\subset \R^{n} $ órbita de un sistema autónomo, entonces se puede dar una de estas tres posibilidades:
+Sea $\displaystyle \gamma\subset \R^{n} $ órbita de un sistema autónomo, entonces se da una y sólamente una de estas tres posibilidades:
 \begin{enumerate}
 	\item $\displaystyle \gamma = \left\{ p\right\}  $.
 	\item $\displaystyle \gamma  $ es una curva simple abierta.
@@ -183,69 +187,107 @@ Sea $\displaystyle \gamma\subset \R^{n} $ órbita de un sistema autónomo, enton
 \end{enumerate}
 \end{theorem}
 \begin{proof}
-Damos una idea de la demostración. Dada una órbita $\displaystyle \gamma  $ podemos encontrar una solución $\displaystyle y $ tal que $\displaystyle \gamma  $ es la órbita asociada a $\displaystyle y $. Distinguimos ahora varios casos:
+Dada una órbita $\displaystyle \gamma  $ podemos encontrar una solución $\displaystyle y $ tal que $\displaystyle \gamma = \Imagen\left(y\left(t\right)\right) $ es la órbita asociada a $\displaystyle y $. Distinguimos ahora varios casos:
 \begin{itemize}
-\item Si $\displaystyle y $ es inyectiva, tenemos que $\displaystyle \gamma  $ es simple abierta.
-	% construir g haciendo y : (\beta-, \beta+) -> \gamma, (0,1) to (\beta-, \beta+) y obtener g componiendo
-\item Si $\displaystyle y $ no es inyectiva, tenemos que $\displaystyle y $ es periodica. Entonces, puede ser que sea constante, en cuyo caso $\displaystyle \gamma = \left\{ p\right\}  $; o puede ser $\displaystyle T $-periodica con $\displaystyle T > 0 $. Sabemos que $\displaystyle y : \left[0,T\right] \to \gamma  $, sólo tendríamos que encontrar una función $\displaystyle \left[0,1\right] \to \left[0,T\right]  $ y componer para obtener $\displaystyle g $. Por tanto, en este caso es simple cerrada. 
+\item Si $\displaystyle y $ es inyectiva, como todo intervalo abierto no vacío $\displaystyle \left(\beta_{-}, \beta_{+}\right) $ es homeomorfo a $\displaystyle \left(0,1\right) $ mediante un difeomorfismo creciente $\displaystyle \alpha:\left(0,1\right)\to \left(\beta_{-}, \beta_{+}\right) $, 
+	la composición $\displaystyle g := y\circ \alpha : \left(0,1\right)\to \Omega  $ es continua, inyectiva y cumple que $\displaystyle \gamma = \Imagen\left(g\right) $. Así, tenemos que $\displaystyle \gamma  $ es una curva simple abierta.
+\item Si $\displaystyle y $ no es inyectiva, tenemos que $\displaystyle y $ es periodica y $\displaystyle \left(\beta_{-}, \beta_{+}\right)=\R $. Distinguimos dos casos mutuamente excluyentes:
+	\begin{itemize}
+		\item Puede ser que $\displaystyle y $ sea constante. En este caso tenemos que $\displaystyle \gamma = \left\{ p\right\}  $ para cierto punto de equilibrio $\displaystyle p \in \Omega  $. 
+		\item Puede ser que $\displaystyle y $ sea periódica con periodo minimal $\displaystyle \tilde{T} > 0 $. Definimos $\displaystyle g : \left[0,1\right] \to \Omega  $ como $\displaystyle g\left(s\right):=y\left(\tilde{T}s\right) $. Claramente tenemos que $\displaystyle g \in \mathcal{C}\left(\left[0,1\right] , \R^{n}\right) $ cumple $\displaystyle g\left(0\right)=y\left(0\right)=y\left(\tilde{T}\right)=g\left(1\right) $ y además $\displaystyle \gamma =\Imagen\left(g\right) $.
+			Además, $\displaystyle g $ es inyectiva en $\displaystyle [0,1) $. En efecto, si $\displaystyle g\left(s_{1}\right)=g\left(s_{2}\right) $ con $\displaystyle 0 \leq s_{1} < s_{2} < 1 $, tendríamos que $\displaystyle y\left(\tilde{T}s_{1}\right)=y\left(\tilde{T}s_{2}\right) $ por lo que $\displaystyle \tilde{T}\left(s_{2}-s_{1}\right)\in \left(0,\tilde{T}\right) $ sería un periodo positivo de $\displaystyle y $, contradiciendo la minimalidad de $\displaystyle \tilde{T} $. Así, $\displaystyle \gamma  $ es una curva simple cerrada.
+	\end{itemize} 
 \end{itemize}
 \end{proof}
 \begin{prop}
-Si tenemos una curva simple regular $\displaystyle \Gamma  $ que es $\displaystyle \mathcal{C}^{2} $ tal que $\displaystyle \gamma\subset \Gamma $ es la órbita de una solución de un sistema autónomo. Si $\displaystyle \Gamma $ no tiene puntos de equilibrio del sistema, entonces $\displaystyle \Gamma = \gamma  $. 
+Si tenemos una curva simple regular $\displaystyle \Gamma  $ que es $\displaystyle \mathcal{C}^{2} $ tal que $\displaystyle \gamma\subset \Gamma $ es la órbita de una solución de un sistema autónomo y $\displaystyle \Gamma $ no tiene puntos de equilibrio del sistema, entonces $\displaystyle \Gamma = \gamma  $. 
 \end{prop}
 \begin{proof}
-Damos sólo la idea. Consideremos $\displaystyle \Gamma $ abierta, entonces debe ser que $\displaystyle \gamma  $ es una curva abierta. 
-% completar en casa
-\end{proof}
-\section{Diagrama de fase en una dimensión}
-Tenemos $\displaystyle f : I \subset \R \to \R $ con $\displaystyle I $ abierto, y el sistema autónomo $\displaystyle x' = f\left(x\right) $. 
+Sea $\displaystyle \gamma = \gamma\left(y\right) $ con $\displaystyle y : \left(\beta_{-}, \beta_{+}\right)\to \Omega  $ solución maximal del sistema. Distinguimos varios casos.
 \begin{itemize}
-	\item Si $\displaystyle \overline{x} $ con $\displaystyle f\left(\overline{x}\right)=0 $, sabmeos que $\displaystyle \gamma_{\overline{x}}= \left\{ \overline{x}\right\}  $.
-	\item Si $\displaystyle \overline{x} $ tal que $\displaystyle f\left(\overline{x}\right) $, podemos distinguir varios casos:
-		\begin{itemize}
-		\item $\displaystyle \overline{x}\in \left(x_{k}, x_{k+1}\right) $ con $\displaystyle f\left(x_{k}\right)=f\left(x_{k+1}\right)=0 $. 
-		\item $\displaystyle \overline{x}\in \left(x_{k}, \infty \right) $ con $\displaystyle f\left(x_{k}\right)=0 $ y $\displaystyle f\neq 0 $ en $\displaystyle \left(x_{k}, \infty \right) $. 
-		\item $\displaystyle \overline{x}\in \left(-\infty, x_{k}\right) $ con $\displaystyle f\left(x_{k}\right)=0 $ y $\displaystyle f \neq 0 $ en $\displaystyle (-\infty, x_{k}) $.
-		\item $\displaystyle \overline{x}\in \R $ con $\displaystyle f \neq 0 $ en $\displaystyle \R $. 
-		\end{itemize}
+\item Si $\displaystyle \Gamma $ es abierta, tenemos que existe un homeomorfismo $\displaystyle g : \left(0,1\right)\to \Gamma $ tal que $\displaystyle \Gamma = \Imagen\left(g\right) $. Consideremos la aplicación
+	\[h : \left(\beta_{-}, \beta_{+}\right)\to \left(0,1\right): t \to g^{-1}\left(y\left(t\right)\right) .\]
+	Como es composición de funciones continuas e inyectivas, $\displaystyle h $ es continua e inyectiva sobre $\displaystyle \left(\beta_{-}, \beta_{+}\right) $, por lo que es estrictamente monótona. Podemos suponer sin pérdida de generalidad que $\displaystyle h $ es estrictamente creciente. \\
+	Supongamos que $\displaystyle \gamma \neq \Gamma $. Entonces existe $\displaystyle q \in \Gamma \backslash \gamma  $, por lo que existe $\displaystyle \lambda \in \left(0,1\right) $ tal que $\displaystyle q = g\left(\lambda \right) $ con $\displaystyle \lambda \not\in h\left(\beta_{-}, \beta_{+}\right) $. Como $\displaystyle h\left(\beta_{-}, \beta_{+}\right) $ es un subconjunto conexo de $\displaystyle \left(0,1\right)\backslash \left\{ \lambda \right\}  $, debe ser que $\displaystyle h\left(\beta_{-}, \beta_{+}\right)\subset\left(0, \lambda  \right) $ o $\displaystyle h\left(\beta_{-}, \beta_{+}\right)\subset\left(\lambda, 1\right) $. Distinguimos varios casos:
+	\begin{itemize}
+	\item Si $\displaystyle h\left(\beta_{-}, \beta_{+}\right)\subset\left(0,\lambda \right) $, como $\displaystyle h $ es estrictamente creciente y acotada superiormente por $\displaystyle \lambda  $, existe el límite
+		\[\tau = \lim_{t \to \beta_{+}}h\left(t\right)=\sup_{t \in \left(\beta_{-}, \beta_{+ }\right)}h\left(t\right)\in (0, \lambda ]\subset \left(0,1\right) .\]
+		Por continuidad de $\displaystyle g $ en $\displaystyle \tau\in \left(0,1\right) $ tendremos que 
+		\[\lim_{t \to \beta_{+}}y\left(t\right)=\lim_{t \to \beta_{+}}g\left(h\left(t\right)\right)=g\left(\tau\right)\in \Gamma \subset \Omega  .\]
+		Entonces, debe ser que $\displaystyle \beta_{+}=\infty $ y $\displaystyle g\left(\tau\right)\in \Gamma $ es un punto de equilibrio, que contradice nuestra hipótesis de que $\displaystyle \Gamma $ no tiene puntos de equilibrio.
+	\item Si $\displaystyle h\left(\beta_{-}, \beta_{+}\right)\subset\left(\lambda, 1\right) $, simétricamente, por ser $\displaystyle h $ estrictamente creciente y acotada superiormente por $\displaystyle \lambda  $, existe
+		\[\tau = \lim_{t \to \beta_{- }}h\left(t\right)=\inf_{t \in \left(\beta_{-}, \beta_{+ }\right)}h\left(t\right)\in [\lambda, 1) \subset \left(0,1\right) ,\]
+		con $\displaystyle \lim_{t \to \beta_{-}}y\left(t\right)=g\left(\tau\right)\in \Gamma\subset \Omega  $. Nuevamente debe ser que $\displaystyle \beta_{-}= -\infty $ y $\displaystyle g\left(\tau\right)\in \Gamma $ es un punto de equilibrio por lo que llegamos a una contradicción.
+	\end{itemize}
+	Así, debe ser que $\displaystyle h\left(\beta_{-}, \beta_{+}\right)=\left(0,1\right) $ por lo que $\displaystyle \gamma = g\left(h\left(\beta_{-}, \beta_{+}\right)\right)=g\left(\left(0,1\right)\right)=\Gamma $.
+\item Si $\displaystyle \Gamma $ es cerrada, sea $\displaystyle g : \left[0,1\right] \to \Gamma $ una parametrización continua con $\displaystyle g\left(0\right)=g\left(1\right) $ e inyectiva en $\displaystyle [0,1) $. Supongamos de nuevo por contradicción que $\displaystyle \gamma \neq \Gamma $, de modo que existe $\displaystyle q \in \Gamma\backslash \gamma  $. Trasladando cíclicamente el parámetro si fuese necesario se puede suponer sin pérdida de generalidad que $\displaystyle q = g\left(0\right)=g\left(1\right) $. \\
+	Así, el conjunto $\displaystyle \Gamma^{*} = \Gamma\backslash \left\{ q\right\}  $ es una curva simple abierta regular de clase $\displaystyle \mathcal{C}^{2} $ parametrizada por la restricción $\displaystyle g |_{\left(0,1\right)} : \left(0,1\right)\to \Gamma^{*} $, no tiene puntos de equilibrio y cumple que $\displaystyle \gamma\subset\Gamma^{*} $. Aplicando el caso anterior a $\displaystyle \Gamma^{*} $ tenemos que $\displaystyle \gamma = \Gamma^{*} $ y 
+	\[h:=\left(g|_{\left(0,1\right)}\right)^{-1}\circ y : \left(\beta_{-}, \beta_{+}\right) \to \left(0,1\right) ,\]
+	es una biyección estrictamente creciente. En particular, $\displaystyle \lim_{t \to \beta_{-}}h\left(t\right)=0 $ y $\displaystyle \lim_{t \to \beta_{+}}h\left(t\right)=1 $, por lo que la continuidad de $\displaystyle g $ en $\displaystyle \left[0,1\right]  $ lleva a 
+	\[\lim_{t \to \beta_{-}}y\left(t\right)=\lim_{t \to \beta_{-}}g\left(h\left(t\right)\right)=g\left(0\right)=q\in \Gamma \subset \Omega  .\]
+	Análogamenet $\displaystyle \lim_{t \to \beta_{+}}y\left(t\right)=g\left(1\right)=q $. Tendremos entonces que $\displaystyle q \in \Gamma $ sería un punto de equilibrio del sistema, lo cual es una contradicción. 
 \end{itemize}
-% las órbitas se pueden saber fácilmente
+\end{proof}
+\section{Sistemas autónomos en dimensión 1}
+\begin{theorem}
+	Dado un intervalo abierto $\displaystyle I\subset \R $ y una función $\displaystyle f \in \mathcal{C}^{1}\left(I, \R\right) $, sea 
+	\[Z = \left\{ x \in I \; : \; f\left(x\right)=0\right\}  ,\]
+	el conjunto de puntos de equilibrio del sistema $\displaystyle x' = f\left(x\right) $. Entonces, las órbitas del sistema son exactamente los conjuntos unitarios $\displaystyle \left\{ x^{*}\right\}  $ con $\displaystyle x^{*}\in Z $ y las componentes conexas del abierto $\displaystyle I\backslash Z $.
+\end{theorem}
+\begin{proof}
+Se deduce a partir de las propiedades topológicas de las órbitas que hemos visto anteriormente.
+\end{proof}
+\begin{observation} Se pueden hacer algunas observaciones:
+	\begin{enumerate}
+	\item Sobre cada componente conexa $\displaystyle \Gamma = \left(Z_{-}, Z_{+}\right) $ de $\displaystyle I\backslash Z $, la función continua $\displaystyle f $ no se anula y por el teorema de Bolzano, conserva un signo estricto constante.
+	\item Como $\displaystyle y' = f\left(y\left(t\right)\right) $, las soluciones no constantes son estrictamente monótonas. Así, son crecientes en los intervalos donde $\displaystyle F > 0 $ y decrecientes en los que $\displaystyle F < 0 $.
+	\item Podemos determinar la orientación de las órbitas, su comportamiento asintótico y la estabilidad de cada punto de equilibrio a partir del cambio de signo de $\displaystyle F $ a ambos lados de cada cero.
+	\end{enumerate}
+\end{observation}
+
 \section{Ecuación de las órbitas}
 \begin{theorem}
-	Sea $\displaystyle \overline{x}\in \Omega  $ tal que $\displaystyle f\left(\overline{x}\right)\neq0 $, entonces existe $\displaystyle i \in \left\{ 1, \ldots, n\right\}  $ y $\displaystyle \epsilon > 0 $ y $\displaystyle h : \left(\overline{x}_{i}-\epsilon, \overline{x}_{i}+\epsilon \right)\to \R^{n} $ tal que $\displaystyle \Imagen\left(h\right)\subset \gamma_{\overline{x}} $. Además, $\displaystyle h $ satisface
+	Sea $\displaystyle f\in \mathcal{C}^{1}\left(\Omega; \R^{n}\right) $ y $\displaystyle \overline{x}\in \Omega  $ tal que $\displaystyle f\left(\overline{x}\right)\neq0 $. Entonces existe $\displaystyle i \in \left\{ 1, \ldots, n\right\}  $, $\displaystyle \epsilon > 0 $ y $\displaystyle h : \left(\overline{x}_{i}-\epsilon, \overline{x}_{i}+\epsilon \right)\to \R^{n} $ tal que $\displaystyle \Imagen\left(h\right)\subset \gamma_{\overline{x}} $. Además, $\displaystyle h $ satisface
 	\[
 	\begin{cases}
 	\frac{dh}{d\tau}\left(\tau\right)=G\left(h\left(\tau\right)\right)\\
-	h\left(0\right)=\overline{x}
+	h\left(\overline{x}_{i}\right)=\overline{x}
 	\end{cases}
 	,\]
-	con $\displaystyle G_{j}\left(z\right)=\frac{f_{j}\left(z\right)}{f_{i}\left(z\right)} $. 
+	donde el campo $\displaystyle G\in \mathcal{C}^{1}\left(\Omega_{i}, \R^{n}\right) $ \footnote{Se define $\displaystyle \Omega_{i}= \left\{ x\in \Omega \; : \; f_{i}\left(x\right)\neq 0\right\}  $.} viene definido componente a componente por $\displaystyle G_{j}\left(z\right)=\frac{f_{j}\left(z\right)}{f_{i}\left(z\right)} $.
 \end{theorem}
-\begin{observation}
-Hemos transformado el PVi pero tenemos una ecuación trivial $\displaystyle \frac{dh_{i}}{d\tau }= 1 $, por lo que $\displaystyle h_{i}\left(\tau\right)=\tau + \overline{x}_{i} $. 
-\end{observation}
+
 \begin{proof}
-	Como $\displaystyle f\left(\overline{x}\right)\neq \emptyset $, entonces existe $\displaystyle i \in \left\{ 1, \ldots, n\right\}  $ tal que $\displaystyle f_{i}\left(\overline{x}\right)\neq 0 $. Por tanto, 
-	\[\frac{\partial \varphi_{i}}{\partial t}\left(t; \overline{x}\right)=f_{i}\left(\varphi\left(t; \overline{x}\right)\right) .\]
-	\[\frac{\partial \varphi_{i}}{\partial t}\left(0; \overline{x}\right)=f\left(\varphi\left(0; \overline{x}\right)\right)=f\left(\overline{x}\right)\neq 0 .\]
-	Además, $\displaystyle \varphi_{i}\in \mathcal{C}^{2} $, por lo que existe $\displaystyle \delta > 0 $ tal que $\displaystyle \varphi_{i} $ es invertible en $\displaystyle \left(-\delta, \delta \right) $. Sea $\displaystyle \sigma : \left(\overline{x}-\epsilon , \overline{x}+\epsilon \right)\to \left(-\delta, \delta \right) $ la inversa, por definición
-	\[\varphi_{i}\left(\sigma\left(\tau\right), \overline{x}\right)=\tau , \; \forall \tau \in \left(\overline{x}-\epsilon, \overline{x}+\epsilon \right),\]
-	y $\displaystyle \sigma \in \mathcal{C}^{1} $. Derivando $\displaystyle \varphi_{i}\left(\sigma\left(\tau\right), \overline{x}\right)=\tau $, 
-	\[\frac{\partial \varphi_{i}}{\partial t}\left(\sigma\left(\tau\right); \overline{x}\right)\sigma'\left(\tau \right)=f_{i}\left(\sigma\left(\tau\right); \overline{x}\right)=1 .\]
-	Entonces, 
-	\[\sigma'\left(\tau \right)=\frac{1}{f_{i}\left(\varphi\left(\sigma\left(\tau\right); \overline{x}\right)\right)} .\]
-	Definimos $\displaystyle h\left(\tau\right):=\varphi\left(\sigma\left(\tau\right); \overline{x}\right) $. Tenemos que 
-	\[h'\left(\tau\right)=\frac{\partial\varphi}{\partial t}\left(\sigma\left(\tau\right); \overline{x}\right)\sigma'\left(\tau\right) = \frac{f\left(\varphi\left(\sigma \left(\tau\right); \overline{x}\right)\right)}{f_{i}\left(\varphi\left(\sigma\left(\tau\right)\right); \overline{x}\right)}=G\left(h\left(\tau\right)\right) .\]	
+	Como $\displaystyle f\left(\overline{x}\right)\neq 0 $, entonces existe $\displaystyle i \in \left\{ 1, \ldots, n\right\}  $ tal que $\displaystyle f_{i}\left(\overline{x}\right)\neq 0 $. Por continuidad de $\displaystyle f_{i} $, el conjunto $\displaystyle \Omega_{i}:= \left\{ x \in \Omega \; : \; f_{i}\left(x\right)\neq 0\right\}  $ es un entorno abierto de $\displaystyle \overline{x} $ contenido en $\displaystyle \Omega  $ y sobre él el campo $\displaystyle G $ está bien definido y es de clase $\displaystyle \mathcal{C}^{1}\left(\Omega_{i}, \R^{n}\right) $. \\
+	Consideremos la aplicación $\displaystyle t \to \varphi_{i}\left(t; \overline{x}\right) $ que es $\displaystyle \mathcal{C}^{1} $ en un entorno abiert de $\displaystyle t = 0 $ y cumple que 
+	\[\varphi_{i}\left(0; \overline{x}\right)=\overline{x}_{i} \quad \text{y} \quad \frac{\partial \varphi_{i}}{\partial t}\left(0; \overline{x}\right)=f_{i}\left(\overline{x}\right)\neq 0 .\]
+	Por el teorema de la función inversa existe $\displaystyle \epsilon > 0 $ y una única función $\displaystyle \sigma : \left(\overline{x}_{i}-\epsilon, \overline{x}_{i}+\epsilon \right)\to \R $ de clase $\displaystyle \mathcal{C}^{1} $ tal que $\displaystyle \sigma\left(\overline{x}_{i}\right)=0 $, $\displaystyle \varphi\left(\sigma\left(\tau\right); \overline{x}\right)\in \Omega_{i} $ y $\displaystyle \varphi_{i}\left(\sigma\left(\tau\right); \overline{x}\right)=\tau $ para cada $\displaystyle \tau\in\left(\overline{x}_{i}-\epsilon, \overline{x}_{i}+\epsilon \right) $. 
+	Derivando esta última identidad respecto de $\displaystyle \tau $ mediante la regla de la cadena obtenemos 
+	\[1 = \frac{\partial \varphi_{i}}{\partial t}\left(\sigma \left(\tau\right); \overline{x}\right)\sigma'\left(\tau\right)=f_{i}\left(\varphi\left(\sigma\left(\tau\right); \overline{x}\right)\right)\sigma'\left(\tau\right) ,\]
+	despejando obtenemos
+	\[\sigma'\left(\tau\right)=\frac{1}{f_{i}\left(\varphi\left(\sigma\left(\tau\right);\overline{x}\right)\right)} .\]
+Finalmente, definimos $\displaystyle h:\left(\overline{x}_{i}-\epsilon, \overline{x}_{i}+\epsilon \right) \to \Omega_{i} $ mediante $\displaystyle h\left(\tau\right):=\varphi\left(\sigma\left(\tau\right); \overline{x}\right) $. Por construcción, $\displaystyle \Imagen\left(h\right)\subset\gamma_{\overline{x}} $ y $\displaystyle h\left(\overline{x}_{i}\right)=\varphi\left(\sigma\left(\overline{x}_{i}\right); \overline{x}\right)=\varphi\left(0; \overline{x}\right)=\overline{x} $. 
+Además, para cada índice $\displaystyle j\in \left\{ 1, \ldots, n\right\}  $ se cumple 
+\[\frac{dh_{j}}{d\tau}\left(\tau\right)=\frac{\partial \varphi_{j}}{\partial t}\left(\sigma\left(\tau\right); \overline{x}\right)\sigma'\left(\tau\right)=\frac{f_{j}\left(\varphi\left(\sigma\left(\tau\right); \overline{x}\right)\right)}{f_{i}\left(\varphi\left(\sigma\left(\tau\right); \overline{x}\right)\right)} = \frac{f_{j}\left(h\left(\tau\right)\right)}{f_{i}\left(h\left(\tau\right)\right)}=G_{j}\left(h\left(\tau\right)\right) .\]
 \end{proof}
-\section{Caso $\displaystyle n = 2 $}
-Tenemos un sistema de la forma 
+\begin{observation}
+Hemos transformado el PVI en un sistema con una ecuación menos que el original puesto que la $\displaystyle i $-ésima ecuación es trivial,
+\[h'_{i}\left(\tau\right)=G_{i}\left(h\left(\tau\right)\right)=\frac{f_{i}\left(h\left(\tau\right)\right)}{f_{i}\left(h\left(\tau\right)\right)}=1 ,\]
+que junto con la condición inicial $\displaystyle h_{i}\left(\overline{x}_{i}\right)=\overline{x}_{i} $ implica $\displaystyle h_{i}\left(\tau\right)=\tau $. Así, la variable independiente $\displaystyle \tau $ coincide con la coordenada espacial $\displaystyle x_{i} $, por lo que las restantes $\displaystyle n-1 $ coordenadas quedan expresadas localmente en función de $\displaystyle x_{i} $.  
+\end{observation}
+\subsection*{Ecuación de órbitas en sistemas de dimensión 2}
+\noindent La ecuación de órbitas resulta muy útil en dimensión 2. Dado un sistema de la forma 
 \[
 \begin{cases}
 x ' = f_{1}\left(x,y\right) \\
 y' = f_{2}\left(x,y\right)
 \end{cases}
-.\]
-Tendremos $\displaystyle \frac{dx}{dy}=\frac{f_{1}\left(x,y\right)}{f_{2}\left(x,y\right)} $ o $\displaystyle \frac{dy}{dx}=\frac{f_{2}\left(x,y\right)}{f_{1}\left(x,y\right)} $, en función de cuál se anula; obteniendo una EDO de primera dimensión. 
+,\]
+en todo punto donde $\displaystyle f_{1}\left(x,y\right)\neq 0 $ las órbitas son localmente gráficas de funciones $\displaystyle y = y\left(x\right) $ que satisfacen la EDO escalar de primer orden
+\[ \frac{dx}{dy}=\frac{f_{1}\left(x,y\right)}{f_{2}\left(x,y\right)}.\]
+Análogamente, en los puntos donde $\displaystyle f_{2}\left(x,y\right)\neq 0 $ las órbitas pueden describirse localmente como gráficas de funciones $\displaystyle x = x\left(y\right) $ dadas por
+\[ \frac{dy}{dx}=\frac{f_{2}\left(x,y\right)}{f_{1}\left(x,y\right)}.\]
+
 \begin{eg}
 Consideremos el sistema
 \[
@@ -254,8 +296,22 @@ x' = y\left(1-x^{2}-y^{2}\right) \\
 y' = -x\left(1-x^{2}-y^{2}\right)
 \end{cases}
 .\]
-Los puntos de equilibrio son el origen y $\displaystyle \mathbb{S}^{1} $. La linealización no nos dice nada de la estabilidad. La ecuación de órbitas será
+Los puntos de equilibrio son el origen y $\displaystyle \mathbb{S}^{1} $. La linealización no nos dice nada de la estabilidad. La ecuación de órbitas será, en cualquier punto con $\displaystyle x \neq 0 $,
 \[\frac{dx}{dy}=\frac{y\left(1-x^{2}-y^{2}\right)}{-x\left(1-x^{2}-y^{2}\right)}=-\frac{y}{x} .\]
-La solución de esta EDO son las curvas de la forma $\displaystyle x^{2}+y^{2}=K $ con $\displaystyle K >0 $. Así, se puede ver que $\displaystyle \gamma_{\left(x_{0}, y_{0}\right)}\subset\partial B\left(0, \sqrt{x_{0}^{2}+y^{2}_{0}}\right)$. Tenemos $\displaystyle \Gamma = \partial B\left(0, \sqrt{x_{0}^{2}+y^{2}_{0}}\right) $ y $\displaystyle \gamma_{\left(x_{0}, y_{0}\right)}\subset \Gamma  $. En verdad, se puede ver que $\displaystyle \gamma_{\left(x_{0}, y_{0}\right)}=\Gamma  $. 
+La solución de esta EDO son las curvas de la forma $\displaystyle x^{2}+y^{2}=K $ con $\displaystyle K >0 $. En los puntos donde $\displaystyle x = 0 $ e $\displaystyle y \not\in \left\{ 0, \pm 1\right\}  $, la segunda componente del campo es no nula y la ecuación simétrica 
+\[\frac{dy}{dx}=-\frac{x}{y} ,\]
+conduce a la misma familia de circunferencias. \\
+Así, se puede ver que dado $\displaystyle \left(x_{0}, y_{0}\right)\in \R^{2} $ que no sea un punto de equilibrio del sistema, 
+\[\gamma_{\left(x_{0}, y_{0}\right)}\subset\partial B\left(0, \sqrt{x_{0}^{2}+y^{2}_{0}}\right) .\]
+Dado que $\displaystyle \Gamma = \partial B\left(0, \sqrt{x_{0}^{2}+y^{2}_{0}}\right) $ es una curva simple cerrada regular de clase $\displaystyle \mathcal{C}^{2} $ que no contiene puntos de equilibrio y $\displaystyle \gamma_{\left(x_{0}, y_{0}\right)}\subset \Gamma  $, por una proposición anterior se puede concluir que $\displaystyle \gamma_{\left(x_{0}, y_{0}\right)}=\Gamma  $ y que todas las soluciones son periódicas. 
+El diagrama de fases nos queda:
+\begin{center}
+    \includegraphics[width=0.6\textwidth]{~/Desktop/Images/EqDiff2.png}
+\end{center}
+El conocimiento del diagrama de fases nos permite clasificar la estabilidad de los puntos de equilibrio del sistema, que no se podía hacer mediante linealización.
+\begin{itemize}
+\item Se puede ver que el origen $\displaystyle \left(0,0\right) $ es estable pero no asintóticamente estable.
+\item Todos los puntos de equilibrio sobre la circunferencia unidad $\displaystyle \mathbb{S}^{1}  $ son inestables.
+\end{itemize}
 \end{eg}
 

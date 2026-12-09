@@ -437,7 +437,7 @@ Dado que $\displaystyle \mathcal{W}=I^{-1}II $,
 	Cogemos $\displaystyle zy^{2}=x^{6} $ que podemos parametrizar por 
 	\[ \textbf{x} \left(u,v\right)=\left(uv,u,v^{2}\right) .\]
 	Tenemos que $\displaystyle \textbf{x} _{u}=\left(v,1,0\right) $ y $\displaystyle \textbf{x} _{v}=\left(u,0,2v\right) $ de forma que 
-	\[N = \frac{\left(2v, -2v^{3}, -u\right)}{u^{2}+4v^{2}+4v^{4}} .\]
+	\[N = \frac{\left(2v, -2v^{2}, -u\right)}{\sqrt{4v^{4}+4v^{2}+u^{2}}} .\]
 	También, 
 	\[\begin{pmatrix} E & F \\ F & G \end{pmatrix}=\begin{pmatrix} 1 + v^{2} & uv \\ uv & u^{2} + 4v^{2} \end{pmatrix} \quad \text{y} \quad II =\frac{1}{\sqrt{u^{2}+4v^{2}+4uv}}\begin{pmatrix} 0 & 2v \\ 2v & - 2u \end{pmatrix} .\]
 De esta forma, 
@@ -635,13 +635,13 @@ con $\displaystyle \beta\left(s\right) $ curva p.p.a y $\displaystyle \|\vec{w}\
 \section{Curvatura geodésica. Geodésicas} 
 \begin{definition}[Triedro de Darboux]
 	Sea $\displaystyle S $ una superficie regular y $\displaystyle \alpha : J \to S $ una curva regular p.p.a. Se llama \textbf{triedro de Darboux} de $\displaystyle \alpha\left(s\right) $ al triedro 
-	\[\left\{ \hat{t}, v, N\right\} = \left\{ \hat{t}\left(s\right), v\left(s\right), N\left(s\right)\right\} \]
+	\[\left\{ \hat{t}, V, N\right\} = \left\{ \hat{t}\left(s\right), V\left(s\right), N\left(s\right)\right\} \]
 	donde 
 	\[
 	\begin{cases}
 	\hat{t}\left(s\right)=\frac{d\alpha }{d s} \\
 	N\left(s\right)=N\left(\alpha\left(s\right)\right) \\
-	v\left(s\right)=N\left(s\right)\times \hat{t}\left(s\right)
+	V\left(s\right)=N\left(s\right)\times \hat{t}\left(s\right)
 	\end{cases}
 	,\]
 	que es base ortonormal positiva en $\displaystyle \alpha \left(t\right) $. 
@@ -650,24 +650,24 @@ con $\displaystyle \beta\left(s\right) $ curva p.p.a y $\displaystyle \|\vec{w}\
     \includegraphics[width=0.6\textwidth]{~/Desktop/Images/GeoDiff16.png}
 \end{center}
 \begin{observation}
-En la definición anterior se puede ver que $\displaystyle T_{\alpha\left(s\right)}S = \mathcal{L}\left(\hat{t}, v\right) $. En la imagen $\displaystyle B = v $ y $\displaystyle \gamma = \alpha  $. 
+En la definición anterior se puede ver que $\displaystyle T_{\alpha\left(s\right)}S = \mathcal{L}\left(\hat{t}, V\right) $. En la imagen $\displaystyle B = V $ y $\displaystyle \gamma = \alpha  $. 
 \end{observation}
 \begin{prop}[Ecuaciones de Darboux]
 Dada una superficie $\displaystyle S $ y $\displaystyle \alpha\left(s\right) $ p.p.a una curva sobre $\displaystyle S $, se cumples las ecuaciones
 \[
 \begin{cases}
-\frac{d\hat{t}}{d s} = \lambda v + \mu N \\
-\frac{dv}{d s} = -\lambda \hat{t} + \gamma N \\
-\frac{d N}{d s}=-\mu \hat{t} - \gamma v
+\frac{d\hat{t}}{d s} = \lambda V + \mu N \\
+\frac{dV}{d s} = -\lambda \hat{t} + \gamma N \\
+\frac{d N}{d s}=-\mu \hat{t} - \gamma V
 \end{cases}
 .\]
 \end{prop}
 \begin{proof}
 Sabemos lo siguiente:
-\[\begin{pmatrix} \hat{t}' \\ v' \\ N' \end{pmatrix}=\begin{pmatrix} a_{11} & a_{12} & a_{22} \\ a_{21} & a_{22} & a_{23} \\ a_{31} & a_{32} & a_{33} \end{pmatrix}\begin{pmatrix} \hat{t} \\ v \\ N \end{pmatrix} .\]
+\[\begin{pmatrix} \hat{t}' \\ V' \\ N' \end{pmatrix}=\begin{pmatrix} a_{11} & a_{12} & a_{22} \\ a_{21} & a_{22} & a_{23} \\ a_{31} & a_{32} & a_{33} \end{pmatrix}\begin{pmatrix} \hat{t} \\ v \\ N \end{pmatrix} .\]
 Calculamos los coeficientes. 
 \begin{itemize}
-	\item Primero calculamos los elementos de la diagonal. Tenemos que como $\displaystyle \|\vec{e}_{i}\|=1 $, $\displaystyle \forall \vec{e}_{i} \in \left\{ \hat{t}, v, N\right\}  $, se tiene que derivando
+	\item Primero calculamos los elementos de la diagonal. Tenemos que como $\displaystyle \|\vec{e}_{i}\|=1 $, $\displaystyle \forall \vec{e}_{i} \in \left\{ \hat{t}, V, N\right\}  $, se tiene que derivando
 		\[\frac{d}{d s}\left\langle \vec{e}_{i}, \vec{e}_{i} \right\rangle =2\left\langle \frac{d\vec{e}_{i}}{d s}, \vec{e}_{i} \right\rangle =0 \Rightarrow \left\langle \frac{d\vec{e}_{i}}{d s}, \vec{e}_{i} \right\rangle =0 .\]
 		Así, tenemos que $\displaystyle a_{ii} = 0 $, $\displaystyle \forall i \in \left\{ 1, 2, 3\right\}  $. 
 	\item Para los coeficientes que no están en la diagonal, si cogemos $\displaystyle \vec{e}_{i}\neq \vec{e}_{j} $ en el triedro, por ser ortogonales tenemos que $\displaystyle \left\langle \vec{e}_{i}, \vec{e}_{j} \right\rangle =0 $ y derivando, 
@@ -675,9 +675,9 @@ Calculamos los coeficientes.
 \end{itemize}
 Así, tenemos que en general $\displaystyle a_{ij}=-a_{ji} $ para los elementos que no están en la diagonal. 
 \begin{itemize}
-\item Si $\displaystyle \lambda\left(s\right)=\left\langle \frac{d\hat{t}}{d s}, v \right\rangle  $, entonces $\displaystyle a_{12}=\lambda  $ y $\displaystyle a_{21}=-\lambda  $.
+\item Si $\displaystyle \lambda\left(s\right)=\left\langle \frac{d\hat{t}}{d s}, V \right\rangle  $, entonces $\displaystyle a_{12}=\lambda  $ y $\displaystyle a_{21}=-\lambda  $.
 \item Si $\displaystyle \mu\left(s\right)=\left\langle \frac{d\hat{t}}{d s}, N \right\rangle  $, entonces $\displaystyle a_{13}=\mu $ y $\displaystyle a_{31}=-\mu $. 
-\item Si $\displaystyle \gamma\left(s\right)=\left\langle \frac{dv}{d s}, N \right\rangle  $ tendremos que $\displaystyle a_{23}=\gamma  $ y $\displaystyle a_{32}=-\gamma  $. 
+\item Si $\displaystyle \gamma\left(s\right)=\left\langle \frac{dV}{d s}, N \right\rangle  $ tendremos que $\displaystyle a_{23}=\gamma  $ y $\displaystyle a_{32}=-\gamma  $. 
 \end{itemize}
 \end{proof}
 \begin{observation} Podemos hacer algunas observaciones.
@@ -685,7 +685,7 @@ Así, tenemos que en general $\displaystyle a_{ij}=-a_{ji} $ para los elementos 
 \item Es sencillo ver que $\displaystyle \alpha  $ es línea de curvatura si y sólo si  
 	\[ - \frac{dN}{d s} = -\left(N\circ\alpha \right)' = - dN\left(\alpha'\left(s\right)\right) = \mathcal{W}\left(\alpha'\left(s\right)\right) \]
 	es paralelo a $\displaystyle \alpha'\left(s\right)=\hat{t} $. Por la proposición anterior, esto es equivalente a que $\displaystyle -\frac{dN}{d s }=\mu \hat{t} $, por lo que $\displaystyle \gamma\left(s\right)\equiv 0 $ si y sólo si $\displaystyle \alpha  $ es línea de curvatura.  
-\item Tenemos que $\displaystyle \alpha  $ es línea asintótica si y sólo si $\displaystyle -\frac{dN}{d s }=\mathcal{W}\left(\alpha'\left(s\right)\right)\perp \alpha'\left(s\right)=\hat{t} $. Por la proposición anterior se sigue que $\displaystyle \alpha  $ es línea asintótica si y sólo si $\displaystyle -\frac{dN}{d s}=\gamma v $, es decir, $\displaystyle \mu\left(s\right)\equiv 0 $. 
+\item Tenemos que $\displaystyle \alpha  $ es línea asintótica si y sólo si $\displaystyle -\frac{dN}{d s }=\mathcal{W}\left(\alpha'\left(s\right)\right)\perp \alpha'\left(s\right)=\hat{t} $. Por la proposición anterior se sigue que $\displaystyle \alpha  $ es línea asintótica si y sólo si $\displaystyle -\frac{dN}{d s}=\gamma V $, es decir, $\displaystyle \mu\left(s\right)\equiv 0 $. 
 	Además, 
 	\[\kappa_{n} = \left\langle \mathcal{W}\left(\alpha'\left(s\right)\right), \alpha'\left(s\right) \right\rangle  =\left\langle -\frac{dN}{d s}, \hat{t} \right\rangle =\mu\left(s\right) .\]
 \end{enumerate}
@@ -694,12 +694,12 @@ Así, tenemos que en general $\displaystyle a_{ij}=-a_{ji} $ para los elementos 
 Decimos que $\displaystyle \textbf{k} _{\alpha }=\kappa_{\alpha }\hat{n}_{\alpha } $ es el \textbf{vector curvatura} y $\displaystyle \textbf{k} _{n}:=\kappa_{n}N $ es el \textbf{vector curvatura normal}.
 \end{notation}
 \begin{definition}[Curvatura geodésica y vector curvatura geodésica]
-Se llama \textbf{vector curvatura geodésica} a $\displaystyle \textbf{k} _{g}= \kappa_{g}v $ y se llama \textbf{curvatura geodésica} a $\displaystyle \kappa_{g}=\left\langle \alpha''\left(s\right), v \right\rangle  $. 
+Se llama \textbf{vector curvatura geodésica} a $\displaystyle \textbf{k} _{g}= \kappa_{g}V $ y se llama \textbf{curvatura geodésica} a $\displaystyle \kappa_{g}=\left\langle \alpha''\left(s\right), V \right\rangle  $. 
 \end{definition}
 \begin{observation} Podemos hacer un par de observaciones:
 \begin{enumerate}
 \item Se tiene que $\displaystyle \textbf{k} _{\alpha }= \textbf{k}_{n} + \textbf{k} _{g} $. En efecto, 
-	\[ \frac{d\hat{t}}{d s}=\frac{d ^{2}\alpha }{d s^{2}}=\alpha''\left(s\right)= \textbf{k} _{\alpha }=\kappa_{g} v+ \kappa_{n}N = \textbf{k} _{g} + \textbf{k} _{n}.\]
+	\[ \frac{d\hat{t}}{d s}=\frac{d ^{2}\alpha }{d s^{2}}=\alpha''\left(s\right)= \textbf{k} _{\alpha }=\kappa_{g} V+ \kappa_{n}N = \textbf{k} _{g} + \textbf{k} _{n}.\]
 	Además, $\displaystyle \kappa_{\alpha }=\sqrt{\kappa_{n}^{2} + \kappa_{g}^{2}} $. Coloquialmente decimos que $\displaystyle \kappa_{n} $ es la curvatura que se nota en la dirección $\displaystyle N $ y $\displaystyle \kappa_{g} $ es la que nota planito en $\displaystyle S $. 
 \item Posteriormente demostraremos que la curvatura geodésica es intrínseca aunque ahora parezca extrínseca.  
 \end{enumerate}
@@ -733,7 +733,7 @@ Qué pasa cuando $\displaystyle \lambda\left(s\right)\equiv 0 $, $\displaystyle 
 Sea $\displaystyle \alpha\left(t\right) $ una curva regular contenida en una superficie regular $\displaystyle S $. 
 \begin{enumerate}
 \item Se dice que $\displaystyle \alpha\left(t\right) $ es \textbf{pregeodésica} si $\displaystyle \kappa_{g}\equiv 0 $.
-\item Se dice que $\displaystyle \alpha\left(s\right) $  es \textbf{geodésica} si $\displaystyle \alpha''\left(s\right) $ es paralelo a $\displaystyle N $. 
+\item Se dice que $\displaystyle \alpha\left(t\right) $  es \textbf{geodésica} si $\displaystyle \alpha''\left(s\right) $ es paralelo a $\displaystyle N $. 
 \item Se dice que $\displaystyle \alpha\left(t\right) $ es \textbf{geodésica unitaria} si $\displaystyle \kappa_{g}\equiv 0 $ y $\displaystyle \alpha\left(s\right) $ p.p.a.
 \end{enumerate}
 \end{definition}
@@ -746,17 +746,25 @@ Sea $\displaystyle \alpha\left(t\right) $ una curva regular contenida en una sup
 \end{enumerate} 
 \end{prop}
 \begin{proof}
+	En general, dada $\displaystyle \alpha\left(t\right) $ podemos observar que:
+	\[\alpha'\left(t\right)=v\frac{d\alpha }{d s}\Rightarrow \alpha''\left(t\right)=\frac{d}{dt}\left(v\hat{t}\left(s\right)\right)=v'\hat{t} + v \frac{d\hat{t}}{d s}\frac{d s}{dt} = v' \hat{t} + v^{2}\frac{d\hat{t}}{d s} .\]
+	Sustituyendo $\displaystyle \frac{d\hat{t}}{d s}=\kappa_{g}\left(s\right)V + \kappa_{n}\left(s\right)N $ en la expresión anterior:
+	\[\alpha''\left(t\right)=v'\hat{t} + v^{2}\kappa_{g}\left(s\right)V + v^{2}\kappa_{n}\left(s\right)N .\]
+También, por la proposición anterior tenemos que la curvatura geodésica, al cambiar de parámetros, obtiene un valor proporcional al que tiene al parametrizar por arco.
 \begin{enumerate}
-\item Si $\displaystyle \kappa_{g}=0 $ y $\displaystyle v = \|\alpha'\| =1 $, entonces es geodésica por definición. Tenemos que $\displaystyle \kappa_{g}=\lambda \equiv 0 $ por lo que $\displaystyle \frac{d \hat{t}}{d s}= \mu N  $ por lo que $\displaystyle \alpha''\left(s\right) $ es paralelo a $\displaystyle N $. 
-\item Si $\displaystyle \alpha'' $ es paralelo a $\displaystyle N $, entonces 
-	\[\frac{d^{2}\alpha }{dt ^{2}}=a_{t}\hat{t}+v^{2}\mu N ,\]
-	es paralelo a $\displaystyle N $. Esto ocurre sí y sólo si $\displaystyle a_{t}=0 $, es decir, $\displaystyle v  $ es constante. En general, 
+\item Partimos de una curva geodésica, es decir, $\displaystyle \alpha\left(t\right) $ con $\displaystyle \kappa_{g}\equiv 0 $ y la reparametrizamos por arco de forma que $\displaystyle \|\alpha'\left(s\right)\| = 1 $. 
+	Como $\displaystyle \kappa_{g}=0 $ y $\displaystyle v = \|\alpha'\| =1 $, entonces es geodésica unitaria por definición.  
+\item Si $\displaystyle \alpha\left(t\right) $ es geodésica tenemos que $\displaystyle \alpha'' $ es paralelo a $\displaystyle N $. Recordando la identidad  
 	\[\frac{d^{2}\alpha }{dt ^{2}}=a_{t}\hat{t}+v^{2}\kappa_{g}V + v^{2}\kappa_{n}N ,\]
-	de forma que $\displaystyle v \equiv cte $ y $\displaystyle \kappa_{g} $ si y sólo si $\displaystyle \frac{d^{2}\alpha }{dt ^{2}} = v^{2}\kappa_{n}N $ es paralelo a $\displaystyle N $.
-\item Es obvio porque $\displaystyle \kappa_{g}=0 $.
+	tenemos que $\displaystyle \alpha'' $ es paralelo a $\displaystyle N $ si y sólo si $\displaystyle a_{t}=0 $ (es decir, $\displaystyle v $ es constante) y $\displaystyle \kappa_{g}=0 $. 
+\item Es trivial a partir de la demostración de \textbf{2}. 
 \end{enumerate}
 \end{proof}
-\begin{eg}
+\begin{observation}
+En la demostración de \textbf{(2)} hemos visto que $\displaystyle \alpha $ es geodésica si y sólo si $\displaystyle v $ es constante y $\displaystyle \kappa_{g}=0 $. 
+\end{observation}
+
+\begin{eg} Podemos considerar los siguientes ejemplos.
 \begin{enumerate}
 \item En el plano $\displaystyle \textbf{x} \left(u,v\right)=\left(u,v,0\right) $, tenemos que 
 	\[\alpha\left(t\right)=\left(u\left(t\right), v\left(t\right), 0\right) \Rightarrow \alpha'' = \left(u'', v'', 0\right) | | N = \left(0,0,1\right) .\]
@@ -773,7 +781,7 @@ Sea $\displaystyle \alpha\left(t\right) $ una curva regular contenida en una sup
 	\Rightarrow \frac{x''}{x}= \frac{y''}{y} = \frac{z''}{z}.\]
 Así, tenemos que, como $\displaystyle \|\alpha\| = 1 $, 
 \[x x' + y y' + z z' = 0 .\]
-La solución es un corte plano con $\displaystyle \mathbb{S}^{2} $, es decir, una circunferencia. Sin pérdida de genealidad se puede tomar $\displaystyle \left\{ z = z_{0}\right\} \cap \mathbb{S}^{2} $. 
+La solución es un corte plano con $\displaystyle \mathbb{S}^{2} $, es decir, una circunferencia. Sin pérdida de generalidad se puede tomar $\displaystyle \left\{ z = z_{0}\right\} \cap \mathbb{S}^{2} $. 
 % completar con foto para ver que efectivamente la solución son los círculos máximos
 Todo círculo máximo es geodésica (basta con hacer la rotación). Veremos posteriormente que $\displaystyle \forall p \in S $, $\displaystyle \forall \vec{v}\in T_{p}S $, $\displaystyle \exists !\gamma\left(t\right) $ geodésica tal que $\displaystyle \gamma\left(0\right)=p $ y $\displaystyle \gamma'\left(0\right)=\vec{v} $. 
 \end{enumerate}

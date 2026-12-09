@@ -55,5 +55,35 @@ r' = r\left(1-r\right)\\
 \end{cases}
 .\]
 % mirar fotos en el movil, 3/12/26
+Estudiamos los puntos de equilibrio, que son mucho más fáciles de encontrar que en coordenadas cartesianas. Recordamos que no podemos considerar el origen en coordenadas polares. Tenemos que los puntos de equilibrio son $\displaystyle \left(r, \theta \right)=\left(1, 0\right) $, que son los puntos $\displaystyle \left(x,y\right)=\left(1,0\right) $. Los conjuntos invariantes son:
+\begin{itemize}
+\item $\displaystyle \partial B_{1} $ es un conjunto invariante.
+\item La semirrecta $\displaystyle \left\{ y = 0, x > 0\right\}  $ es invariante. 
+	% ver en qué sentido se recorren estas curvas de forma cualitativa
+	% mirar la imagen de la foto en el móvil, 4/2/26
+\end{itemize}
 \end{eg}
+\section{Órbitas periódicas}
+\begin{theorem}[Teorema de Jordan]
+Si $\displaystyle \gamma\subset\R^{2} $ es una curva simple cerrada, entonces $\displaystyle \R^{2}\backslash \gamma =\gamma^{\Int}\cup\gamma^{\text{ext}} $ unión disjunta de conjuntos conexos, tal que $\displaystyle \gamma^{\Int} $ es acotada y $\displaystyle \gamma^{\text{ext}} $ es no acotada. Además, $\displaystyle \overline{\gamma}^{\Int} \cup \gamma  $ es homeomorfo a $\displaystyle \overline{B}_{1} $. 
+\end{theorem}
+\begin{theorem}[Criterio negativo de Bendixon]
+Si $\displaystyle U\subset \Omega\subset \R^{2} $ simplemente conexo tal que $\displaystyle \Div f < 0 $ en $\displaystyle U $, entonces no existen órbitas periódicas contenidas completamente en $\displaystyle U $. 
+\end{theorem}
+\begin{proof}
+Si existiese una órbita periódica en $\displaystyle U $ entonces $\displaystyle \gamma^{\Int} $ y $\displaystyle \overline{\gamma }^{\Int} $ son invariantes. Tendremos que 
+\[K := \overline{\gamma }^{\Int}\subset U ,\]
+compacto, con medida finita no nula e invariante que contradice una proposición anterior.
+\end{proof}
+\begin{theorem}[Teorema de Bendixon-Dulac]
+Sea $\displaystyle U\subset \Omega \subset \R^{2} $ simplemente conexo y $\displaystyle B\in \mathcal{C}^{1}\left(U, \R\right) $ tal que $\displaystyle \Div\left(Bf\right) < 0 $ en $\displaystyle U $. Entonces, no existen órbitas periódicas contenidas completamente en $\displaystyle U $. 
+\end{theorem}
+\begin{proof}
+Supongamos que existe una órbita periódica $\displaystyle \gamma \subset U $. Como $\displaystyle U $ es simplemente conexo tenemos que $\displaystyle \gamma^{\Int}\subset U $. Así, tenemos que, aplicando el teorema de la divergencia,
+\[0 < \int _{\gamma^{\Int}}\Div\left(Bf\right) \; dx = \int _{\partial \gamma^{\Int}}Bfv =0 ,\]
+con $\displaystyle v $ el vector normal unitario exterior. Podemos darnos cuenta de que $\displaystyle \partial \gamma^{\Int}=\gamma  $. Claramente hemos obtenido una contradicción.
+\end{proof}
+\begin{observation}
+En la proposición anterior también funciona si tenemos $\displaystyle \Div\left(Bf\right)>0 $ puesto que la demostración la podemos hacer igual.
+\end{observation}
 

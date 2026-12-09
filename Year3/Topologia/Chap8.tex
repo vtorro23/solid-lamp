@@ -55,4 +55,79 @@ Decimos que una aplicación $\displaystyle f : Y \to X $ es \textbf{nulhomótopa
 \begin{eg}
 Si $\displaystyle X \subset \R^{n} $ es estrellado, toda aplicación continua es nulhomótopa. En efecto, se tiene que $\displaystyle f \cong c_{x_{0}} $ suponiendo que $\displaystyle x_{0} $ se puede conectar con todos los puntos de $\displaystyle X $ por un camino. Esto se debe a que podemos considerar la homotopía dada por $\displaystyle H\left(y,s\right)=\left(1-s\right)f\left(y\right)+sx_{0} $. 
 \end{eg}
+\section{Homotopía relativa}
+\begin{definition}[Homotopía relativa]
+	Sea $\displaystyle H : Y \times \left[0,1\right] \to X $ una homotopía y $\displaystyle A\subset Y $. Diremos que $\displaystyle H $ es \textbf{relativa a $\displaystyle A $} si $\displaystyle H_{s}\left(a\right)=H_{0}\left(a\right) $, $\displaystyle \forall s \in I $, $\displaystyle \forall a \in A $. En particular, si $\displaystyle H $ es relativa a $\displaystyle A $ se tiene que $\displaystyle f|_{A}=g|_{A} $, donde $\displaystyle f = H_{0} $ y $\displaystyle g = H_{1} $. Escribiremos $\displaystyle H : f \cong_{A}g $.
+\end{definition}
+\begin{observation}
+Es inmediato comprobar que $\displaystyle f\sim_{A}g \iff f \cong _{A}g $ es una relación de equivalencia. 
+\end{observation}
+\begin{eg}
+Consideremos los siguientes ejemplos:
+\begin{enumerate}
+\item \textbf{Interpolación lineal}. Sea $\displaystyle X \subset \R^{n} $ convexo. Dadas dos aplicaciones continuas $\displaystyle f,g : Y \to X $, existe una homotopía entre ellas dada por 
+	\[H\left(y,s\right)=\left(1-s\right)f\left(y\right)+sg\left(y\right) .\]
+	Si $\displaystyle A = \left\{ y \in Y \; : \; f\left(y\right)=g\left(y\right)\right\}  $, la homotopía anterior es relativa a $\displaystyle A $, es decir, $\displaystyle H: f\cong_{A}g $.
+\item Si $\displaystyle X = \mathbb{S}^{n} $, con la topología como subespacio de $\displaystyle \R^{n+1} $ usual, dadas dos aplicaciones continuas $\displaystyle f,g:Y \to \mathbb{S}^{n} $ con la propiedad de que para cada $\displaystyle y \in Y $ se tiene que $\displaystyle f\left(y\right)\neq -g\left(y\right) $, existe una homotopía entre ellas dada por
+	\[H\left(y,s\right)=\frac{\left(1-s\right)f\left(y\right)+sg\left(y\right)}{\|\left(1-s\right)f\left(y\right)+sg\left(y\right)\|} .\]
+	Es inmediato comprobar que esta homotopía es relativa a $\displaystyle A = \left\{ y \in Y \; : \; f\left(y\right)=g\left(y\right)\right\} $.
+\end{enumerate}
+\end{eg}
+\subsection{Contractibilidad}
+\begin{definition}[Espacio contractible]
+	Un espacio topológico $\displaystyle X $ es \textbf{contráctil} si la identidad $\displaystyle id _{X} : X \to X $ es nulhomótopa. Diremos que es \textbf{fuertemente contráctil} si existe una homotopía $\displaystyle H $ de $\displaystyle id _{X} $ a $\displaystyle c_{x_{0}} $ relativa a $\displaystyle \left\{ x_{0}\right\}  $. 
+\end{definition}
+\begin{observation}
+No todo espacio contráctil es fuertemente contráctil. Los ejemplos de esta situación son bastante sofisticados.
+\end{observation}
+\begin{eg}
+Consideremos los siguientes ejemplos:
+\begin{enumerate}
+\item Si $\displaystyle X $ es contráctil, entonces $\displaystyle X $ es conexo por caminos. En efecto, supongamos que existe una homotopía $\displaystyle H : id _{X}\cong c_{x_{0}} $. Entonces, dado $\displaystyle x_{1}\in X $ existe un camino de $\displaystyle x_{1} $ a $\displaystyle x_{0} $. En efecto, basta con tomar el camino
+	\[\alpha : \left[0,1\right] \to X : s \to H\left(x_{1}, s\right) .\]
+\item Si $\displaystyle X $ es contráctil, toda aplicación continua $\displaystyle f : X \to Y $ es nulhomótopa. Consideremos como antes una homotopía $\displaystyle H : id _{X}\cong c_{x_{0}} $ y definimos la homotopía
+	\[H' = H\circ \left(f\times id _{\left[0,1\right] }\right) \quad \text{con}\quad H'\left(y,s\right)=H\left(f\left(y\right), s\right) ,\]
+	que muestra que $\displaystyle f\cong c_{x_{0}} $. 
+\item Si $\displaystyle X $ es contráctil, toda aplicación continua $\displaystyle g : X \to Z $ es nulhomótopa. Basta con considerar la homotopía $\displaystyle H'' = g\circ H $ dada por $\displaystyle H''\left(x,s\right)=g\left(H\left(x,s\right)\right) $, donde como antes $\displaystyle H : id _{X}\cong c_{x_{0}} $. Por tanto, $\displaystyle g \cong c_{g\left(x_{0}\right)} $.
+\end{enumerate}
+\end{eg}
+\section{Homotopía por caminos}
+\subsection{Concepto}
+\begin{definition}[Homotopía de caminos]
+	Dados dos caminos $\displaystyle \sigma, \tau : \left[0,1\right] \to X $ tales que $\displaystyle \sigma\left(0\right)=\tau\left(0\right)=p $ y $\displaystyle \sigma\left(1\right)=\tau\left(1\right)=q $, diremos que $\displaystyle H $ es una \textbf{homotopía de caminos} de $\displaystyle \sigma  $ a $\displaystyle \tau $ si $\displaystyle H $ es una homotopía de $\displaystyle \sigma  $ a $\displaystyle \tau $ relativa a $\displaystyle \left\{ 0,1\right\}  $.
+\end{definition}
+\begin{observation}
+Se pueden hacer un par de observaciones:
+\begin{enumerate}
+	\item Se tiene que $\displaystyle H\left(t,0\right)=\sigma\left(t\right) $ y $\displaystyle H\left(t,1\right)=\tau\left(t\right) $, $\displaystyle \forall t \in \left[0,1\right]  $. También $\displaystyle H\left(0,s\right)=p $ y $\displaystyle H\left(1,s\right)=q $, $\displaystyle \forall s \in \left[0,1\right]  $. 
+	\item Si dos caminos tienen los mismos extremos $\displaystyle \sigma  $ y $\displaystyle \tau $, la existencia de una homotopía de caminos entre ellos depende de que haya agujeros en el espacio.
+	\item La existencia de una homotopía de caminos entre los caminos $\displaystyle \sigma  $ y $\displaystyle \tau $ es un problema de extensión continua. Es decir, consiste en definir $\displaystyle H $ continua en el cuadrado unidad $\displaystyle \left[0,1\right] ^{2} $ teniendo su valor determinado en los bordes.
+\end{enumerate}
+\end{observation}
+\subsection{Espacios simplemente conexos}
+\begin{definition}[Espacio simplemente conexo]
+Un espacio topológico $\displaystyle X $ es \textbf{simplemente conexo} si es conexo por caminos y para cada par de caminos $\displaystyle \sigma  $ y $\displaystyle \tau $ con extremos comunes $\displaystyle \sigma\left(0\right)=\tau\left(0\right)=p $ y $\displaystyle \sigma\left(1\right)=\tau\left(1\right)=q $, existe una homotopía de caminos entre $\displaystyle \sigma  $ y $\displaystyle \tau $.
+\end{definition}
+\begin{prop}
+	Un espacio conexo por caminos $\displaystyle X $ es simplemente conexo si y sólo si toda aplicación continua $\displaystyle f : \mathbb{S}^{1}\to X $ extiende al disco unidad cerrado $\displaystyle \mathbb{D} = \left\{ x^{2}+y^{2}\leq 1\right\}  $ de manera continua.
+\end{prop}
+\begin{proof}
+Demostramos ambas implicaciones.
+\begin{description}
+\item[($\displaystyle \Rightarrow $)] Sea $\displaystyle f : \mathbb{S}^{1}\to X $ continua. Si escogemos dos puntos distintos $\displaystyle p $ y $\displaystyle q $ en $\displaystyle \mathbb{S}^{1} $, la circunferencia queda dividida en dos arcos, que tienen a $\displaystyle p $ y $\displaystyle q $ por extremos. 
+	Consideremos esos arcos como las trazas de sendos caminos $\displaystyle \alpha : I \to \mathbb{S}^{1} $ y $\displaystyle \beta: I \to \mathbb{S}^{1} $. 
+	Para simplificar la exposición escogemos $\displaystyle p=\left(1,0\right) $ y $\displaystyle q = \left(-1,0\right) $. Tomamos, por ejemplo, 
+	\[\alpha\left(t\right)=\left(\cos \pi t, \sin \pi t\right) \quad \text{y} \quad \beta\left(t\right)=\left(\cos \pi\left(-t\right), \sin \pi \left(-t\right)\right) .\]
+	Podemos definir en el borde del cuadrado unidad $\displaystyle \left[0,1\right] ^{2}\subset \R^{2} $ una aplicación $\displaystyle h $ tal que 
+	\[h\left(t, 0\right)=f\left(\alpha \left(t\right)\right), \; h\left(t,1\right)=f\left(\beta\left(t\right)\right), \; h\left(0,s\right)=f\left(p\right), \; h\left(1,s\right)=f\left(q\right) .\]
+	Por tanto, tenemos dos caminos
+	\[\sigma : \left[0,1\right] \to X : t \to f\left(\alpha\left(t\right)\right)\quad \text{y} \quad \tau : \left[0,1\right] \to X : t \to f\left(\beta\left(t\right)\right) ,\]
+	que tienen extremos comunes $\displaystyle f\left(p\right)=\sigma\left(0\right)=\tau\left(0\right) $ y $\displaystyle f\left(q\right)=\sigma\left(1\right)=\tau\left(1\right) $. 
+	Por hipótesis tenemos una homotopía de caminos de $\displaystyle \sigma  $ a $\displaystyle \tau $. Pero eso es lo mismo que decir que tenemos una aplicación continua $\displaystyle h: I \times I \to X $ que extiende $\displaystyle h $. Consideremos en el cuadrado unidad la relación de equivalencia $\displaystyle \sim $ en la que $\displaystyle \left(0,s\right)\sim\left(0,s'\right) $, $\displaystyle \forall s,s'\in I $ y también $\displaystyle \left(1,s\right)\sim\left(1,s'\right) $, $\displaystyle \forall s ,s' \in I $. 
+	La aplicación $\displaystyle H $ es compatible con la relación de equivalencia, es decir, si dos puntos están relacionados sus imágenes coinciden. Por tanto, podemos definir una aplicación
+	\[\tilde{H} : \left(I \times I\right)/ \sim \; \to X : \left[\left(s,t\right)\right] _{\sim} \to H\left(s,t\right) ,\]
+	que es continua por la propiedad universal de la topología cociente. 
+\end{description}
+
+\end{proof}
 
