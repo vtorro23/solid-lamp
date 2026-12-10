@@ -311,24 +311,35 @@ Por tanto, la proyección estereográfica es un mapa conforme. Una observación 
 \begin{center}
     \includegraphics[width=0.8\textwidth]{~/Desktop/Images/GeoDiff17.png}
 \end{center}
-% resumen de implicaciones, hay foto del día 25/11 y otras en la parte de isometrías, etc
 \section{Sistemas especiales de coordenadas}
-Recordamos que una parametrización $\displaystyle \textbf{x} \left(u,v\right): U \subset \R^{2}\to S $ son coordenadas:
+\begin{definition}[Tipos de coordenadas]
+Dada una parametrización $\displaystyle \textbf{x} \left(u,v\right): U \subset \R^{2}\to S $, decimos que son coordenadas:
 \begin{itemize}
-	\item Isométrica si $\displaystyle I = \begin{pmatrix} 1 & 0 \\ 0 & 1 \end{pmatrix} $. 
-	\item Conforme si $\displaystyle I = \lambda^{2}\begin{pmatrix} 1 & 0 \\ 0 & 1 \end{pmatrix} $. 
-	\item Isoareales si $\displaystyle \det\left(I\right)\equiv 1 $.
-	\item Orotogonales si $\displaystyle F = 0 $, $\displaystyle I = \begin{pmatrix} E & 0 \\ 0 & G \end{pmatrix} $ y las líneas coordenadas son perpendiculares.
+	\item \textbf{Isométricas} si $\displaystyle I = \begin{pmatrix} 1 & 0 \\ 0 & 1 \end{pmatrix} $. 
+	\item \textbf{Conformes} si $\displaystyle I = \lambda^{2}\begin{pmatrix} 1 & 0 \\ 0 & 1 \end{pmatrix} $. 
+	\item \textbf{Isoareales} si $\displaystyle \det\left(I\right)\equiv 1 $.
+	\item \textbf{Ortogonales} si $\displaystyle F = 0 $.  
 \end{itemize}
-% copiar otros datos que vienen en la foto
+\end{definition}
+
+\begin{observation}
+Podemos hacer las siguientes obseravciones:
+\begin{enumerate}
+\item Las coordenadas isométricas existen si y sólo si $\displaystyle K =  0 $.
+\item Las coordenadas conformes siempre existen (es un resultado difícil de demostrar en variable compleja).
+\item Las coordenadas isoareales existen siempre.
+\item Las coordenadas ortogonales existen siempre. Además, en el caso de las coordenadas ortogonales tendremos que $\displaystyle I = \begin{pmatrix} E & 0 \\ 0 & G \end{pmatrix} $ y que las líneas coordenadas son perpendiculares.
+\end{enumerate}
+\end{observation}
+
 \begin{theorem}
-En un entorno de de $\displaystyle p \in S $ existen coordenadas ortogonales.
+Dada una superficie regular $\displaystyle S $, en un entorno de de $\displaystyle p \in S $ existen coordenadas ortogonales.
 \end{theorem}
 \begin{proof}
-	Sea $\displaystyle S $ una superficie y sea $\displaystyle \textbf{x} \left(u,v\right) $ una parametrización cerca de $\displaystyle p \in S $ con $\displaystyle \textbf{x} \left(0,0\right)=p $. Tenemos que $\displaystyle I_{ \textbf{x} }=\begin{pmatrix} E & F \\ F & G \end{pmatrix} $. Buscamos $\displaystyle \left(u,v\right)=h\left(w,s\right) $ tal que $\displaystyle \textbf{x} = \textbf{y} \circ h^{-1} $, $\displaystyle h = \textbf{x} ^{-1}\circ \textbf{y} $ y
-	\[I_{ \textbf{y} }=\begin{pmatrix} E' & 0 \\ 0 & G' \end{pmatrix}=\left(Jh\right)^{t}\begin{pmatrix} E & F \\ F & G \end{pmatrix}\left(Jh\right) = M_{\mathcal{B}_{ \textbf{x} }\mathcal{B}sub \textbf{y} }^{t}
+	Sea $\displaystyle S $ una superficie y sea $\displaystyle \textbf{x} \left(u,v\right) $ una parametrización cerca de $\displaystyle p \in S $ con $\displaystyle \textbf{x} \left(0,0\right)=p $. Tenemos que $\displaystyle I_{ \textbf{x} }=\begin{pmatrix} E & F \\ F & G \end{pmatrix} $. Buscamos $\displaystyle \left(u,v\right)=h\left(w,s\right) $ tal que $\displaystyle \textbf{x} = \textbf{y} \circ h^{-1} $, de forma que $\displaystyle h = \textbf{x} ^{-1}\circ \textbf{y} $. Además, queremos que
+	\[I_{ \textbf{y} }=\begin{pmatrix} E' & 0 \\ 0 & G' \end{pmatrix}=\left(Jh\right)^{t}\begin{pmatrix} E & F \\ F & G \end{pmatrix}\left(Jh\right) = M_{\mathcal{B}_{ \textbf{x} }\mathcal{B}_{ \textbf{y}} }^{t}
 M_{\mathcal{B}_{ \textbf{x} }}\left(I\right)M_{\mathcal{B}_{ \textbf{x} }\mathcal{B}_{ \textbf{y} }}.\]
-Tomamos dos campos $\displaystyle Y_{1}\perp Y_{2} $. Primero $\displaystyle Y_{1}=\left(1,0\right)_{\mathcal{B}_{ \textbf{x} }} $ y $\displaystyle Y_{2}=\left(a,b\right)_{\mathcal{B}_{ \textbf{x} }}\perp Y_{1} $,
+Tomamos dos campos $\displaystyle Y_{1}\perp Y_{2} $. Primero $\displaystyle Y_{1}=\left(1,0\right)_{\mathcal{B}_{ \textbf{x} }} $ e $\displaystyle Y_{2}=\left(a,b\right)_{\mathcal{B}_{ \textbf{x} }}\perp Y_{1} $ de forma que
 	\[\left(a,b\right)\begin{pmatrix} E & F \\ F & G \end{pmatrix}\begin{pmatrix}  1 \\ 0\end{pmatrix} = a E + bF = 0,\]
 por lo que tomamos $\displaystyle Y_{2}=\left(-F, E\right)_{\mathcal{B}_{ \textbf{x} }} $. Sea $\displaystyle \alpha_{\left(a,b\right)}\left(t\right)=\left(t + a, b\right) $ el flujo de $\displaystyle Y_{1} $ y $\displaystyle \beta_{\left(a,b\right)}\left(t\right)=\left(u_{\left(a,b\right)}\left(t\right), v_{\left(a,b\right)}\left(t\right)\right) $, con 
 \[
@@ -338,11 +349,28 @@ v' = E\left(u\left(t\right), v\left(t\right)\right) \\
 \left(u\left(0\right), v\left(0\right)\right)=\left(a,b\right)
 \end{cases}
 .\]
-Para $\displaystyle \left(w,s\right)\in B_{\epsilon } $, 
-%completar con la foto de la pizarra
+Para $\displaystyle \left(w,s\right)\in B_{\epsilon }\left(0,0\right) $, la línea de flujo de $\displaystyle Y_{1} $ va desde $\displaystyle \left(0,s\right) $ a $\displaystyle \left(t,s\right) $ y la lína de flujo de $\displaystyle Y_{2} $ desde $\displaystyle \left(w, 0\right)\to \left(u_{\left(w, 0\right)}\left(t'\right), v_{\left(w, 0\right)}\left(t'\right)\right) $. 
+Punto de carta $\displaystyle \left(t,s\right)=\left(u_{\left(w, 0\right)}\left(t'\right), v_{\left(w,0\right)}\left(t'\right)\right) $. Así, tenemos 
+\[
+\begin{cases}
+t = u_{\left(w,0\right)}\left(t'\right) \\
+s = v_{\left(w,0\right)}\left(t'\right)
+\end{cases}
+.\]
+Esto define $\displaystyle t' = v^{-1}_{\left(w,0\right)}\left(s\right) $. Podemos observar que $\displaystyle v_{\left(w,0\right)} $ es creciente y $\displaystyle v_{\left(w,0\right)}\left(0\right)=0 $. 
+Así, tenemos que $\displaystyle t = u_{\left(w,0\right)}\left(v^{-1}_{\left(w,0\right)}\left(s\right)\right) $. Definimos pues
+\[\left(u,v\right)=h\left(w,s\right)=\left(u_{\left(w,0\right)}\left(v^{-1}_{\left(w,0\right)}\left(s\right)\right), s\right) .\]
+Podemos ver que 
+\[u'\left(s\right)=-F, \quad v'\left(s\right)=E \quad \Rightarrow \quad \frac{d\left(u\circ v^{-1}\right)}{d s}=-F \frac{dv^{-1}}{d s}= -\frac{F}{E} .\]
+Así, obtenemos que 
+\[Jh = \begin{pmatrix} \frac{\partial u}{\partial w} & \frac{\partial u}{\partial s} \\ \frac{\partial v}{\partial w} & \frac{\partial v}{\partial s} \end{pmatrix}=\begin{pmatrix} * & -\frac{F}{E} \\ 0 & 1 \end{pmatrix} .\]
+Por tanto, 
+\[I_{ \textbf{y} }=\left(Jh\right)^{t}\begin{pmatrix} E & F \\ F & G \end{pmatrix}\left(Jh\right)=\begin{pmatrix} * & 0 \\ -\frac{F}{E} & 1 \end{pmatrix}\begin{pmatrix} E & F \\ F & G \end{pmatrix}\begin{pmatrix} * & -\frac{F}{E} \\ 0 & 1 \end{pmatrix}=\begin{pmatrix} E * ^{2} & 0 \\ 0 & \frac{-F^{2}+EG}{E} \end{pmatrix} .\]
 \end{proof}
 % ejercicio de las hojas resuelto
 \section{Símbolos de Christoffel}
+ 
+\begin{definition}[Símbolos de Christoffel]
 Sea $\displaystyle S $ una superficie regular y $\displaystyle \textbf{x} \left(u,v\right) $ una parametrización. Consideremos la base $\displaystyle \mathcal{B}= \left\{ \textbf{x} _{u}, \textbf{x} _{v}, N\right\}  $ con $\displaystyle N = \frac{ \textbf{x} _{u} \times \textbf{x} _{v}}{\| \textbf{x} _{u} \times \textbf{x} _{v}\|} $.
 % los dos primeros elementos de la base son intrínsecos y el normal es extrínseco
 Podemos considerar
@@ -353,45 +381,64 @@ Podemos considerar
 \textbf{x} _{vv} = \Gamma^{1}_{22} \textbf{x} _{u} + \Gamma^{2}_{22} \textbf{x} _{v} +g N
 \end{cases}
 ,\]
-con $\displaystyle e = \left\langle \textbf{x} _{uu}, N \right\rangle  $, $\displaystyle f = \left\langle \textbf{x} _{uv}, N \right\rangle  $ y $\displaystyle g = \left\langle \textbf{x} _{vv}, N \right\rangle  $. 
-\begin{definition}[Símbolos de Christoffel]
+con $\displaystyle e = \left\langle \textbf{x} _{uu}, N \right\rangle  $, $\displaystyle f = \left\langle \textbf{x} _{uv}, N \right\rangle  $ y $\displaystyle g = \left\langle \textbf{x} _{vv}, N \right\rangle  $.
 Se llama \textbf{símbolos de Christoffel} a $\displaystyle \Gamma^{k}_{ij} $ de la expresión anterior. 
 \end{definition}
-\begin{observation}
+\begin{observation} Podemos hacer algunas observaciones:
 \begin{enumerate}
-\item $\displaystyle \Gamma^{k}_{ij}\left(u,v\right) $. 
-\item Nos permite calcular todas las derivadas. En efecto, 
-	\[ \textbf{x} _{uuv}=\left(\Gamma^{1}_{11} \textbf{x} _{u} + \Gamma^{2}_{11} \textbf{x} _{v} + eN\right)_{v} =  .\]
-% completar el ejemplo, basicamente es hacer la regla del producto para derivar y ya esta	
+\item Los símbolos de Christoffel nos permiten calcular todas las derivadas de $\displaystyle \textbf{x}  $. Por ejemplo, 
+	\[
+	\begin{split}
+		\textbf{x} _{uuv}=&\left(\Gamma^{1}_{11} \textbf{x} _{u} + \Gamma^{2}_{11} \textbf{x} _{v} + eN\right)_{v} \\
+		= &  \left(\Gamma^{1}_{11}\right)_{v} \textbf{x} _{u} + \Gamma^{1}_{11} \textbf{x} _{uv} + \left(\Gamma^{2}_{11} \right)_{v} \textbf{x} _{v} + \Gamma^{2}_{11} \textbf{x} _{vv} + e_{v}N + eN_{v} .
+	\end{split}
+	\]
+Consiste en ir sustituyendo con las igualdades de la definición anterior hasta obtener una expresión simplificada.	
+\item Los coeficientes $\displaystyle e $, $\displaystyle f $ y $\displaystyle g $ son extrínsecos. Ya hemos visto ejemplos de superficies isométricas con distintos valores para estos coeficientes (por ejemplo el helicoide y el catenoide, o el plano y el cilindro).
 \end{enumerate}
 \end{observation}
 \begin{theorem}
-$\displaystyle \Gamma^{k}_{ij} $ son intrínsecos. 
+Los coeficientes de Christoffel $\displaystyle \Gamma^{k}_{ij} $ son intrínsecos. 
 \end{theorem}
 \begin{proof}
 Es sencillo comprobar que 
 \[\begin{pmatrix} E & F \\ F & G \end{pmatrix}\begin{pmatrix} \Gamma^{1}_{11} \\ \Gamma^{2}_{11} \end{pmatrix}=\begin{pmatrix} \left\langle \textbf{x}_{uu} , \textbf{x} _{u} \right\rangle \\ \left\langle \textbf{x} _{uu}, \textbf{x} _{v} \right\rangle  \end{pmatrix} = \begin{pmatrix} \frac{1}{2} \left(\left\langle \textbf{x} _{u}, \textbf{x} _{u} \right\rangle \right)_{u} \\ 
 \left(\left\langle \textbf{x} _{u}, \textbf{x} _{v} \right\rangle \right)_{u}-\frac{1}{2}\left(\left\langle \textbf{x} _{u}, \textbf{x} _{v} \right\rangle \right)_{v}\end{pmatrix}=\begin{pmatrix} \frac{1}{2}E_{u} \\ F_{u}-\frac{1}{2}E_{v} \end{pmatrix} .\]
-La demostración para el resto es análoga. 
-% comprobar con foto
-Análogamente obtenemos que 
-\[\begin{pmatrix} E & F \\ F & G \end{pmatrix}\begin{pmatrix} \Gamma^{1}_{12}\\ \Gamma^{2}_{12} \end{pmatrix}=\begin{pmatrix} \frac{1}{2}E_{v} \\ \frac{1}{2}G_{u} \end{pmatrix} .\]
-\[\begin{pmatrix} E & F \\ F & G \end{pmatrix}\begin{pmatrix} \Gamma^{1}_{22} \\ \Gamma^{2}_{22} \end{pmatrix}=\begin{pmatrix} F_{v}-\frac{1}{2}G_{u} \\ \frac{1}{2}G_{v} \end{pmatrix} .\]
-\[\begin{pmatrix} \Gamma^{1}_{11}\\ \Gamma^{2}_{11} \end{pmatrix}=\begin{pmatrix} E & F \\ F & G \end{pmatrix}^{-1}\begin{pmatrix} \frac{1}{2}E_{u} \\ F_{u}-\frac{1}{2}E_{v} \end{pmatrix} .\]
-\[\begin{pmatrix} \Gamma^{1}_{12} \\ \Gamma^{2}_{12} \end{pmatrix}=\begin{pmatrix} E & F \\ F & G \end{pmatrix}^{-1}\begin{pmatrix} \frac{1}{2}E_{v} \\ \frac{1}{2}G_{u} \end{pmatrix} .\]
-\[\begin{pmatrix} \Gamma^{1}_{22} \\ \Gamma^{2}_{22} \end{pmatrix}=\begin{pmatrix} E & F \\ F & G \end{pmatrix}^{-1}\begin{pmatrix} F_{v}-\frac{1}{2}G_{u} \\ G_{v} \end{pmatrix} .\]
-% poner el resto de fórmulas que están en la foto
+Procediendo de manera simpliar obtenemos las igualdades:
+\[\begin{pmatrix} \Gamma^{1}_{11} \\ \Gamma^{2}_{11} \end{pmatrix}=\begin{pmatrix} E & F \\ F & G \end{pmatrix}^{-1}\begin{pmatrix} \frac{1}{2}E_{u} \\ F_{u} -\frac{1}{2}E_{v} \end{pmatrix} .\]
+\[\begin{pmatrix} \Gamma^{1}_{12}\\ \Gamma^{2}_{12} \end{pmatrix}= \begin{pmatrix} E & F \\ F & G \end{pmatrix}^{-1}\begin{pmatrix} \frac{1}{2}E_{v} \\ \frac{1}{2}G_{u} \end{pmatrix} .\]
+\[\begin{pmatrix} \Gamma^{1}_{22} \\ \Gamma^{2}_{22} \end{pmatrix}= \begin{pmatrix} E & F \\ F & G \end{pmatrix}^{-1}\begin{pmatrix} F_{v}-\frac{1}{2}G_{u} \\ \frac{1}{2}G_{v} \end{pmatrix} .\]
+Por tanto, son intrínsecos.
 \end{proof}
-\begin{eg}
-Sea $\displaystyle a \in \left(0, \frac{\pi }{2}\right) $, consideremos la superficie de revolución generada por la curva
+\begin{observation}
+Si dos superficies son isométricas, en la parametrización en la que coincida su primera forma fundamental van a coincidir también sus símbolos de Christoffel.
+\end{observation}
+
+\begin{eg}[Cono]
+Sea $\displaystyle a \in \left(0, \frac{\pi }{2}\right) $ y consideremos el cono como la superficie de revolución generada por la curva
 \[\gamma\left(s\right)=\left(s \sin a, s \cos a\right)= \left(r\left(s\right), z\left(s\right)\right) .\]
 Tenemos entonces la parametrización
 \[ \textbf{x} \left(\varphi, s\right)=\left(s \sin a \cos \varphi, s \sin a \sin \varphi, s \cos a\right) .\]
 Nos queda entonces que 
 \[I = \begin{pmatrix} s ^{2}\sin ^{2}a & 0 \\ 0 & 1 \end{pmatrix} .\]
-Es isométrico al plano.
-% poner foto del ejemplo y completar
-% calcular los símbolos de Christoffel como en la imagen
+Es isométrico al plano. En efecto, podemos considerar la aplicación
+\[ F : S_{1} \to S_{2} : \left(x,y\right)\to \left(\rho \sin a \cos \left(\frac{\alpha }{\sin a}\right), \rho \sin a \sin\left(\frac{\alpha }{\sin a}\right), s \cos\left(\frac{\alpha }{\sin a}\right)\right),	\]
+donde $\displaystyle S_{1}= \R^{2} $ y $\displaystyle S_{2} $ es el cono. Además, hemos tomado $\displaystyle \rho = \sqrt{x^{2}+y^{2}} $ y $\displaystyle \alpha = \arctan \frac{y}{x} $. Si tomamos la parametrización $\displaystyle \textbf{y} \left(\alpha, \rho\right)=\left(\rho \cos \alpha, r \sin \alpha, 0 \right) $ del plano $\displaystyle S_{1} $, tenemos que 
+\[I_{S_{1}}=\begin{pmatrix} \rho^{2} & 0 \\ 0 & 1 \end{pmatrix} .\]
+Además, como $\displaystyle J\tilde{F} = \begin{pmatrix} \frac{1}{\sin a} & 0 \\ 0 & 1 \end{pmatrix} $ puesto que 
+\[
+\begin{cases}
+s = \rho \\
+\varphi = \frac{\alpha }{\sin a }
+\end{cases}
+,\]
+tenemos que 
+\[I_{S_{2}}=\begin{pmatrix} \frac{1}{\sin a} & 0 \\ 0 & 1 \end{pmatrix}\begin{pmatrix} s ^{2}\sin ^{2}a & 0 \\ 0 & 1 \end{pmatrix}\begin{pmatrix} \frac{1}{\sin a} & 0 \\ 0 & 1 \end{pmatrix}=\begin{pmatrix} \rho^{2} & 0 \\ 0 & 1 \end{pmatrix} .\]
+Como las primeras formas fundamentales coinciden efectivamente $\displaystyle F $ es una isometría. Calculemos los símbolos de Christoffel. Como $\displaystyle E = s^{2}\sin a $, $\displaystyle F = 0 $ y $\displaystyle G = 1 $, nos sale
+\[\begin{pmatrix} \Gamma^{1}_{11} \\ \Gamma^{2}_{11} \end{pmatrix}=\begin{pmatrix} E & F \\ F & G \end{pmatrix}^{-1}\begin{pmatrix} \frac{1}{2}E_{\varphi} \\ F_{\varphi}-\frac{1}{2}E_{s} \end{pmatrix}=\begin{pmatrix} \frac{1}{s ^{2} \sin ^{2}a} & 0 \\ 0 & 1 \end{pmatrix}\begin{pmatrix} 0 \\ -s \sin a \end{pmatrix} = \begin{pmatrix} 0 \\ -s \sin a \end{pmatrix}.\]
+\[\begin{pmatrix} \Gamma^{1}_{12} \\ \Gamma^{2}_{12} \end{pmatrix}=\begin{pmatrix} E & F \\ F & G \end{pmatrix}^{-1}\begin{pmatrix} \frac{1}{2}E_{s} \\ \frac{1}{2}G_{\varphi} \end{pmatrix}=\begin{pmatrix} \frac{1}{s ^{2} \sin ^{2}a} & 0 \\ 0 & 1 \end{pmatrix}\begin{pmatrix} s \sin a \\ 0 \end{pmatrix} = \begin{pmatrix} 0 \\ 0 \end{pmatrix} .\]
+\[\begin{pmatrix} \Gamma^{1}_{22} \\ \Gamma^{2}_{22} \end{pmatrix}=\begin{pmatrix} E & F \\ F & G \end{pmatrix}^{-1}\begin{pmatrix} F_{s}-\frac{1}{2}G_{\varphi}\\ \frac{1}{2}G_{s} \end{pmatrix}=\begin{pmatrix} \frac{1}{s ^{2} \sin ^{2}a} & 0 \\ 0 & 1 \end{pmatrix}\begin{pmatrix} 0 \\ 0 \end{pmatrix} = \begin{pmatrix} 0 \\ 0 \end{pmatrix} .\]
+
 \end{eg}
 \section{Geodésica son intrínsecas}
 Dada una superficie $\displaystyle S $ y una curva $\displaystyle \alpha: I \to S $ con $\displaystyle v = \|\alpha'\| $. Tenemos que 

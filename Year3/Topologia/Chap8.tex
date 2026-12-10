@@ -126,8 +126,76 @@ Demostramos ambas implicaciones.
 	Por hipótesis tenemos una homotopía de caminos de $\displaystyle \sigma  $ a $\displaystyle \tau $. Pero eso es lo mismo que decir que tenemos una aplicación continua $\displaystyle h: I \times I \to X $ que extiende $\displaystyle h $. Consideremos en el cuadrado unidad la relación de equivalencia $\displaystyle \sim $ en la que $\displaystyle \left(0,s\right)\sim\left(0,s'\right) $, $\displaystyle \forall s,s'\in I $ y también $\displaystyle \left(1,s\right)\sim\left(1,s'\right) $, $\displaystyle \forall s ,s' \in I $. 
 	La aplicación $\displaystyle H $ es compatible con la relación de equivalencia, es decir, si dos puntos están relacionados sus imágenes coinciden. Por tanto, podemos definir una aplicación
 	\[\tilde{H} : \left(I \times I\right)/ \sim \; \to X : \left[\left(s,t\right)\right] _{\sim} \to H\left(s,t\right) ,\]
-	que es continua por la propiedad universal de la topología cociente. 
-\end{description}
+	que es continua por la propiedad universal de la topología cociente. Por otra parte, tenemos un homeomorfismo entre el cociente $\displaystyle I\times I / \sim $ y el disco $\displaystyle \mathbb{D} $, de manera que las clases de los puntos del borde del cuadrado van sobre $\displaystyle \mathbb{S}^{1} $ y además $\displaystyle \left[\left(0,s\right)\right] _{\sim} $ corresponde a $\displaystyle p $ y la clase $\displaystyle \left[\left(1,s\right)\right] _{\sim} $ corresponde a $\displaystyle q $, la aplicación $\displaystyle H' $ da lugar a una aplicación continua $\displaystyle F : \mathbb{D} \to X $ que sobre $\displaystyle \mathbb{S}^{1} $ coincide con $\displaystyle f $. \\
 
+	Un posible homeomorfismo que hemos mencionado antes se obtiene como sigue. Tomamos las aplicaciones continuas
+	\[\varphi: I \times I \to \left[-1,1\right] ^{2} : \left(t,s\right)\to \left[2t-1, 2s-1\right] \quad \text{y} \quad \Phi : \left[-1,1\right] \to \mathbb{D} : \left(x,y\right)\to \left(x, \sqrt{1-x^{2}}y\right) .\]
+La aplicación $\displaystyle \Psi :=\Phi\circ\varphi: I \times I \to \mathbb{D} $ es identificación (es continua, sobreyectiva y cerrada) y además
+\[ \left[\left(s,t\right)\right] _{\sim} = \left[\left(s',t'\right)\right] _{\sim}\iff \Psi\left(s,t\right)=\Psi\left(s', t'\right) .\]
+Así que $\displaystyle \Psi $ define un homeomorfismo $\displaystyle \tilde{\Psi} : \left(I \times I\right)/ \sim \to \mathbb{D} $. Se puede comprobar que verifica las propiedades requeridas. La aplicación $\displaystyle F $ buscada es $\displaystyle F = \tilde{H} \circ \tilde{\Psi}^{-1} $.
+\item[($\displaystyle \Leftarrow $)] La demostración es básicamente análoga.
+\end{description}
 \end{proof}
+\begin{eg}
+Consideremos los siguientes ejemplos:
+\begin{enumerate}
+\item Si $\displaystyle X \subset \R^{n}$ es convexo, es simplemente conexo. Dados dos caminos $\displaystyle \sigma  $ y $\displaystyle \tau $ con extremos comunes, basta considerar la homotopía de caminos
+	\[H\left(t,s\right)=\left(1-s\right)\sigma\left(t\right)+s\tau\left(t\right) .\]
+\item Si $\displaystyle X\subset \R^{n} $ es estrellado con respecto a un punto $\displaystyle x_{0}\in X $, dados dos caminos $\displaystyle \sigma  $ y $\displaystyle \tau $ con extremos comunes $\displaystyle p $ y $\displaystyle q $, podemos determinar una homotopía de caminos entre ellos. Veremos más adelante un argumento sencillo.
+\end{enumerate}
+\end{eg}
+Como nos va a ser de gran utilidad para varios argumentos en lo sucesivo, demostramos un resultado clásico en subespacios compactos de $\displaystyle \R^{n} $. También es válido, con la misma demostración esencialmente, en el caso de cualquier espacio métrico compacto. 
+\begin{notation}[Diámetro de un conjunto]
+	Recordamos que dado $\displaystyle A\subset \R^{n} $ se define su \textbf{diámetro} como
+	\[diam\left(A\right)=\sup \left\{ d\left(a_{1}, a_{2}\right)\; : \; a_{1}, a_{2}\in A\right\}  .\]	
+\end{notation}
+\begin{lema}[Número de Lebesgue]
+Dado un compacto $\displaystyle X\subset \R^{n} $ y un recubrimiento abierto del mismo
+\[X = \bigcup_{i \in I}U_{i}, \; U_{i}\subset X \; \text{abierto} ,\]
+existe un número $\displaystyle \delta > 0 $ tal que para todo $\displaystyle A\subset X $ cuyo diámetro sea menor que $\displaystyle \delta  $ existe un abierto $\displaystyle U_{j}\in \mathcal{U} = \left\{ U_{i}\right\} _{i \in I} $ tal que $\displaystyle A\subset U_{j} $. El número $\displaystyle \delta  $ se llama \textbf{número de Lebesgue} del recubrimiento $\displaystyle \mathcal{U} $.
+\end{lema}
+\begin{proof}
+Como $\displaystyle X $ es compacto, podemos encontrar un subrecubrimiento finito de $\displaystyle X $:
+\[X = U_{i_{1}}\cup \cdots \cup U_{i_{m}} .\]
+Para cada $\displaystyle k \in \left\{ 1, \ldots, m\right\}  $ definimos $\displaystyle C_{i_{k}} = X \backslash U_{i_{k}} $ que es cerrado. Definimos la función
+\[f\left(x\right)=\frac{1}{m}\sum^{m}_{k = 1}d\left(x, C_{i_{k}}\right) ,\]
+con $\displaystyle d\left(x, C_{i_{k}}\right)=\inf \left\{ d\left(x,y\right)\; : \; y \in C_{i_{k}}\right\}  $. Como $\displaystyle C_{i_{k}} $ es cerrado tenemos que 
+\[d\left(x,C_{i_{k}}\right)=\min \left\{ d\left(x,y\right)\; : \; y \in C_{i_{k}}\right\}  .\]
+Dado $\displaystyle x \in X $ existe $\displaystyle U_{i_{\ell}} $ tal que $\displaystyle x \in U_{i_{\ell}} $, por lo que existe $\displaystyle \epsilon > 0 $ tal que $\displaystyle B\left(x,\epsilon \right)\cap X\subset U_{i_{\ell}} $. Por tanto, 
+\[d\left(x, C_{i_{\ell}}\right)\geq \epsilon \Rightarrow f\left(x\right) > 0 .\]
+Como $\displaystyle f $ es continua en $\displaystyle X $ y $\displaystyle X $ es compacto, $\displaystyle f $ toma un valor mínimo en $\displaystyle X $. Sea $\displaystyle \delta = \min \left\{ f\left(x\right) \; : \; x \in X\right\}  $. Ahora, sea $\displaystyle A\subset X $ con $\displaystyle diam\left(A\right)<\delta  $. Si $\displaystyle a \in A $, entonces $\displaystyle A\subset B\left(a, \delta \right)\cap X $. 
+Sea $\displaystyle C_{i_{\ell}}=X\backslash U_{i_{\ell}} $ el cerrado para el que la distancia de $\displaystyle a $ a ese cerrado sea máxima entre las distancias $\displaystyle d\left(a, C_{i_{k}}\right) $ con $\displaystyle k\in \left\{ 1, \ldots, m\right\}  $. Entonces, 
+\[\delta \leq f\left(a\right)\leq d\left(a, C_{i_{\ell}}\right)\Rightarrow A \subset U_{i_{\ell}} ,\]
+puesto que $\displaystyle A\subset B\left(a, \delta \right)\cap X\subset U_{i_{\ell}} $. 
+\end{proof}
+\begin{eg}
+Las esferas $\displaystyle \mathbb{S}^{n} $ con $\displaystyle n \geq 2 $ son simplemente conexas. Sean $\displaystyle \sigma  $ y $\displaystyle \tau $ dos caminos en $\displaystyle \mathbb{S}^{n} $ con extremos comunes
+\[p = \sigma\left(0\right)=\tau\left(0\right)\quad \text{y} \quad q = \sigma \left(1\right)=\tau\left(1\right) .\]
+Si existiera un punto $\displaystyle \psi \in \mathbb{S}^{n} $ que no estuviera en la traza de ninguno de los dos caminos, podríamos hacer la proyección estereográfica desde ese punto, que nos daría un homeomorfismo con $\displaystyle \R^{n} $. Allí, los caminos dados $\displaystyle \sigma  $ y $\displaystyle \tau $ darían caminos con extremos comunes y habría una homotopía de caminos entre ellos, que podríamos reinterpretar mediante el homeomorfismo inverso, como una una homotopía de caminos en $\displaystyle \mathbb{S}^{n}\backslash \left\{ \psi\right\} \subset\mathbb{S}^{n} $. 
+No podemos proceder así, porque puede haber caminos en $\displaystyle \mathbb{S}^{n} $ cuya traza sea la esfera entera. Esto es consecuencia del siguiente teorema (no haremos uso de él, sólo lo mencionamos a título informativo).
+\begin{theorem}[Teorema de Hahn-Mazurkiewicz]
+	Un espacio de Hausdorff no vacío $\displaystyle X $ es la imagen continua del intervalo $\displaystyle \left[0,1\right]  $ si y sólo si es compacto, localmente conexo y II AN.
+\end{theorem}
+Así, necesitamos otra estrategia. Tomemos un par de puntos antipodales $\displaystyle a,-a \in \mathbb{S}^{n} $ de modo que $\displaystyle p,q\in \mathbb{S}^{n}\backslash \left\{ a, - a\right\}  $. Tenemos dos abiertos homeomorfos a $\displaystyle \R^{n} $ por proyección estereográfica,
+\[U = \mathbb{S}^{n}\backslash \left\{ a\right\} \quad \text{y} \quad V = \mathbb{S}^{n}\backslash \left\{ -a\right\}  ,\]
+de modo que $\displaystyle U \cup V = \mathbb{S}^{n} $ y $\displaystyle U \cap V $ es homeomorfo a $\displaystyle \R^{n}\backslash \left\{ x_{0}\right\}  $. \\
+La idea que vamos a desarrollar es que tenemos caminos que unen $\displaystyle p $ con $\displaystyle q $ que son homótopos (con homotopía de caminos) a $\displaystyle \sigma  $ y $\displaystyle \tau $, pero que están enteramente contenidos en $\displaystyle U $ o en $\displaystyle V $ y son por tanto homótopos entre sí. Veámoslo. \\
+Dado el camino $\displaystyle \sigma : \left[0,1\right] \to \mathbb{S}^{n} $ observamos que $\displaystyle \left[0,1\right]  $ es la unión de dos abiertos:
+\[\left[0,1\right] =\sigma^{-1}\left(U\right)\cup\sigma^{-1}\left(V\right) .\]
+Haciendo uso del número de Lebesgue sabemos que podemos determinar un $\displaystyle k\in \N $ tal que $\displaystyle \frac{1}{k} $ sea menor que el número de Lebesgue del recubrimiento anterior de $\displaystyle \left[0,1\right]  $. Por tanto, si $\displaystyle 0 < t_{1} < \cdots < t_{k}=1 $ con $\displaystyle t_{i}=\frac{i}{k} $, se tiene que 
+\[\left[t_{i}, t_{i+1}\right] \subset\sigma^{-1}\left(U\right)\quad \text{o}\quad \left[t_{i}, t_{i+1}\right] \subset\sigma^{-1}\left(V\right) .\]
+Observamos que $\displaystyle p,q\in U \cap V $. Podemos suponer que $\displaystyle \sigma\left(\left[0, t_{1}\right] \right)\subset U $ sin pérdida de generalidad. Si $\displaystyle \sigma\left(\left[t_{1}, t_{2}\right] \right)\subset U $, entonces $\displaystyle \sigma\left(\left[0, t_{2}\right] \right)\subset U $. Iternado tenemos que si todos los $\displaystyle \sigma\left(\left[t_{i-1}, t_{i}\right] \right)\subset U $, entonces $\displaystyle \sigma\left(\left[0,1\right] \right)\subset U $. 
+Supongamos que $\displaystyle \sigma\left(\left[0, t_{i-1}\right] \right)\subset U $ pero $\displaystyle \sigma\left(\left[t_{i-1}, t_{i}\right] \right)\subset V $. Vemos si también $\displaystyle \sigma\left(\left[t_{i}, t_{i+1}\right] \right)\subset V $ o si está contenido en $\displaystyle U $. 
+Si procediendo así se tuvera que $\displaystyle \sigma\left(\left[t_{i-1}, 1\right] \right)\subset V $, reescalando para convertir los intervalos $\displaystyle \left[0, t_{i-1}\right]  $ y $\displaystyle \left[t_{i-1}, 1\right]  $ en $\displaystyle \left[0,1\right]  $, podríamos expresar el cmaino $\displaystyle \sigma  $ como producto de dos caminos: un $\displaystyle \sigma _{1} $ en $\displaystyle U $ y otro $\displaystyle \sigma _{2} $ en $\displaystyle V $. \\
+Si no, sea $\displaystyle t_{j} $ con $\displaystyle j > i $ el primer punto para el que $\displaystyle \sigma\left(\left[t_{j}, t_{j+1}\right] \right)\subset U $. En todo caso $\displaystyle \sigma\left(\left[t_{i-1}, t_{j}\right] \right)\subset V $. 
+Si $\displaystyle j = k $ estamos en el caso anterior. Observamos que $\displaystyle \sigma\left(t_{j}\right)\in U \cap V $. Podemos reescalar $\displaystyle \sigma  $ en este intervalo para tener un camino $\displaystyle \sigma _{j} $. 
+Como $\displaystyle U \cap V $ es homeomorfo a $\displaystyle \R^{n}\backslash \left\{ x_{0}\right\}  $, y por tanto es conexo por caminos, existe un camino $\displaystyle \sigma^{*}_{j} $ en $\displaystyle U\cap V $ que une esos dos puntos. Además, existe una homotopía de caminos en $\displaystyle V $ que deforma $\displaystyle \sigma_{j} $ en $\displaystyle \sigma^{*}_{j} $.
+Hecho esto, continuamos recorriendo el intervalo $\displaystyle \left[0,1\right]  $ para modificar $\displaystyle \sigma  $ en los subintervalos donde su imagen no está contenida en $\displaystyle U $, haciendo como en el caso anterior: sustituyendo ahí $\displaystyle \sigma  $ por un camino contenido en $\displaystyle U \cap V $.
+Tras este proceso habremos sustituido $\displaystyle \sigma  $ por un producto de caminos y cambiado los factores de ese producto que no son caminos en $\displaystyle U $, por medio de una homotopía de caminos en $\displaystyle U \cap V $ por caminos que sí lo están, obteniendo un nuevo camino $\displaystyle \sigma' $ enteramente contendio en $\displaystyle U $ y de modo que $\displaystyle \sigma\cong \sigma' $. 
+Repetimos el mismo proceso para el camino $\displaystyle \tau $. Y lo sustituimos por un camino $\displaystyle \tau' $ contenido en $\displaystyle U $, que es homótopo a $\displaystyle \tau $. Ahora, en $\displaystyle U $ que es simplemente conexo, tenemos $\displaystyle \sigma'\cong\tau' $. La homotopía en $\displaystyle U $ es una homotopía en $\displaystyle \mathbb{S}^{n} $. 
+Así, $\displaystyle \sigma\cong\sigma'\cong\tau'\cong\tau $.
+\end{eg}
+\begin{observation}
+Cuando queremos repetir la construcción anterior en el caso de $\displaystyle \mathbb{S}^{1} $ nos damos cuenta de que $\displaystyle U \cap V $ no es conexo por caminos, puesto que es homeomorfo a la recta usual menos un punto. No es posible proceder así. Como veremos con detalle más adelante, la circunferencia $\displaystyle \mathbb{S}^{1} $ no es simplemente conexa.
+\end{observation}
 

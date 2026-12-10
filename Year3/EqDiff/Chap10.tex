@@ -84,6 +84,75 @@ Supongamos que existe una órbita periódica $\displaystyle \gamma \subset U $. 
 con $\displaystyle v $ el vector normal unitario exterior. Podemos darnos cuenta de que $\displaystyle \partial \gamma^{\Int}=\gamma  $. Claramente hemos obtenido una contradicción.
 \end{proof}
 \begin{observation}
-En la proposición anterior también funciona si tenemos $\displaystyle \Div\left(Bf\right)>0 $ puesto que la demostración la podemos hacer igual.
+	Podemos hacer un par de observaciones:
+	\begin{enumerate}
+	\item En la proposición anterior también funciona si tenemos $\displaystyle \Div\left(Bf\right)>0 $ puesto que la demostración la podemos hacer igual.
+	\item En el teorema anterior podemos sustituir periódica por homoclínica y sigue siendo cierto el resultado.
+	\end{enumerate}
 \end{observation}
+\begin{eg}
+Consideremos el sistema 
+\[
+\begin{cases}
+x' = -y+x^{2}-xy \\
+y' = x + xy
+\end{cases}
+.\]
+Veamos que no hay órbitas periódicas en 
+\[C_{1}= \left\{ \left(x,y\right)\in \R^{2} \; : \; x,y > 0\right\}  .\]
+Tenemos que 
+\[\Div f = \frac{\partial }{\partial x}\left(-y+x^{2}+xy\right)+\frac{\partial }{\partial y}\left(x + xy\right)= 3x - y .\]
+Es sencillo ver que $\displaystyle \Div f $ no tiene signo constante, por lo que el criterio negativo de Bendixon no da información. Consideremos la función
+\[B\left(x,y\right) = \frac{1}{1 + x}\frac{1}{\left(1+y\right)^{3}}\in \mathcal{C}^{1}\left(C_{1}\right).\]
+Se puede calcular que 
+\[\Div\left(Bf\right)=-\frac{x^{2}}{\left(1+x\right)^{2}\left(1+y\right)^{3}} ,\]
+además $\displaystyle \Div\left(Bf\right)<0 $ en $\displaystyle C_{1} $. 
+\end{eg}
+\begin{prop}
+En $\displaystyle \R^{2} $ toda órbita periódica incluye un punto de equilibrio en su región interior.
+\end{prop}
+\begin{eg}
+En el ejemplo anterior los puntos de equilibrio no están en el interior de la región $\displaystyle C_{1} $, por lo que no puede haber órbitas periódicas.
+\end{eg}
+\begin{theorem}[Teorema de Poincaré-Bendixo]
+Sea $\displaystyle \overline{x}\in \Omega  $ tal que $\displaystyle \gamma^{\pm}_{\overline{x}}\subset K\subset \Omega \subset \R^{2} $ con $\displaystyle K $ compacto. Si $\displaystyle \omega_{\pm}\left(\overline{x}\right) $ contiene un número finito de puntos de equilibrio, entonces se da una de las siguientes opciones:
+\begin{itemize}
+\item $\displaystyle \omega_{\pm}\left(\overline{x}\right) $ es un punto de equilibrio.
+\item $\displaystyle \omega_{\pm}\left(\overline{x}\right) $ es una órbita periódica. 
+\item $\displaystyle \omega_{\pm}\left(\overline{x}\right) $ consiste en un conjunto de puntos de equilibrio unidos con órbitas homoclínicas y heteroclínicas. 
+\end{itemize}
+\end{theorem}
+\begin{colorary}
+Sea $\displaystyle K\subset \Omega \subset \R^{2} $ compacto positivamente invariante tal que no incluye puntos de equilibrio. Entonces, existe al menos una órbita periódica $\displaystyle \gamma\subset K $.
+\end{colorary}
+\begin{proof}
+Tomamos $\displaystyle \overline{x}\in K $. Como $\displaystyle K $ es positivamente invariante $\displaystyle \gamma^{+}_{\overline{x}}\subset K $. Además, $\displaystyle \omega_{+}\left(\overline{x}\right)\subset\overline{\gamma ^{+}_{\overline{x}}}\subset K $, es no vacío y como $\displaystyle K $ no tiene puntos de equilibrio $\displaystyle \omega_{+}\left(\overline{x}\right) $ tampoco tiene puntos de equilibrio. 
+Por el teorema anterior tenemos que $\displaystyle \omega_{+}\left(\overline{x}\right) $ es una órbita periódica, por lo que $\displaystyle \gamma = \omega_{+}\left(\overline{x}\right)\subset K $ es una órbita periódica.
+\end{proof}
+\begin{observation}
+Para aplicar el corolario necesitamos que $\displaystyle K $ no sea simplemente conexo. Por tanto, los compactos que vamos a tratar a menudo van a tener forma de anillo para que no contenga al punto de equilibrio.
+\end{observation}
+\begin{eg}
+Consideremos el sistema 
+\[
+\begin{cases}
+x' = y\\
+y' = -x + \left(1-x^{2}-2y^{2}\right)y
+\end{cases}
+.\]
+Es sencillo ver que la región $\displaystyle K = \left\{ \frac{\sqrt{2}}{2} \leq x^{2}+y^{2} \leq 1\right\}  $ es positivamente invariante. Esto se veía tomando $\displaystyle V\left(x,y\right)=x^{2}+y^{2} $ y viendo que $\displaystyle \nabla V \cdot f \geq 0 $ en $\displaystyle \left\{ V \leq \frac{\sqrt{2}}{2}\right\}  $ y $\displaystyle \nabla V \cdot f $ en $\displaystyle \left\{ V \geq 1\right\}  $. 
+El único punto de equilibrio es el origen $\displaystyle \left(0,0\right) $. Además, $\displaystyle \left(0,0\right)\not\in K $. Por el corolario anterior tenemos que existe una órbita periódica en $\displaystyle K $.
+\end{eg}
+\begin{eg}[Problema 41]
+	Consideremos el sistema
+	\[
+	\begin{cases}
+	x' = -x +\left(2-x\right)y \\
+	y' = -y + \left(2-y\right)x
+	\end{cases}
+	.\]
+	Tenemos que 
+	\[\Div f = 2-x-y < 0, \; \forall\left(x,y\right)\in \left[0,2\right]^{2} .\]
+	No hay órbitas periódicas ni homoclínicas. 
+\end{eg}
 

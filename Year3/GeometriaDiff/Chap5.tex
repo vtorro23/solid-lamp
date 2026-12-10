@@ -1,0 +1,34 @@
+\chapter{Geometría global}
+% 9/12/26
+\section{Teorema de Gauss-Bonnet local}
+\begin{definition}[Dominio]
+Sea $\displaystyle U\subset \R^{2} $ abierto conexo. Se llama \textbf{dominio} a $\displaystyle D\subset U $ compacto tal que $\displaystyle D = \overline{\Int\left(D\right)} $ y $\displaystyle \partial D $ es la traza de una curva $\displaystyle \mathcal{C}^{\infty} $ a trozos, ($\displaystyle \Int\left(D\right) $ es simplemente conexo). 
+\end{definition}
+% poner foto
+% la definición incluye también esta notación para definir bien cómo debe ser \alpha
+\begin{notation}
+	Cuando decimos que $\displaystyle \alpha  $ es $\displaystyle \mathcal{C}^{\infty} $ a trozos queremos decir que $\displaystyle \alpha : \left[a,b\right] \to \partial D $ cumple $\displaystyle \traz\left(\alpha \right)=\partial D $, $\displaystyle \alpha  $ biyectiva excepto $\displaystyle \alpha\left(a\right)=\alpha\left(b\right) $. Además, 
+	\[\alpha|_{\left[t_{i-1}, t_{i}\right] }\to \ell_{i} = \alpha\left(\left[t_{i-1}, t_{i}\right] \right)\subset \partial D ,\]
+	es $\displaystyle \mathcal{C}^{\infty } $. 
+Las derivadas en los extremos se definen como las derivadas laterales (como hacia la derecha y hacia la izquierda). \\
+$\displaystyle P_{i}=\alpha\left(t_{i}\right) $ se llama \textbf{punto esquina} y los $\displaystyle \ell_{i} $ se llaman \textbf{lados}.
+% mirar foto
+% \alpha es una curva cerrada y simple (en teoría la definición que se ha dado de \alpha es equivalente a que sea una curva cerrada simple)
+\end{notation}
+% mirar fotos
+\begin{lema}
+En general $\displaystyle \theta\left(t_{n}^{-}\right)=\theta\left(t_{0}^{+}\right) +2\pi -\theta_{0}$, así, 
+\[\theta_{0}=\theta\left(t ^{+}_{0}\right)-\theta\left(t ^{-}_{n}\right)+2\pi  .\]
+\end{lema}
+\begin{proof}
+No la va a hacer.
+\end{proof}
+\begin{theorem}[Teorema de Gauss-Bonnet local]
+Sea $\displaystyle \textbf{x} : U \to S $ parametrización regular e inyectiva. Sea $\displaystyle D\subset U $ dominio y $\displaystyle R = \textbf{x} \left(D\right) $. Entonces, 
+\[\int \int _{R}K +\int _{\partial R}\kappa_{g} +\sum^{n}_{i = 1}\theta_{i} = 2\pi  .\]
+\end{theorem}
+\begin{proof}
+Voy a suponer que tengo coordenadas ortogonales. Por el teorema de Green:
+% copiar de la foto
+\end{proof}
+% en la demostración del teorema hay algunas cosas con signo incorrecto

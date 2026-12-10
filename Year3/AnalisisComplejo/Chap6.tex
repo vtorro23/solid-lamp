@@ -66,4 +66,93 @@ Al ser $\displaystyle f $ no constante, $\displaystyle z_{0} $ y $\displaystyle 
 \[0 = f_{n}\left(z_{n}\right)-w_{0}=f_{n}\left(\xi_{n}\right)-w_{0} ,\]
 puesto que $\displaystyle g_{n}:=f_{n}-w_{0} $ cumple las hipótesis del teorema de Hurwitz. En otras palabras, $\displaystyle f_{n}\left(z_{n}\right)=f_{n}\left(\xi_{n}\right) $. Como las $\displaystyle f_{n} $ sí son inyectivas, tendremos que $\displaystyle z_{n}=\xi_{n} $, $\displaystyle \forall n \geq n_{0} $. Así, tomando límites tendremos que $\displaystyle z_{0}=\xi_{0} $. 
 \end{proof}
+\begin{theorem}
+Sea $\displaystyle U\subset \C $ abierto y $\displaystyle f \in \mathcal{H}\left(U\right) $ e inyectiva. Entonces $\displaystyle f'\left(z\right)\neq 0 $ para todo $\displaystyle z \in U $. En particular $\displaystyle f : U \to f\left(U\right) $ es una aplicación conforme.
+\end{theorem}
+\begin{proof}
+Supongamos que $\displaystyle f'\left(z_{0}\right)=0 $ para algún $\displaystyle z_{0}\in U $ y pongamos $\displaystyle w_{0}=f\left(z_{0}\right) $. Entonces, para $\displaystyle r _{0} > 0 $ con $\displaystyle \overline{D}\left(z_{0}, r_{0}\right)\subset U $ podemos escribir
+\[f\left(z\right)=w_{0}+\sum^{\infty}_{n = k}a_{n}\left(z-z_{0}\right)^{n}, \; z \in D\left(z_{0}, r_{0}\right) ,\]
+con $\displaystyle k \geq 2 $ y $\displaystyle a_{k}\neq 0 $. En particular, $\displaystyle f\left(z\right)-w_{0} $ tiene un cero de orden $\displaystyle k $ en $\displaystyle z_{0} $ y $\displaystyle f' $ tiene un cero de orden $\displaystyle k-1 $ en $\displaystyle z_{0} $. Puesto que $\displaystyle f\left(z\right)-w_{0} $ y $\displaystyle f'\left(z\right) $ no son idénticamente nulas, por el teorema de la identidad sabemos que sus ceros en $\displaystyle D\left(z_{0}, r_{0}\right) $ son aislados. Así, podemos encontrar $\displaystyle \rho \in \left(0, r_{0}\right) $ tal que 
+\[f'\left(z\right)\neq 0 \neq f\left(z\right)-w_{0}, \; \forall z \in \overline{D}\left(z_{0}, \rho \right)\backslash \left\{ z_{0}\right\}  .\]
+Pongamos entonces
+\[\delta := \min_{z \in \partial D\left(z_{0}, \rho\right)} \left|f\left(z\right)-w_{0}\right| > 0,\]
+y para cada $\displaystyle w \in D\left(z_{0}, \delta \right)\backslash \left\{ w_{0}\right\}  $ consideremos la función
+\[g\left(z\right):=f\left(z\right)-w = \left(f\left(z\right)-w_{0}\right)+\left(w_{0}-w\right):=\varphi\left(z\right)+\psi\left(z\right) .\]
+Las funciones $\displaystyle \varphi $ y $\displaystyle \psi $ así definidas son holomorfas en un entorno abierto de $\displaystyle \overline{D}\left(z_{0}, \rho\right) $ y cumplen 
+\[ \left|\psi\left(z\right)\right| < \left|\varphi\left(z\right)\right|, \; \forall z \in \partial D\left(z_{0}, \rho\right) .\]
+Entonces, por el teorema de Rouché las funciones $\displaystyle \varphi $ y $\displaystyle g $ tienen el mismo número de ceros en $\displaystyle D\left(z_{0}, \rho\right) $, a saber, $\displaystyle k $ ceros puesto que $\displaystyle \varphi $ tiene un cero de orden $\displaystyle k $ en $\displaystyle z_{0} $ y ningún otro en el disco $\displaystyle D\left(z_{0}, \rho\right) $. 
+Es decir, la ecuación $\displaystyle f\left(z\right)=w $ tiene exactamente $\displaystyle k $ soluciones para $\displaystyle z $ dentro del disco $\displaystyle D\left(z_{0}, \rho\right) $. Además, estas soluciones son distintas ya que los ceros de orden mayor que uno de $\displaystyle g $ en $\displaystyle D\left(z_{0}, \rho\right) $ son ceros de su derivada, que es igual a $\displaystyle f' $, y $\displaystyle f' $ no tiene ceros en $\displaystyle D\left(z_{0}, \rho\right)\backslash \left\{ z_{0}\right\}  $, y $\displaystyle g\left(z_{0}\right)=w_{0}-w\neq 0 $. Por tanto, como $\displaystyle k \geq 2 $, existe $\displaystyle z_{1}, z_{2}\in D\left(z_{0}, \rho\right) $ distintos tales que 
+\[f\left(z_{1}\right)=w=f\left(z_{2}\right) ,\]
+que contradice que $\displaystyle f $ sea inyectiva. 
+\end{proof}
+\section{Teorema de la aplicación de Riemann}
+\begin{lema}[Lema de Schwarz]
+	Sea $\displaystyle f : \mathbb{D} \to \mathbb{D} $ holomorfa y tal que $\displaystyle f\left(0\right)=0 $. Entonces:
+	\begin{enumerate}
+	\item $\displaystyle \left|f\left(z\right)\right|\leq \left|z\right| $, $\displaystyle \forall z \in \mathbb{D} $. 
+	\item Si para algún $\displaystyle z_{0}\in \mathbb{D}\backslash \left\{ 0\right\}  $ es $\displaystyle \left|f\left(z_{0}\right)\right|= \left|z_{0}\right| $, entonces $\displaystyle f $ es una rotación. Es decir, existe $\displaystyle \theta \in \left[0, 2\pi \right]  $ tal que $\displaystyle f\left(z\right)=e^{i\theta }z $.
+	\item $\displaystyle \left|f'\left(0\right)\right|\leq 1 $.
+	\item Si $\displaystyle \left|f'\left(0\right)\right|=1 $ entonces $\displaystyle f $ es una rotación.
+	\end{enumerate}
+\end{lema}
+\begin{proof}
+Dado que $\displaystyle f\left(0\right)=0 $ podemos escribir $\displaystyle f\left(z\right)=\sum^{\infty}_{n = 1}a_{n}z^{n} $ y es claro que la función
+\[\varphi : \mathbb{D} \to \C : z \to 
+\begin{cases}
+\frac{f\left(z\right)}{z}, \; \text{si} \; z \neq 0 \\
+f'\left(0\right), \; \text{si} \; z = 0
+\end{cases}
+\]
+es holomorfa. Si $\displaystyle \left|z\right|=r < 1 $ entonces se tiene $\displaystyle \left|\varphi\left(z\right)\right|\leq\frac{1}{r} $ y se deduce del teorema del módulo máximo que $\displaystyle \left|\varphi\left(z\right)\right|\leq \frac{1}{r} $ para todo $\displaystyle z \in D\left(0,r\right) $. Haciendo $\displaystyle r \to 1^{-} $ obtenemos \textbf{(1)} y \textbf{(3)}. \\
+En la situación de \textbf{(2)} y también en la de \textbf{(4)}, se tiene que $\displaystyle \left|\varphi\right| $ alcanza su máximo en un punto interior de $\displaystyle \mathbb{D} $. Por el teorema del módulo máximo esto implica que $\displaystyle \varphi $ es constante, digamos $\displaystyle \varphi = c $ con $\displaystyle \left|c\right|=1 $. Por tanto, $\displaystyle f\left(z\right)=cz $ es una rotación.
+\end{proof}
+\begin{definition}
+Sea $\displaystyle \mathcal{F} $ una familia de funciones holomorfas de un abierto $\displaystyle \Omega \subset \C $ en $\displaystyle \C $. 
+\begin{enumerate}
+	\item Diremos que $\displaystyle \mathcal{F} $ es \textbf{normal} si toda sucesión $\displaystyle \left\{ f_{n}\right\} _{n\in\N}\subset\mathcal{F} $ tiene una subsucesión que converge a una función $\displaystyle f : \Omega \to \C $, uniformemente en cada subconjunto compacto de $\displaystyle \Omega   $. 
+	\item Diremos que $\displaystyle \mathcal{F} $ está \textbf{uniformemente acotada en los compactos de $\displaystyle \Omega  $} si para cada $\displaystyle K\subset \Omega  $ compacto existe $\displaystyle M_{K} > 0 $ tal que $\displaystyle \left|f\left(z\right)\right|\leq M_{K} $ para todo $\displaystyle z \in K $ y toda $\displaystyle f \in \mathcal{F} $.
+	\item Diremos que $\displaystyle \mathcal{F} $ es \textbf{equicontinua} en un conjunto $\displaystyle A\subset \Omega  $ si para todo $\displaystyle \epsilon > 0 $ existe $\displaystyle \delta > 0 $ tal que si $\displaystyle z,w\in A $ y $\displaystyle \left|z-w\right|\leq \delta  $ entonces $\displaystyle \left|f\left(z\right)-f\left(w\right)\right|\leq \epsilon  $ para toda $\displaystyle f\in \mathcal{F} $. 
+\end{enumerate}
+\end{definition}
+
+\begin{theorem}[Teorema de Montel]
+Sea $\displaystyle \mathcal{F} $ una familia en $\displaystyle \mathcal{H}\left(\Omega \right) $ con $\displaystyle \Omega\subset \C $ abierto. Supongamos que $\displaystyle \mathcal{F} $ está acotada uniformemente en compactos de $\displaystyle \Omega  $. Entonces:
+\begin{enumerate}
+\item $\displaystyle \mathcal{F} $ es equicontinua en cada $\displaystyle K\subset \Omega  $ compacto.
+\item $\displaystyle \mathcal{F} $ es normal.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Demostramos cada parte. 
+\begin{enumerate}
+\item Sea $\displaystyle K\subset \Omega  $ compacto y sea 
+	\[0 < r < \min \left\{ \frac{1}{3}d\left(K, \partial \Omega \right), 1\right\}  .\]
+	Tomamos $\displaystyle z,w \in K $ con $\displaystyle \left|z-w\right|\leq r $. Por la fórmula integral de Cauchy vimos que 
+	\[
+	\begin{split}
+		\left|f\left(z\right)-f\left(w\right)\right|= & \left|\frac{1}{2\pi i}\int _{\partial D\left(w, 2r\right)}f\left(\xi\right)\left(\frac{1}{\xi-z}-\frac{1}{\xi-w}\right) \; d\xi\right|\\
+		= & \frac{1}{2\pi i} \left|z-w\right| \left|\int _{\partial D\left(w, 2r\right)}\frac{f\left(\xi\right)}{\left(\xi-z\right)\left(\xi-w\right)} \; d\xi\right|
+		\\
+		\leq & \frac{1}{2\pi }\frac{1}{2r}\frac{2\pi 2r}{r}\sup_{\xi \in K + \overline{D}\left(0, 2r\right), \; f \in \mathcal{F}} \left|z-w\right|.
+	\end{split}
+	\]
+A lo largo de esta demostración hemos usado las siguientes cotas:
+\[ \left|\xi-w\right|=2r, \quad \left|\xi-z\right|\geq \left|\xi-w\right|- \left|w-z\right|\geq 2r-r = r.\]
+Así, nos queda que 
+\[ \left|f\left(z\right)-f\left(w\right)\right|\leq \frac{M}{r} \left|z-w\right| ,\]
+que es localmente Lipschitz independientemente de $\displaystyle f \in \mathcal{F} $. 
+\item Se hace por diagonalización. Sea $\displaystyle \left\{ f_{n}\right\} _{n\in\N}\subset \mathcal{F} $ y $\displaystyle K\subset \Omega  $ compacto. 
+	Sea $\displaystyle \left\{ z_{j}\right\} _{j \in \N} $ una sucesión en $\displaystyle K $ que sea densa. Fijemos ahora $\displaystyle z_{1}\in K $ de la sucesión. Primero, $\displaystyle \left\{ f_{n}\left(z_{1}\; : \; n \in \N\right)\right\} \subset \C $ es un conjunto acotado. Así, existe $\displaystyle \left\{ f_{1,n}\right\} _{n\in\N} $ tal que $\displaystyle \left\{ f_{1,n}\left(z_{1}\right)\right\} _{n\in\N} $ es convergente en $\displaystyle \C $. 
+\end{enumerate}
+
+\end{proof}
+\subsection{Último ingrediente: ramas del logaritmo}
+\begin{theorem}
+Sea $\displaystyle \Omega \subset \C $ abierto simplemente conexo con $\displaystyle 1 \in \Omega  $ y $\displaystyle 0 \not\in \Omega  $. Entonces existe una única $\displaystyle F : \Omega \to \C $ tal que:
+\begin{enumerate}
+\item $\displaystyle F \in \mathcal{H}\left(\Omega \right) $ con $\displaystyle F'\left(z\right)=\frac{1}{z} $, $\displaystyle \forall z \in \Omega  $.
+\item $\displaystyle e^{F\left(z\right)}=z $, $\displaystyle \forall z \in \Omega  $. 
+\item $\displaystyle F\left(r\right)=\log r $, $\displaystyle \forall r \in \R $ cerca de 1.
+\end{enumerate}
+\end{theorem}
 
