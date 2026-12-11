@@ -19,29 +19,43 @@ con $\displaystyle P $ y $\displaystyle Q $ polinomios. También lo es la funci�
 \begin{eg}
 No son ejemplos funciones como $\displaystyle e^{\frac{1}{z}} $ o $\displaystyle \sin\left(\frac{1}{z}\right) $ puesto que presentan singularidades esenciales en $\displaystyle z = 0 $ y no polos.
 \end{eg}
-\begin{observation}
-Dado $\displaystyle \Omega\subset \C $ abierto conexo, el conjunto de funciones meromorfas en $\displaystyle \Omega  $, $\displaystyle \mathcal{M}\left(\Omega \right) $ es un cuerpo con las operaciones punto a punto. También es un dominio de integridad.
-\end{observation}
-Si $\displaystyle f $ es tal que sus singularidades tienen puntos de acumulación, dichos puntos de acumulación están en $\displaystyle \partial \Omega  $. 
-\begin{definition}
-En $\displaystyle \hat{\C} $ el punto $\displaystyle \infty  $ puede ser una singularidad aislada si existe $\displaystyle R > 0 $ tal que $\displaystyle \C \backslash \overline{D}\left(0,R\right) $ no contiene ninguna singularidad de $\displaystyle f $. 
+\begin{observation} Podemos hacer un par de observaciones:
+	\begin{enumerate}
+	\item Dado $\displaystyle \Omega\subset \C $ abierto conexo, el conjunto de funciones meromorfas en $\displaystyle \Omega  $, $\displaystyle \mathcal{M}\left(\Omega \right) $ es un cuerpo con las operaciones punto a punto. También es un dominio de integridad.
+	\item Si $\displaystyle f $ es tal que sus singularidades tienen puntos de acumulación, dichos puntos de acumulación están en $\displaystyle \partial \Omega  $.
+	\end{enumerate}
+\end{observation} 
+\begin{definition}[Singularidad aislada en $\displaystyle \infty $] Damos dos definiciones equivalentes:
+	\begin{itemize}
+	\item En $\displaystyle \hat{\C} $ el punto $\displaystyle \infty  $ puede ser una singularidad aislada si existe $\displaystyle R > 0 $ tal que $\displaystyle f $ es holomorfa en $\displaystyle \C \backslash \overline{D}\left(0,R\right) $. 
+	\item Decimos que $\displaystyle f $ tiene una singularidad aislada en $\displaystyle \infty $ si $\displaystyle g\left(z\right)=f\left(\frac{1}{z}\right) $ tiene una singularidad aislada en $\displaystyle z = 0 $.
+	\end{itemize}
 \end{definition}
-Para clasificar la singularidad en $\displaystyle \infty_{\C} $ la clasificamos según la singularidad de $\displaystyle f\left(\frac{1}{z}\right) $ en $\displaystyle z = 0 $.
-\begin{observation}
-La serie de Laurent en $\displaystyle \infty $ 'va al revés'. Esto es, dado
-\[f\left(z\right)=\sum^{\infty}_{-\infty}a_{n}z^{n}, \]
+\begin{notation}[Clasificación de singularidades en $\displaystyle \infty $]
+	Si $\displaystyle f $ tiene una singularidad aislada en $\displaystyle \infty  $, diremos que:
+	\begin{enumerate}
+	\item $\displaystyle f $ tiene un polo de orden $\displaystyle N $ en $\displaystyle \infty  $ si $\displaystyle g\left(z\right)=f\left(\frac{1}{z}\right) $ tiene un polo de orden $\displaystyle N $ en $\displaystyle 0 $.
+	\item $\displaystyle f $ tiene una singularidad evitable en $\displaystyle \infty  $ si $\displaystyle g\left(z\right)=f\left(\frac{1}{z}\right) $ tiene una singularidad evitable en $\displaystyle 0 $.
+	\item $\displaystyle f $ tiene una singularidad esencial en $\displaystyle \infty $ si $\displaystyle g\left(z\right)=f\left(\frac{1}{z}\right) $ tiene una singularidad esencial en $\displaystyle 0 $.
+	\end{enumerate}
+\end{notation}
+
+\begin{observation}[Serie de Laurent en $\displaystyle \infty $]
+Si consideramos el desarrollo en serie de Laurent fuera de un disco suficientemente grande:
+\[f\left(z\right)=\sum^{\infty}_{-\infty}a_{n}z^{n}, \; \left|z \right|> \sigma ,\]
+tenemos que:
 \begin{enumerate}
 \item Si $\displaystyle \exists N \in \N $ tal que $\displaystyle a_{N}\neq 0 $ y $\displaystyle a_{k}=0 $, $\displaystyle \forall k > N $, $\displaystyle \infty $ es un polo de orden $\displaystyle N $. 
 \item Si $\displaystyle a_{k}= 0 $, $\displaystyle \forall k \in \N $, $\displaystyle \infty  $ es una singularidad evitable.
 \item Si existen infinitos $\displaystyle a_{n}\neq 0 $ con $\displaystyle n \in \N $, entonces $\displaystyle \infty $ es una singularidad esencial. 
 \end{enumerate}
 \end{observation}
-\begin{notation}
-Si $\displaystyle f $ tiene un polo de orden $\displaystyle N \in \N $ en $\displaystyle \infty $ es
-\[P_{\infty}\left(z\right)=\sum^{N}_{k=0}b_{k}z^{k} ,\]
-la \textbf{parte principal} de $\displaystyle f $ en $\displaystyle \infty  $. 
+\begin{notation}[Parte principal de $\displaystyle f $ en $\displaystyle \infty $]
+Si $\displaystyle f $ tiene un polo de orden $\displaystyle N \in \N $ en $\displaystyle \infty $ decimos que
+\[P_{\infty}\left(z\right)=\sum^{N}_{k=0}a_{k}z^{k} ,\]
+es la \textbf{parte principal} de $\displaystyle f $ en $\displaystyle \infty  $. En particular, $\displaystyle f-P_{\infty } $ es holomorfa en un entorno de $\displaystyle \infty  $ en $\displaystyle \hat{\C} $ y se anula en $\displaystyle \infty  $.
 \end{notation}
-\begin{definition}
+\begin{definition}[Función meromorfa en $\displaystyle \hat{\C} $]
 Decimos que $\displaystyle f $ es meromorfa en $\displaystyle \Omega\subset \hat{\C} $ si $\displaystyle f $ es holomorfa en $\displaystyle \Omega  $ excepto un conjunto aislado de singularidades que serán polos.
 \end{definition}
 \begin{observation}
@@ -53,10 +67,10 @@ Las funciones racionales $\displaystyle \frac{P\left(z\right)}{Q\left(z\right)} 
 La segunda parte de la función es holomorfa cerca de 0 y no se anula en 0. Puede ser potencia del polo o singularidad evitable dependiendo de si $\displaystyle n \geq m $ o $\displaystyle n < m $. 
 \end{eg}
 \begin{theorem}
-sea $\displaystyle f \in \mathcal{M}\left(\hat{\C}\right) $. Entonces, $\displaystyle f $ es una función racional.
+Si $\displaystyle f \in \mathcal{M}\left(\hat{\C}\right) $, entonces $\displaystyle f $ es una función racional.
 \end{theorem}
 \begin{proof}
-Ya vimos anteriormente que si $\displaystyle f\in \mathcal{M}\left(\hat{\C}\right) $ tiene un número finito de polos. Sean $\displaystyle z_{1}, \ldots, z_{m} $ los polos en $\displaystyle \C $ de $\displaystyle f $. Definimos la función
+En una observación anterior vimos que si $\displaystyle f\in \mathcal{M}\left(\hat{\C}\right) $, entonces tiene un número finito de polos. Definimos la función
 \[P_{\infty}\left(z\right)=
 \begin{cases}
 f\left(\infty\right), \; \text{si} \; f \; \text{holomorfa en }\infty \\
@@ -65,17 +79,17 @@ f\left(\infty\right), \; \text{si} \; f \; \text{holomorfa en }\infty \\
 .\]
 Habiendo definido así $\displaystyle P_{\infty}\left(z\right) $, tenemos que 
 \[\lim_{ \left|z\right| \to \infty }f\left(z\right)-P_{\infty}\left(z\right)=0 .\]
-Similarmente, si ponemos
-\[P_{k}\left(z\right)=\frac{a_{k,1}}{z-z_{k}} + \frac{a_{k,2}}{\left(z-z_{k}\right)^{2}} + \cdots + \frac{a_{k,N}}{\left(z-z_{k}\right)^{N}}, \; \forall k \in \left\{ 1, \ldots, m\right\}  ,\]
-para las partes principales de $\displaystyle f $ alrededor de los polos $\displaystyle z_{1}, \ldots, z_{m} $. Las funciones $\displaystyle P_{k}\in \mathcal{H}\left(\hat{\C}\backslash \overline{D}\left(0,R\right)\right) $ para algún $\displaystyle R > 0 $ lo suficientemente grande. Además, $\displaystyle P_{k}\left(\infty \right)=0 $, $\displaystyle \forall k \in \left\{ 1, \ldots, m\right\}  $. Consideremos ahora 
+Por otro lado, sean $\displaystyle z_{1}, \ldots, z_{m} $ los polos de $\displaystyle f $ en $\displaystyle \C $ y $\displaystyle P_{k} $ la parte principal de $\displaystyle f $ en $\displaystyle z_{k} $ para cada $\displaystyle k\in \left\{ 1, \ldots, m\right\}  $. Cada función $\displaystyle P_{k} $ es de la forma
+\[P_{k}\left(z\right)=\frac{a_{k,1}}{z-z_{k}} + \frac{a_{k,2}}{\left(z-z_{k}\right)^{2}} + \cdots + \frac{a_{k,N}}{\left(z-z_{k}\right)^{N}}, \; \forall k \in \left\{ 1, \ldots, m\right\}  .\]
+Las funciones $\displaystyle P_{k}\in \mathcal{H}\left(\hat{\C}\backslash \overline{D}\left(0,R\right)\right) $ para algún $\displaystyle R > 0 $ lo suficientemente grande. Por tanto, son holomorfas en $\displaystyle \infty $ con $\displaystyle P_{k}\left(\infty\right)=0 $. Además, $\displaystyle f-P_{k} $ es holomorfa en $\displaystyle z_{k} $ por definición de parte principal. Consideremos ahora 
 \[g\left(z\right):=f\left(z\right)-P_{\infty}\left(z\right)-\sum^{m}_{j = 1}P_{j}\left(z\right) .\]
 Por construcción tenemos que $\displaystyle g \in \mathcal{H}\left(\C\right) $ y además $\displaystyle \lim_{ \left|z\right| \to \infty}g\left(z\right)=0 $. Por tanto, es sencillo ver que $\displaystyle g $ está acotada en $\displaystyle \C $. 
-Por Liouville tenemos que $\displaystyle g $ es constante. Como $\displaystyle \lim_{ \left|z\right| \to \infty }g\left(z\right)=0 $ debe ser que $\displaystyle g \equiv 0 $. Por tanto, 
+Por Liouville tenemos que $\displaystyle g $ es constante y como $\displaystyle \lim_{ \left|z\right| \to \infty }g\left(z\right)=0 $, debe ser que $\displaystyle g \equiv 0 $. Por tanto, 
 \[f\left(z\right)=P_{\infty}\left(z\right)+\sum^{\infty}_{j = 1}P_{j}\left(z\right) ,\]
 es racional.
 \end{proof}
-\section{Teorema de los resíduos y consecuencias}
-\begin{definition}[Resíduo de una función en un punto]
+\section{Teorema de los residuos y consecuencias}
+\begin{definition}[Residuo de una función en un punto]
 Sea $\displaystyle z_{0} $ una singularidad aislada de $\displaystyle f $ y póngase que 
 \[f\left(z\right)=\sum^{\infty}_{-\infty}a_{n}\left(z-z_{0}\right)^{n}, \; 0 < \left|z-z_{0}\right|<\sigma  ,\]
 para un $\displaystyle \sigma > 0 $. Llamamos \textbf{resíduo de $\displaystyle f $ en $\displaystyle z_{0} $}, denotado por $\displaystyle Res\left(f, z_{0}\right) $, al coeficiente $\displaystyle a_{-1} $. Es decir, 
@@ -85,16 +99,23 @@ para un $\displaystyle \sigma > 0 $. Llamamos \textbf{resíduo de $\displaystyle
 Consideremos los siguientes ejemplos:
 \begin{enumerate}
 \item $\displaystyle Res\left(\frac{1}{z}, 0\right)=1 $. 
-\item $\displaystyle Res\left(\frac{1}{z^{n}}, 0\right) $ es $\displaystyle 1 $ si $\displaystyle n = - 1 $ y $\displaystyle 0  $ si $\displaystyle n \in \Z \backslash \left\{ -1\right\}  $. 
+\item Es sencillo comprobar que
+	\[Res\left(\frac{1}{z^{n}}, 0\right)=
+	\begin{cases}
+		1, \; \text{si}\; n = 1 \\
+		0, \; \text{si} \; n \in \Z\backslash \left\{ -1\right\}.
+	\end{cases}
+	.\] 
 \item $\displaystyle Res\left(e^{\frac{1}{z}}, 0\right)=1 $. 
 \item $\displaystyle Res\left(\frac{1}{1+z^{2}}, i\right)= -\frac{i}{2}$.
 \end{enumerate}
 \end{eg}
-\begin{theorem}[Teorema de los resíduos]
+\begin{theorem}[Teorema de los residuos]
 	Sean $\displaystyle \Omega, U_{1}, \ldots, U_{m} $ abiertos simplemente conexos acotados con $\displaystyle \partial \Omega, \partial U_{1}, \ldots, \partial U_{m} $ curvas cerradas simples de clase $\displaystyle \mathcal{C}^{1} $ a trozos con $\displaystyle \overline{U}_{j}\subset \Omega  $, $\displaystyle \forall j \in \left\{ 1, \ldots, m\right\}  $ y $\displaystyle \overline{U}_{j}\cap \overline{U}_{k}= \emptyset $ si $\displaystyle j \neq k $. 
 	Sea $\displaystyle D = \Omega \backslash \bigcup_{j = 1}^{m}\overline{U}_{j} $ y $\displaystyle f \in \mathcal{H}\left(\overline{D}\right) $ excepto por singularidades aisladas $\displaystyle z_{1}, \ldots, z_{n}\in D $. 
 	Entonces, 
-	\[\int _{D} f = \int _{\partial \Omega }f -\sum^{m}_{j = 1}\int _{\partial U_{j}}f =2\pi i\sum^{n}_{k = 1}Res\left(f, z_{k}\right) .\]
+	\[\int _{\partial D} f = \int _{\partial \Omega }f -\sum^{m}_{j = 1}\int _{\partial U_{j}}f =2\pi i\sum^{n}_{k = 1}Res\left(f, z_{k}\right) ,\]
+	con $\displaystyle \partial \Omega  $ y $\displaystyle \partial U_{j} $ orientados positivamente.
 \end{theorem}
 \begin{proof}
 	Sea $\displaystyle \epsilon > 0 $ de modo que $\displaystyle \overline{D}\left(z_{j}, \epsilon \right)\subset D $, $\displaystyle \forall j \in \left\{ 1, \ldots, n\right\}  $ y sea
@@ -104,14 +125,13 @@ Consideremos los siguientes ejemplos:
 	De donde se sigue que
 	\[\int _{\partial \Omega }f -\sum^{m}_{j = 1}\int _{\partial U_{j}}f =\sum^{n}_{k = 1}\int _{\partial D\left(z_{k}, \epsilon \right)}f =2\pi i\sum^{n}_{k = 1}Res\left(f, z_{k}\right) .\]
 \end{proof}
-\subsection*{Reglas útiles para cálculo de resíduos}
-\begin{prop}
+\begin{prop} Algunas reglas útiles para el cálculo de residuos:
 \begin{enumerate}
 \item Si $\displaystyle f $ tiene un polo simple en $\displaystyle z_{0} $, 
 	\[Res\left(f, z_{0}\right)=\lim_{z \to z_{0}}\left(z-z_{0}\right)f\left(z\right) .\]
-\item Si $\displaystyle f $ tiene un polo doble
+\item Si $\displaystyle f $ tiene un polo doble en $\displaystyle z_{0} $,
 	\[Res\left(f, z_{0}\right)=\lim_{z \to z_{0}}\frac{d}{dz}\left(\left(z-z_{0}\right)^{2}f\left(z\right)\right) .\]
-\item Si $\displaystyle f $ y $\displaystyle g $ son holomorfas en $\displaystyle z_{0} $ con $\displaystyle g $ tiene un cero de orden $\displaystyle 1 $, entonces
+\item Si $\displaystyle f $ y $\displaystyle g $ son holomorfas en $\displaystyle z_{0} $ y $\displaystyle g $ tiene un cero de orden $\displaystyle 1 $, entonces
 	\[Res\left(\frac{f}{g}, z_{0}\right)=\frac{f\left(z_{0}\right)}{g'\left(z_{0}\right)} .\]
 \end{enumerate}
 \end{prop}

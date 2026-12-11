@@ -32,3 +32,78 @@ Voy a suponer que tengo coordenadas ortogonales. Por el teorema de Green:
 % copiar de la foto
 \end{proof}
 % en la demostración del teorema hay algunas cosas con signo incorrecto
+
+% 10/12/26
+\begin{observation}
+\begin{enumerate}
+\item Los elementos que aparecen son cantidades intrínsecas.
+\item $\displaystyle K $ es una contribución de dimensión 2. La curvatura geodésica es una contribución de dimensión 1. 
+	% mirar lo que pone en la foto porque no entiendo muy bien lo que quiere decir
+\item Sale $\displaystyle \pi  $. 
+\end{enumerate}
+\end{observation}
+\begin{colorary}
+Sea $\displaystyle T\subset S $ un triángulo pequeño geodésico (es decir, los lados son geodésicas). Entonces 
+\[\alpha + \beta + \gamma = \pi + \int \int _{T}K  .\]
+% mirar foto para saber donde están los ángulos
+\end{colorary}
+\begin{proof}
+Por el teorema de Gauss-Bonnet local tenemos que 
+\[\int \int _{T}K +\int _{\partial T}\kappa_{g} +\sum^{3}_{i = 1}\theta_{i} = 2\pi  .\]
+Como son geodésicas $\displaystyle \kappa_{g}\equiv 0 $ y $\displaystyle \theta_{1}=\pi -\alpha  $, $\displaystyle \theta_{2} = \pi -\beta  $ y $\displaystyle \theta_{3}=\pi -\gamma  $, así
+\[\int \int _{T}K +3\pi -\alpha - \beta - \gamma = 2\pi \Rightarrow \alpha + \beta + \gamma = \int \int _{T }K +\pi  .\]
+\end{proof}
+\begin{observation}
+\begin{enumerate}
+\item En el plano como $\displaystyle K \equiv 0 $ se tiene que $\displaystyle \alpha + \beta + \gamma = \pi  $. 
+\item En la esfera, como $\displaystyle K \equiv 1 $, 
+	\[\alpha + \beta + \gamma =\pi + area\left(T\right) .\]
+\item Si $\displaystyle K > 0 $ entonces $\displaystyle \alpha + \beta + \gamma > \pi  $. Además, $\displaystyle 0 < \alpha, \beta, \gamma < \pi  $. Por tanto, $\displaystyle area\left(T\right)<2\pi  $. Esto es interesante que en la esfera los triángulos tienen área acotada. Esto no sucede en el plano.
+\item Si $\displaystyle K < 0 $, tenemos que 
+	\[\alpha + \beta + \gamma = \pi -area\left(T\right) .\]
+	Así, $\displaystyle \alpha + \beta + \gamma < \pi  $. También, como $\displaystyle \alpha, \beta, \gamma > 0 $ tenemos que $\displaystyle area\left(T\right)<\pi  $. 
+\item Podemos hacer $\displaystyle T_{\epsilon }\to P_{0} $ de forma que 
+	% mirar la foto
+\end{enumerate}
+\end{observation}
+\section{Teorema de Gauss-Bonnet global}
+Sea $\displaystyle R \subset S $ una región no pequeña tal que $\displaystyle \partial R $ sea una curva $\displaystyle \mathcal{C}^{\infty} $ a trozos con puntos esquina. 
+% mirar foto
+\begin{definition}[Triangulación]
+	Sea $\displaystyle R \subset S $ una región. Se llama \textbf{triangulación} de $\displaystyle R $ a $\displaystyle \left\{ T_{i}\right\} _{i = 1}^{N} $ de forma que:
+	\begin{enumerate}
+	\item $\displaystyle \forall i = 1, \ldots, N $, $\displaystyle \textbf{x} _{i}: U_{i}\to S $ es una carta con coordenadas ortogonales.
+	\item $\displaystyle T_{i} = \textbf{x} _{i}\left(D_{i}\right) $ con $\displaystyle D_{i} $ un dominio. 
+	\item $\displaystyle R = \bigcup_{i = 1}^{N}T_{i} $.
+	\item $\displaystyle T_{i} $ tiene lados $\displaystyle \ell_{ij} $ y puntos esquina $\displaystyle P_{ij} $ de forma que 
+		\[ T_{i}\cap T_{j}
+		\begin{cases}
+		\text{un lado común} \\
+		\text{un vértice común} \\
+		\emptyset
+		\end{cases}
+		.\]
+	\end{enumerate}
+\end{definition}
+\begin{observation}
+Se puede añadir puntos esquina con $\displaystyle \theta_{i}=0 $. 
+\end{observation}
+\begin{notation}
+$\displaystyle T_{i} $ se llaman \textbf{caras}, $\displaystyle \ell_{ij} $ se llama \textbf{aristas} o \textbf{lados}. $\displaystyle P_{ij} $ se llaman \textbf{vértices}. 
+\end{notation}
+\begin{theorem}
+Toda región $\displaystyle R\subset S $ tiene una triangulación. Incluso $\displaystyle R = S $ si $\displaystyle S $ es compacta.
+\end{theorem}
+\begin{definition}[Carácteristica Euler-Poincaré]
+Se llama \textbf{característica de Euler Poincaré} de $\displaystyle R $ a
+\[\chi\left(R\right) = V - a + c ,\]
+donde $\displaystyle V $ es el número de vértices, $\displaystyle a $ el número de aristas y $\displaystyle c $ el número de caras.
+\end{definition}
+\begin{theorem}
+$\displaystyle \chi\left(R\right) $ no depende de la triangulación.
+\end{theorem}
+\begin{eg}
+% mirar la foto de la esfera
+	Los sólidos platónicos tienen todos la misma característica de Euler y tienen el mismo número que la esfera porque son triangulaciones de la esfera.
+\end{eg}
+

@@ -1,2 +1,226 @@
 \chapter{El grupo fundamental}
+\section{Definición del grupo fundamental y propiedades}
+En todo este tema supondremos que el espacio $\displaystyle X $ es conexo por caminos. Todas las homotopías entre caminos serán, salvo que se diga exprésamente lo contrario, \textbf{homotopías de caminos}, es decir, manteniendo fijos los extremos en todo momento.
+\subsection{Algunas operaciones con caminos}
+\begin{definition}[Camino producto]
+	Dados dos caminos $\displaystyle \sigma : \left[0,1\right] \to X $ y $\displaystyle \tau : \left[0,1\right] \to X $ tales que $\displaystyle \sigma\left(1\right)=\tau\left(0\right) $, se define el \textbf{camino producto} de $\displaystyle \sigma  $ y $\displaystyle \tau $ como
+	\[\sigma * \tau : \left[0,1\right] \to X : t \to 
+	\begin{cases}
+	\sigma\left(2t\right), \; 0 \leq t \leq \frac{1}{2} \\
+	\tau\left(2t-1\right), \; \frac{1}{2}\leq t \leq 1
+	\end{cases}
+	.\]
+\end{definition}
+Vamos a probar una serie de propiedades algebraicas para el producto de caminos. 
+\begin{observation}
+En la siguiente proposición las igualdades que aparecen han de entenderse 'módulo homotopía de caminos', esto es, como que existe una homotopía de caminos entre los dos caminos relacionados por el signo '$\displaystyle = $'. 
+\end{observation}
+
+\begin{prop}
+Se cumple que:
+\begin{enumerate}
+\item Si $\displaystyle \alpha  $, $\displaystyle \beta  $ y $\displaystyle \gamma  $ son tres caminos en $\displaystyle X $ de forma que $\displaystyle \alpha\left(1\right)=\beta\left(0\right) $ y $\displaystyle \beta\left(1\right)=\gamma\left(0\right) $, se tiene que 
+	\[\left(\alpha * \beta \right)* \gamma = \alpha * \left(\beta * \gamma \right) .\]
+\item Dado un camino $\displaystyle \alpha  $ en $\displaystyle X $, si consideramos el camino constante $\displaystyle c_{\alpha\left(1\right)} : \left[0,1\right] \to X $ definido por $\displaystyle c_{\alpha\left(1\right)}\left(t\right)=\alpha\left(1\right) $, $\displaystyle \forall t \in I $, se verifica
+	\[\alpha * c_{\alpha\left(1\right)} = \alpha  .\]
+	Análogamente, considerando el camino constante en $\displaystyle \alpha\left(0\right) $ se tiene que 
+	\[c_{\alpha\left(0\right)}*\alpha = \alpha  .\]
+\item Dado un camino $\displaystyle \sigma : \left[0,1\right] \to X $ tenemos definido otro camino $\displaystyle \sigma' $ por la relación $\displaystyle \sigma'\left(t\right)=\sigma\left(1-t\right) $, y se verifica
+	\[\sigma * \sigma ' = c_{\sigma \left(0\right)}\quad \text{y} \quad \sigma ' * \sigma = c_{\sigma \left(1\right)} .\]	
+\end{enumerate}
+\end{prop}
+\begin{proof}
+Demostramos cada apartado.
+\begin{enumerate}
+	\item Consideramos en el cuadrado unidad $\displaystyle I \times I $, donde los puntos tienen coordenadas $\displaystyle \left(t,s\right) $, las rectas $\displaystyle s = 4t-1 $ y $\displaystyle s = 4t-2 $. Para cada valor $\displaystyle s $ fijado en $\displaystyle \left[0,1\right]  $, los puntos de corte de esas rectas con la correspondencia horizontal son $\displaystyle \left(\frac{s + 1}{4}, s\right) $ y $\displaystyle \left\{ \frac{s + 2}{4}, s\right\}  $, respectivamente. 
+		Definimos la homotopía
+		\[H\left(t,s\right)=
+		\begin{cases}
+		\alpha\left(\frac{4}{s + 1}t\right), \; 0 \leq t \leq \frac{s + 1}{4} \\
+		\beta\left(4t-s-1\right), \; \frac{s + 1}{4} \leq t \leq \frac{s + 2}{4} \\
+		\gamma\left(\frac{4}{s - 2}t - \frac{s + 2}{2-s}\right), \; \frac{s + 2}{4} \leq t \leq 1
+		\end{cases}
+		.\]
+		La aplicación se obtiene reescalando, usando en cada caso una aplicación afín que transforma, respectivamente, $\displaystyle \left[0, \frac{s + 1}{4}\right]  $, $\displaystyle \left[\frac{s + 1}{4}, \frac{s + 2}{4}\right]  $ y $\displaystyle \left[\frac{s + 2}{4}, 1\right]  $ en $\displaystyle \left[0,1\right]  $. La aplicación es continua por el lema del pegado y se comprueba que verifica las condiciones para ser una homotopía de caminos como la buscada.
+	\item Para demostrar que $\displaystyle \alpha * c_{\alpha\left(1\right)}=\alpha  $, consideramos en el cuadrado unidad $\displaystyle I \times I $ la recta $\displaystyle s = 2t - 1 $, de manera que para cada valor de $\displaystyle s $ fijado la intersección de la recta en cuestión con la horizontal a altura $\displaystyle s $ es $\displaystyle \left(\frac{s + 1}{2}, s\right) $. Consideramos la homotopía
+		\[H\left(t,s\right)=
+		\begin{cases}
+		\alpha\left(\frac{2}{s + 1}t\right), \; 0 \leq t \leq \frac{s + 1}{2} \\
+		\alpha\left(1\right), \; \frac{s + 1}{2} \leq t \leq 1
+		\end{cases}
+		.\]
+		La idea es otra vez reescalar. Ahora es más sencillo, sólo hay dos intervalos para cada valor de $\displaystyle s $ y además en el segundo tenemos el camino constante. Para probar que $\displaystyle c_{\alpha\left(0\right)}*\alpha = \alpha  $ la idea es análoga, considerando la recta $\displaystyle s = -2t + 1 $.
+	\item Veamos por último que se tiene $\displaystyle \sigma * \sigma' = c_{\sigma \left(0\right)} $ (la otra igualdad a demostrar es completamente análoga). La idea ahora será algo diferente: en el proceso de deformación valos a ir para cada valor de $\displaystyle s $ recorriendo el camino $\displaystyle \sigma  $ hasta un cierto valor de $\displaystyle t $ (que va a depender de $\displaystyle s $), luego vamos a permanecer inmóviles en ese punto durante un tiempo, hasta que volvamos sobre nuestros pasos siguiente las indicaciones de $\displaystyle \sigma' $.
+	Consideramos las rectas $\displaystyle s = -2t + 1 $ y $\displaystyle s = 2t-1 $. Para cada valor de $\displaystyle s $ fijado, obtenemos los puntos de corte $\displaystyle \left(\frac{1-s}{2}, s\right) $ y $\displaystyle \left(\frac{s + 1}{2}, s\right) $. Consideramos la homotopía
+	\[H\left(t,s\right)=
+	\begin{cases}
+	\sigma\left(2t\right), \; 0 \leq t \leq \frac{1 - s}{2} \\
+	\sigma\left(1-s\right), \; \frac{1-s}{2}\leq t \leq \frac{1 +s}{2} \\
+	\sigma'\left(2t-1\right)=\sigma\left(2-2t\right), \; \frac{1 + s}{2}\leq t \leq 1
+	\end{cases}
+	.\]
+	Se puede comprobar que es continua y que cumple las propiedades requeridas. 
+\end{enumerate}
+\end{proof}
+Más aún, podemos sustituir en un producto un camino por otro homótopo, sin que se altere el resultado. 
+\begin{prop}[Invarianza por homotopía]
+Sean $\displaystyle \sigma _{1} $ y $\displaystyle \tau_{1} $ dos caminos en $\displaystyle X $ tales que $\displaystyle \sigma_{1}\left(1\right)= \tau_{1}\left(0\right) $. Supongamos que existe homotopías $\displaystyle F : \sigma _{1}\cong \sigma_{2} $ y $\displaystyle G : \tau_{1}\cong\tau_{2} $. Entonces existe una homotopía
+\[H : \sigma_{1} * \tau_{1} \cong \sigma_{2}* \tau_{2} ,\]
+dada por 
+\[H\left(t,s\right)=
+\begin{cases}
+F\left(2t,s\right), \; 0 \leq t \leq \frac{1}{2} \\
+G\left(2t-1, s\right), \; \frac{1}{2}\leq t \leq 1
+\end{cases}
+.\]
+\end{prop}
+\begin{proof}
+La aplicación $\displaystyle H $ es continua por el lema de pegado. Para cada $\displaystyle s \in I $ fijo se tiene que $\displaystyle H_{s}=F_{s} * G_{s} $, pensando en $\displaystyle F_{s} $ como el camino que corresponde al instante $\displaystyle s $ de la deformación dada por $\displaystyle F $ del camino $\displaystyle \sigma _{1} $ en el camino $\displaystyle \sigma_{2} $; y en $\displaystyle G_{s} $ como el camino que corresponde al instante $\displaystyle s $ de la deformación dada por $\displaystyle G $ del camino $\displaystyle \tau_{1} $ en el camino $\displaystyle \tau_{2} $.
+\end{proof}
+\subsection{Definición del grupo fundamental}
+Las propiedades recogidas en los resultados anteriores parecen los requisitos adecuados para introducir la estructura de grupo en el conjunto de clases de equivalencia de caminos módulo homotopía. Sólo hay una pega: para que se pueda hacer el producto de dos caminos, el extremo final del primero debe coincidir con el inicial del segundo. \\
+Si fijamos un punto $\displaystyle x_{0}\in X $ y consideramos sólo caminos que empiezan y acaban en $\displaystyle x_{0} $, siempre podremos hacer el producto de dos de ellos. Vamos a trabajar con este tipo de caminos.
+\begin{definition}[Lazo]
+Un \textbf{lazo con base} $\displaystyle x_{0} $ es un camino $\displaystyle \sigma  $ en $\displaystyle X $ de modo que $\displaystyle \sigma\left(0\right)=\sigma\left(1\right)=x_{0} $. 
+\end{definition}
+\begin{definition}[Grupo fundamental]
+Sea $\displaystyle \mathcal{L}_{x_{0}} $ el conjunto de todos los lazos en $\displaystyle X $ con base en $\displaystyle x_{0} $ y $\displaystyle \mathcal{H}_{x_{0}} $ la relación de equivalencia en $\displaystyle \mathcal{L}_{x_{0}} $ dada por 
+\[\sigma \mathcal{H}_{x_{0}}\tau \iff \; \text{existe una homotopía de caminos $\displaystyle \sigma \cong \tau $} .\]
+El \textbf{grupo fundamental} de $\displaystyle X $ con punto base $\displaystyle x_{0} $ es el grupo
+\[\pi\left(X, x_{0}\right)=\mathcal{L}_{x_{0}}/ \mathcal{H}_{x_{0}} ,\]
+donde el producto viene dado por
+\[\left[\sigma \right] \cdot \left[\tau\right] =\left[\sigma * \tau\right]  .\]
+\end{definition}
+Una proposición anterior justifica que $\displaystyle \left(\pi\left(X, x_{0}\right), \cdot \right) $ tiene una estructura de grupo. En efecto, el producto cumple la propiedad asociativa, existe un elemento neutro que es la clase del lazo constante en $\displaystyle x_{0} $ y cada clase de lazos tiene su inversa. Este grupo no es abeliano en general.
+\begin{prop}
+	Un espacio $\displaystyle X $ es simplemente conexo si y sólo si $\displaystyle \pi \left(X, x_{0}\right)= \left\{ 1\right\}  $, cualquiera que sea el punto base $\displaystyle x_{0} $.
+\end{prop}
+\begin{proof}
+Demostramos ambas implicaciones.
+\begin{description}
+	\item[($\displaystyle \Rightarrow $)] Supongamos que $\displaystyle X $ es simplemente conexo. Entonces, si $\displaystyle \sigma  $ es un lazo con base $\displaystyle x_{0} $ es homótopo al camino constante $\displaystyle c_{x_{0}} $. Por tanto, $\displaystyle \left[\sigma \right] = \left[c_{x_{0}}\right]  $ es el elemento identidad del grupo.
+	\item[($\displaystyle \Leftarrow $)] Supongamos ahora que $\displaystyle \pi\left(X, x_{0}\right)= \left\{ 1\right\}  $. Dados dos caminos $\displaystyle \sigma  $ y $\displaystyle \tau $ de forma que $\displaystyle \sigma\left(0\right)=\tau\left(0\right)=x_{0} $ y $\displaystyle \sigma\left(1\right)=\tau\left(1\right)=x_{1} $, se tiene que $\displaystyle \sigma * \tau' $ es un lazo con base en $\displaystyle x_{0} $. 
+		Recordamos que $\displaystyle \tau'\left(t\right)=\tau\left(1-t\right) $ para cada $\displaystyle t\in I $. Por hipótesis
+		\[\sigma*\tau'\cong c_{x_{0}} .\]
+		Por otra parte, $\displaystyle \sigma*\sigma' $, que es otro lazo basado en $\displaystyle x_{0} $, es homótopo también al camino constante $\displaystyle c_{x_{0}} $ así que
+		\[\sigma * \tau' \cong \sigma * \sigma ' \Rightarrow \sigma' * \left(\sigma * \tau'\right)\cong \sigma' * \left(\sigma * \sigma '\right) ,\]
+		de donde deducimos que
+		\[\left(\sigma' * \sigma \right) * \tau' \cong \left(\sigma' * \sigma \right)* \sigma ' \Rightarrow \tau' \cong \sigma' ,\]
+		por lo que $\displaystyle \sigma\cong \tau $. En efecto, si $\displaystyle F $ es la homotopía entre $\displaystyle \sigma' $ y $\displaystyle \tau' $, entonces $\displaystyle H\left(t,s\right)=F\left(1-t,s\right) $ es una homotopía de caminos entre $\displaystyle \sigma  $ y $\displaystyle \tau $.
+\end{description}
+\end{proof}
+\begin{eg}
+Por la proposición anterior sabemos que 
+\begin{enumerate}
+	\item $\displaystyle \pi\left(X, x_{0}\right)= \left\{ 1\right\}  $ si $\displaystyle X \subset \R^{2} $ es convexo o estrellado.
+	\item $\displaystyle \pi\left(\mathbb{S}^{n}, x_{0}\right)= \left\{ 1\right\}  $ para $\displaystyle n \geq 2 $.
+\end{enumerate}
+\end{eg}
+\begin{eg}
+Estos son algunos grupos fundamentales:
+\begin{enumerate}
+\item $\displaystyle \pi\left(\mathbb{S}^{1}, x_{0}\right)=\Z $, en este caso es abeliano e isomorfo al grupod e los enteros con la suma. 
+\item Si consideramos $\displaystyle X $ formado por dos circunferencias en $\displaystyle \R^{2} $ tangentes en un punto, su grupo fundamental es isomorfo al producto libre $\displaystyle \Z * \Z $. 
+\item $\displaystyle \pi \left(\mathbb{P}^{n}_{\R}, x_{0}\right) $ con $\displaystyle n \geq 2 $ es isomorfo a $\displaystyle \Z_{2} $.
+\item El grupo fundamental de la banda de Möbius es $\displaystyle \Z $.
+\end{enumerate}
+\end{eg}
+Nos podemos preguntar: cuál es el papel del punto base? Qué sucede si escogemos otro punto base $\displaystyle x_{1}\neq x_{0} $? Como $\displaystyle X $ es conexo por caminos, tendremos un camino $\displaystyle \alpha  $ en $\displaystyle X $ tal que $\displaystyle \alpha\left(0\right)=x_{0} $ y $\displaystyle \alpha\left(1\right)=x_{1} $. Para cada lazo $\displaystyle \gamma  $ con base en $\displaystyle x_{1} $ se tiene entonces que $\displaystyle \alpha * \gamma * \alpha' $ es un lazo con base en $\displaystyle x_{0} $.
+\begin{prop}
+La aplicación
+\[\pi\left(X, x_{1}\right) \to \pi \left(X, x_{0}\right): \left[\gamma \right] \to \left[\alpha * \gamma * \alpha'\right]  ,\]
+es isomorfismo de grupos.
+\end{prop}
+\begin{proof}
+La demostración es directa y se deja como ejercicio para el lector.
+\end{proof}
+\subsection{Funtoralidad}
+\begin{prop}
+Sea $\displaystyle f : X \to Y $ una aplicación continua entre dos espacios conexos por caminos. Fijemos $\displaystyle x_{0}\in X $. Su imagen es un punto $\displaystyle y_{0}\in f\left(x_{0}\right)\in Y $. La aplicación $\displaystyle f $ induce un homomorfismo de grupos
+\[f_{*} : \pi \left(X, x_{0}\right)\to \pi\left(Y, y_{0}\right): \left[\sigma \right] \to \left[f\circ \sigma \right]  .\]
+Se dice que $\displaystyle f_{*} $ es el \textbf{homomorfismo} inducido por $\displaystyle f $.
+\end{prop}
+\begin{proof}
+Es claro que $\displaystyle \left(f\circ \sigma \right)\left(t\right)=f\left(\sigma\left(t\right)\right) $ es un camino en $\displaystyle Y $ y que es un lazo con base $\displaystyle y_{0} $ puesto que $\displaystyle \sigma\left(0\right)=\sigma\left(1\right)=y_{0} $. Si tenemos una homotopía $\displaystyle H: \sigma\cong\sigma' $, entonces
+\[H'\left(t,s\right)=\left(f\circ H\right)\left(t,s\right)=f\left(H\left(t,s\right)\right) ,\]
+da una homotopía de caminos entre $\displaystyle f\circ \sigma  $ y $\displaystyle f\circ \sigma' $. Por tanto, la aplicación $\displaystyle f_{*} $ está bien definida. Que es homomorfismo se sigue de comprobar que 
+\[f_{*}\left(\left[\sigma \right] \cdot \left[\tau\right] \right)=f_{*}\left(\left[\sigma * \tau\right] \right) = \left[f\circ \left(\sigma * \tau\right)\right] =\left[\left(f\circ \sigma \right) * \left(f\circ \tau\right)\right]  .\]
+\end{proof}
+\begin{prop}
+Sean $\displaystyle X $, $\displaystyle Y $ y $\displaystyle Z $ espacios conexos por caminos. Si $\displaystyle f : X \to Y $ y $\displaystyle g : Y \to Z $ son continuas y tenemos puntos $\displaystyle x_{0}\in X $, $\displaystyle y = f\left(x_{0}\right)\in Y $ y $\displaystyle z_{0}=g\left(y_{0}\right)\in Z $ se verifica
+\[g_{*}\circ f_{*} = \left(g\circ f\right)_{*} ,\]
+siendo $\displaystyle f_{*} $, $\displaystyle g_{*} $ y $\displaystyle \left(g\circ f\right)_{*} $ los homomorfismo inducidos entre los grupos fundamentales, fijando como puntos base los puntos $\displaystyle x_{0} $, $\displaystyle y_{0} $ y $\displaystyle z_{0} $, respecitvamente. 
+\end{prop}
+\begin{proof}
+	Basta comprobar, usando la definición de homomorfismo inducido que, dado un elemento $\displaystyle \left[\sigma \right] \in \pi\left(X, x_{0}\right) $ se tiene
+	\[\left(g\circ f\right)_{*}\left(\left[\sigma \right] \right)=\left[\left(g\circ f\right)\circ \sigma \right] \in \pi\left(Z, z_{0}\right) ,\]
+	pero por la propiedad asociativa de la composición y usando de nuevo la definición de homomorfismo inducido, tenemos que en $\displaystyle \pi\left(Z, z_{0}\right) $, 
+	\[\left[\left(g\circ f \right)\circ \sigma \right] =\left[g\circ \left(f\circ \sigma \right)\right] =g_{*}\left(\left[f\circ \sigma \right] \right)= g_{*}\left(f_{*}\left(\left[\sigma \right] \right)\right) .\]
+\end{proof}
+\begin{prop}
+Si $\displaystyle f : X \to Y $ es un homeomorfismo, y fijamos un punto $\displaystyle x_{0}\in X $ cuya imagen es $\displaystyle f\left(x_{0}\right)=y_{0} $, el homomorfismo inducido 
+\[f _{*} : \pi\left(X, x_{0}\right)\to \pi\left(Y, y_{0}\right) ,\]
+es un isomorfismo de manera que 
+\[\left(f_{*}\right)^{-1} = \left(f^{-1}\right)_{*} .\]
+\end{prop}
+\begin{proof}
+Realmente es una consecuencia inmediata de la proposición anterior y del hecho de que para cualquier espacio topológico $\displaystyle \left(id _{X}\right)_{*}=id _{\pi\left(X, x_{0}\right)} $. En efecto, 
+\[\left(f^{-1}\right)_{*}\circ f_{*}=\left(f^{-1}\circ f\right)_{*}=\left(id _{X}\right)_{*}=id _{\pi\left(X, x_{0}\right)} ,\]
+y también 
+\[f_{*}\circ \left(f^{-1}\right)_{*}=\left(f\circ f^{-1}\right)_{*}=\left(id _{Y}\right)_{*}=id _{\pi\left(Y, y_{0}\right)} .\]
+\end{proof}
+\begin{observation}
+El resultado anterior es muy útil para descartar la posibilidad de que dos espacios sean homeomorfos, si podemos calcular sus grupos fundamentales y comprobamos que no son isomorfos. 
+\end{observation}
+\subsection{Grupo fundamental del producto de dos espacios}
+Dado un camino $\displaystyle \alpha : \left[0,1\right] \to X \times Y $, componiendo con las proyecciones tenemos dos caminos
+\[\sigma = p_{1}\circ \alpha : \left[0,1\right] \to X \quad \text{y} \quad \tau = p_{2}\circ \alpha : \left[0,1\right] \to Y .\]
+Si $\displaystyle \alpha  $ es un lazo con punto base $\displaystyle \left(x_{0}, y_{0}\right) $, $\displaystyle \sigma  $ es un lazo en $\displaystyle X $ con punto base $\displaystyle x_{0} $ y $\displaystyle \tau $ es un lazo en $\displaystyle Y $ con punto base $\displaystyle y_{0} $. 
+\begin{prop}
+Sean $\displaystyle X $ e $\displaystyle Y $ espacios conexos por caminos y fijemos puntos $\displaystyle x_{0}\in X $, $\displaystyle y_{0}\in Y $. La aplicación
+\[\left(p_{1_{*}}, p_{2_{*}}\right):\pi\left(X \times Y, \left(x_{0}, y_{0}\right)\right)\to \pi\left(X, x_{0}\right)\times \pi\left(Y, y_{0}\right) : \left[\alpha \right] =\left[\left(\sigma, \tau\right)\right] \to \left(\left[\sigma \right] , \left[\tau\right] \right) ,\]
+es un isomorfismo de grupos.
+\end{prop}
+\begin{proof}
+	Debemos comprobar que está bien definida, pero esto es claro: si existe una homotopía de caminos $\displaystyle H=\left(F,G\right):\alpha = \left(\sigma, \tau\right)\cong\alpha'=\left(\sigma', \tau'\right) $. De nuevo usando las proyecciones tenemos que $\displaystyle F : \sigma \cong\sigma' $ y $\displaystyle G:\tau\cong\tau' $ son sendas homotopías de caminos, con lo que $\displaystyle \left[\sigma \right] =\left[\sigma '\right] \in \pi\left(X, x_{0}\right) $ y $\displaystyle \left[\tau\right] =\left[\tau'\right] \in \pi\left(Y, y_{0}\right) $. 
+	La demostración de que sea isomorfismo se deja como ejercicio para el lector.
+\end{proof}
+\begin{eg}
+A partir de la proposición anterior se puede deducir que:
+\begin{enumerate}
+\item $\displaystyle \pi\left(\mathbb{S}^{1}\times \mathbb{S}^{1}\right)=\Z \times \Z $. 
+\item $\displaystyle \pi\left(\mathbb{S}^{1}\times\left[0,1\right] \right)=\pi\left(\mathbb{S}^{1}\right)\times \pi\left(\left[0,1\right] \right)=\Z $.
+\end{enumerate}
+\end{eg}
+\section{Retractos}
+\subsection{Retracciones y deformaciones}
+\begin{definition}[Retracción]
+Sea $\displaystyle X $ un espacio topológico y $\displaystyle A\subset X $. Una \textbf{retracción} de $\displaystyle X $ en $\displaystyle A $ es una aplicación continua
+\[\rho : X \to A \quad \text{con}\quad \rho|_{A}= id _{A} .\]
+Si además existe una homotopía $\displaystyle H : id _{X}\cong \rho $ relativa a $\displaystyle A $, decimos que $\displaystyle A $ es un \textbf{retracto de deformación fuerte} de $\displaystyle X $.
+\end{definition}
+\begin{observation} Podemos observar un par de cosas:
+	\begin{enumerate}
+	\item En el caso en que $\displaystyle A $ es retracto de deformación fuerte, la homotopía
+\[H : X \times \left[0,1\right] \to X, \quad \text{con}\quad H\left(a,s\right)=a, \; \forall a \in A ,\]
+formalmente es entre $\displaystyle id _{X} $ y $\displaystyle j\circ \rho $ donde $\displaystyle j: A \to X $ es la inclusión de $\displaystyle A $ como subconjunto de $\displaystyle X $. Pero en la definición hemos escrito $\displaystyle H:id _{X}\cong\rho $, viendo $\displaystyle \rho $ como $\displaystyle j \circ \rho $ para simplificar la expresión. Esto debe tenerse en cuenta.
+\item Añadimos \textit{fuerte} a la condición de ser retracto de deformación porque es posible considerar una noción de deformación en la que la homotopía no es relativa a $\displaystyle A $. Nosotros siempre consideraremos que en el proceso de deformación los puntos de $\displaystyle A $ no se mueven.
+	\end{enumerate}
+\end{observation}
+\begin{eg}
+Consideremos los siguientes ejemplos:
+\begin{enumerate}
+	\item Dado cualquier espacio topológico $\displaystyle X $ y escogiendo un punto $\displaystyle x_{0}\in X $ la aplicación $\displaystyle \rho : X \to \left\{ x_{0}\right\}  $, definida por $\displaystyle \rho\left(x\right)=x_{0} $ para todo $\displaystyle x \in X $, es una retracción.
+	\item Si tenemos un subconjunto $\displaystyle X\subset \R^{n} $ (con la topología usual) y $\displaystyle A\subset X $ junto con una retracción $\displaystyle \rho : X \to A $ tal que para todo $\displaystyle x\in X $ el segmento $\displaystyle \left[x, \rho\left(x\right)\right] \subset X $, entonces
+		\[H\left(x,s\right)=\left(1-s\right)x +s\rho\left(x\right) ,\]
+		es una deformación de $\displaystyle X $ en $\displaystyle A $.
+	\item Sea $\displaystyle X = \R^{n+1}\backslash \left\{ 0\right\}  $ y consideremos la retracción radial
+		\[\rho : \R^{n+1}\backslash \left\{ 0\right\} \to \mathbb{S}^{n} : x \to \frac{x}{\|x\|} ,\]
+		es una retracción y $\displaystyle H\left(x,s\right)=\left(1-s\right)x + s\rho\left(x\right) $ nos da una deformación fuerte. Por supuesto, podemos probar análogamente que $\displaystyle \R^{m} $ menos un punto (no necesariamente el origen) tiene una esfera como retracto de deformación fuerte.
+	\item \textbf{Cilindros.} Consideramos el cilindro $\displaystyle C = \mathbb{S}^{1} \times \left[0,1\right] \subset \R^{3} $. Podemos considerar la retracción $\displaystyle \rho\left(x,t\right)=x $ (proyección sobre la base). Claramente tenemos una deformación fuerte dada por
+		\[H\left(\left(x,t\right), s\right)=\left(1-s\right)\left(x,t\right)+s\left(x,0\right) .\]
+		Este ejemplo se extiende naturalmente al todo cilindro $\displaystyle C\left(X\right)=X \times \left[0,1\right] \subset \R^{n+1} $.
+\end{enumerate}
+\end{eg}
+\subsection{Cocientes y retractos}
 

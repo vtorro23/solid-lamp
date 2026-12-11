@@ -436,51 +436,65 @@ tenemos que
 \[I_{S_{2}}=\begin{pmatrix} \frac{1}{\sin a} & 0 \\ 0 & 1 \end{pmatrix}\begin{pmatrix} s ^{2}\sin ^{2}a & 0 \\ 0 & 1 \end{pmatrix}\begin{pmatrix} \frac{1}{\sin a} & 0 \\ 0 & 1 \end{pmatrix}=\begin{pmatrix} \rho^{2} & 0 \\ 0 & 1 \end{pmatrix} .\]
 Como las primeras formas fundamentales coinciden efectivamente $\displaystyle F $ es una isometría. Calculemos los símbolos de Christoffel. Como $\displaystyle E = s^{2}\sin a $, $\displaystyle F = 0 $ y $\displaystyle G = 1 $, nos sale
 \[\begin{pmatrix} \Gamma^{1}_{11} \\ \Gamma^{2}_{11} \end{pmatrix}=\begin{pmatrix} E & F \\ F & G \end{pmatrix}^{-1}\begin{pmatrix} \frac{1}{2}E_{\varphi} \\ F_{\varphi}-\frac{1}{2}E_{s} \end{pmatrix}=\begin{pmatrix} \frac{1}{s ^{2} \sin ^{2}a} & 0 \\ 0 & 1 \end{pmatrix}\begin{pmatrix} 0 \\ -s \sin a \end{pmatrix} = \begin{pmatrix} 0 \\ -s \sin a \end{pmatrix}.\]
-\[\begin{pmatrix} \Gamma^{1}_{12} \\ \Gamma^{2}_{12} \end{pmatrix}=\begin{pmatrix} E & F \\ F & G \end{pmatrix}^{-1}\begin{pmatrix} \frac{1}{2}E_{s} \\ \frac{1}{2}G_{\varphi} \end{pmatrix}=\begin{pmatrix} \frac{1}{s ^{2} \sin ^{2}a} & 0 \\ 0 & 1 \end{pmatrix}\begin{pmatrix} s \sin a \\ 0 \end{pmatrix} = \begin{pmatrix} 0 \\ 0 \end{pmatrix} .\]
+\[\begin{pmatrix} \Gamma^{1}_{12} \\ \Gamma^{2}_{12} \end{pmatrix}=\begin{pmatrix} E & F \\ F & G \end{pmatrix}^{-1}\begin{pmatrix} \frac{1}{2}E_{s} \\ \frac{1}{2}G_{\varphi} \end{pmatrix}=\begin{pmatrix} \frac{1}{s ^{2} \sin ^{2}a} & 0 \\ 0 & 1 \end{pmatrix}\begin{pmatrix} s \sin ^{2} a \\ 0 \end{pmatrix} = \begin{pmatrix} \frac{1}{s} \\ 0 \end{pmatrix} .\]
 \[\begin{pmatrix} \Gamma^{1}_{22} \\ \Gamma^{2}_{22} \end{pmatrix}=\begin{pmatrix} E & F \\ F & G \end{pmatrix}^{-1}\begin{pmatrix} F_{s}-\frac{1}{2}G_{\varphi}\\ \frac{1}{2}G_{s} \end{pmatrix}=\begin{pmatrix} \frac{1}{s ^{2} \sin ^{2}a} & 0 \\ 0 & 1 \end{pmatrix}\begin{pmatrix} 0 \\ 0 \end{pmatrix} = \begin{pmatrix} 0 \\ 0 \end{pmatrix} .\]
-
 \end{eg}
-\section{Geodésica son intrínsecas}
-Dada una superficie $\displaystyle S $ y una curva $\displaystyle \alpha: I \to S $ con $\displaystyle v = \|\alpha'\| $. Tenemos que 
+\section{Geodésicas son intrínsecas}
+\noindent Dada una superficie $\displaystyle S $ y una curva $\displaystyle \alpha: I \to S $ con $\displaystyle v = \|\alpha'\| $ tenemos que 
 \[\alpha'' = \frac{dv}{dt}\hat{t} + v^{2} \textbf{k} _{g}V + v^{2}\kappa_{n}N .\]
-Tenemos que $\displaystyle \alpha  $ es geodésica si y sólo si $\displaystyle \alpha'' = v^{2}\kappa_{n}N$ si y sólo si $\displaystyle \alpha'' | | N $ si y sólo si $\displaystyle \left\langle \alpha'', \textbf{x} _{u} \right\rangle = \left\langle \alpha'', \textbf{x} _{v} \right\rangle \equiv 0 $. 
-Tenemos que $\displaystyle \alpha\left(t\right)= \textbf{x} \left(u\left(t\right), v\left(t\right)\right) $. Tenemos que 
-\[ \alpha'\left(t\right)= \textbf{x} _{u}u' + \textbf{x} _{v}v' .\]
-Tenemos que 
+Recordamos que son equivalentes:
+\begin{enumerate}
+\item $\displaystyle \alpha  $ es geodésica.
+\item $\displaystyle \alpha'' $ es paralelo a $\displaystyle N $.
+\item $\displaystyle \alpha'' = v^{2}\kappa_{n}N$.
+\item $\displaystyle \left\langle \alpha'', \textbf{x} _{u} \right\rangle = \left\langle \alpha'', \textbf{x} _{v} \right\rangle \equiv 0 $.
+\end{enumerate}
+Si escribimos $\displaystyle \alpha\left(t\right)= \textbf{x} \left(u\left(t\right), v\left(t\right)\right) $, tenemos que 
+\[ \alpha'\left(t\right)= u'\textbf{x} _{u} + v'\textbf{x} _{v} .\]
+Por tanto, empleando los símbolos de Christoffel para calcular la segunda derivada:
 \[
 \begin{split}
 	\alpha'' = & \left( \textbf{x} _{uu}u' + \textbf{x} _{uv}v'\right)u' + \textbf{x} _{u}u'' + \left( \textbf{x} _{vu}u' + \textbf{x} _{vv}v'\right)v' + \textbf{x} _{v}v' \\
 	= &  u'' \textbf{x} _{u} + v'' \textbf{x} _{v}+ u'^{2} \textbf{x} _{uu} + 2u'v' \textbf{x} _{uv} + v'^{2} \textbf{x} _{vv}\\
-	= & u'' \textbf{x} _{u} + v'' \textbf{x} _{v} + u'^{2} \left(\Gamma^{1}_{11} \textbf{x} _{u} + \Gamma^{2}_{11} \textbf{x} _{v} + e N\right) + 2u'v'\left(\Gamma^{1}_{12} \textbf{x} _{u}+ \Gamma^{2}_{12} \textbf{x} _{v} + fN\right) + v'^{2}\left(\Gamma^{1}_{22} \textbf{x} _{u} + \Gamma^{2}_{22} \textbf{x} _{v} + gN\right) | | N.
+	= & u'' \textbf{x} _{u} + v'' \textbf{x} _{v} + u'^{2} \left(\Gamma^{1}_{11} \textbf{x} _{u} + \Gamma^{2}_{11} \textbf{x} _{v} + e N\right) + 2u'v'\left(\Gamma^{1}_{12} \textbf{x} _{u}+ \Gamma^{2}_{12} \textbf{x} _{v} + fN\right) + v'^{2}\left(\Gamma^{1}_{22} \textbf{x} _{u} + \Gamma^{2}_{22} \textbf{x} _{v} + gN\right).
 \end{split}
 \]
+Como queremos que $\displaystyle \alpha'' | | N $, tendremos que $\displaystyle \alpha\left(t\right)= \textbf{x} \left(u\left(t\right), v\left(t\right)\right) $ debe cumplir la EDO
 % 30/11/26
-Sea $\displaystyle \gamma\left(t\right)= \textbf{x} \left(u\left(t\right), v\left(t\right)\right) $ geodésica. Tenemos que la EDO de la geodésica es
-\[
+\[\boxed{
 \begin{cases}
 u'' = -\Gamma^{1}_{11}u'^{2} -2\Gamma^{1}_{12}u'v'-\Gamma^{1}_{22}v'^{2} \\
 v'' = -\Gamma^{2}_{11}u'^{2} -2\Gamma^{2}_{12}u'v' -\Gamma^{2}_{22}v'^{2}
-\end{cases}
+\end{cases} }
 .\]
-\begin{observation}
-\begin{enumerate}
-\item Las geodésicas son intrínsecas. 
-\item Si $\displaystyle F : S_{1}\to S_{2} $ es una isometría local y $\displaystyle \gamma\left(t\right) $ es una curva en $\displaystyle S_{1} $, se tiene que $\displaystyle \gamma\left(t\right) $ es geodésica en $\displaystyle S_{1} $ si y sólo si $\displaystyle F\circ \gamma\left(t\right) $ es geodésica en $\displaystyle S_{2} $. 
-\end{enumerate}
+Esta EDO la hemos obtenido utilizando \textbf{(4)} en la ecuación anterior. Así, hemos demostrado el siguiente resultado.
+\begin{theorem}
+Las geodésicas son intrínsecas.
+\end{theorem}
+
+\begin{observation}  
+	Si $\displaystyle F : S_{1}\to S_{2} $ es una isometría local y $\displaystyle \gamma\left(t\right) $ es una curva en $\displaystyle S_{1} $, se tiene que $\displaystyle \gamma\left(t\right) $ es geodésica en $\displaystyle S_{1} $ si y sólo si $\displaystyle F\circ \gamma\left(t\right) $ es geodésica en $\displaystyle S_{2} $. 
 \end{observation}
 \begin{eg}[Ejercicio 13, Hoja 5]
-Todas las geodésicas del cilindro son
+Vimos que
 \[F : S_{1}\to S_{2} : \left(u,v,0\right)\to \left(\cos u, \sin u, v\right) ,\]
-isometría, con $\displaystyle S_{1} $ el plano y $\displaystyle S_{2} $ el cilindro. Tenemos que 
+es una isometría, con $\displaystyle S_{1} $ el plano y $\displaystyle S_{2} $ el cilindro. Tenemos que 
 \[\gamma\left(t\right)=\left(at + b, ct + d, 0\right) ,\]
-es geodésica en $\displaystyle S_{1} $, así casi salen todas. De esta forma, 
+es geodésica en $\displaystyle S_{1} $. De esta forma, 
 \[F\circ \gamma\left(t\right) = \left(\cos\left(at + b\right), \sin \left(at + b\right), ct + d\right) ,\]
-es geodésica en $\displaystyle S_{2} $. Es una hélice. 
-% mirar foto
+es geodésica en $\displaystyle S_{2} $. Es una hélice. En general, para que una curva $\displaystyle \gamma \left(t\right)= \textbf{y} \left(u\left(t\right), v\left(t\right)\right) $ sea geodésica debe ser solución del PVI con condiciones iniciales
+\[
+\begin{cases}
+u'\left(0\right) = a \\
+v'\left(0\right)= b\\
+u\left(0\right)=u_{0} \\
+v\left(0\right)=v_{0}
+\end{cases}
+.\]
 \end{eg}
-% añadir una observación que esta en la foto y no me ha dado tiempo a copiar
+
 \begin{prop}
-Dado $\displaystyle p = \textbf{x} \left(u_{0}, v_{0}\right) $ y $\displaystyle \vec{v}=\left(a,b\right)_{\mathcal{B}_{ \textbf{x} }}\in T_{p}S $, existe una única geodésica $\displaystyle \gamma_{p, \vec{v}}\left(t\right) $ tal que 
+Dada una superficie $\displaystyle S $, $\displaystyle p = \textbf{x} \left(u_{0}, v_{0}\right) \in S $ y $\displaystyle \vec{v}=\left(a,b\right)_{\mathcal{B}_{ \textbf{x} }}\in T_{p}S $, existe una única geodésica $\displaystyle \gamma_{p, \vec{v}}\left(t\right) $ tal que 
 \[
 \begin{cases}
 \gamma_{p,\vec{v}}\left(0\right)=p \\
@@ -488,42 +502,51 @@ Dado $\displaystyle p = \textbf{x} \left(u_{0}, v_{0}\right) $ y $\displaystyle 
 \end{cases}
 .\]
 \end{prop}
-\begin{eg}
+\begin{proof}
+Para obtener geodésicas tenemos que resolver una EDO de orden 2, que por el teorema de existencia y unicidad tiene solución en un intervalo maximal.
+\end{proof}
+
+\begin{eg}[Geodésicas en $\displaystyle \mathbb{S}^2 $]
 En $\displaystyle \mathbb{S}^{2} $ tenemos que cada $\displaystyle p \in \mathbb{S}^{2} $ y $\displaystyle \vec{v}\in T_{p}\mathbb{S}^{2} $ existe un círculo máximo: $\displaystyle \mathcal{L}\left(p, \vec{v}\right)\cap \mathbb{S}^{2} $, que da una geodésica por $\displaystyle p $ con velocidad $\displaystyle \vec{v} $. Así, todas las geodésicas en $\displaystyle \mathbb{S}^{2} $ son círculos máximos.
 \end{eg}
-%continuación de la obserción, concretamente es la #4
 \begin{observation}
-$\displaystyle \|\gamma'_{p, \vec{v}}\left(t\right)\| \equiv c_{0}= \|\vec{v}\| $.
+Si $\displaystyle \gamma_{p, \vec{v}}\left(t\right) $ es la única geodésica que pasa por $\displaystyle p $ con vector director $\displaystyle \vec{v} $, se tiene que$\displaystyle \|\gamma'_{p, \vec{v}}\left(t\right)\| \equiv c_{0}= \|\vec{v}\| $. En efecto, por ser geodésica se tiene que $\displaystyle \gamma_{p, \vec{v}}'' | | N $, por lo que $\displaystyle \gamma''_{p,\vec{v}}\perp \gamma'_{p, \vec{v}} $. Así, 
+\[\left\langle \gamma'_{p, \vec{v}}, \gamma''_{p, \vec{v}} \right\rangle =0 \Rightarrow \frac{d}{dt}\left(\|\gamma'_{p, \vec{v}}\|^{2}\right)=0 .\]
 \end{observation}
 \begin{eg}[Cono]
 	Consideremos el cono parametrizado por 
 	\[ \textbf{x} \left(\varphi, s\right)=\left(s \sin a \cos \varphi, s \sin a \sin \varphi, s \cos a\right) .\]
 	Se puede comprobar que los símbolos de Christoffel son:
 	\[\Gamma^{2}_{11}=-s \sin ^{2}a, \quad \Gamma^{1}_{12} = \frac{1}{s}, \quad \Gamma^{k}_{ij}\equiv 0 \; \text{el resto} .\]
-Queremos calcular las geodésicas del cono, cogemos $\displaystyle \gamma\left(t\right)= \textbf{x} \left(\varphi\left(t\right), s\left(t\right)\right) $. Buscamos la solución de la EDO,
+Para encontrar las geodésicas $\displaystyle \gamma\left(t\right)= \textbf{x} \left(\varphi\left(t\right), s\left(t\right)\right) $ del cono, tenemos que resolver la EDO
 \[
 \begin{cases}
 \varphi'' = -\frac{2}{s}s'\varphi'\\
 s'' = s\varphi'^{2}\sin ^{2}a
 \end{cases}
 .\]
-% lo hemos intentado resolver pero es un coñazo
+Se deja como ejercicio para el lector.
 \end{eg}
-\begin{observation}
-	Tenemos $\displaystyle d _{S}\left(p,q\right)= \inf \left\{ \ell\left(\alpha \right)\; : \; \alpha : \left[0,1\right] \to S, \; \alpha\left(0\right)=p, \; \alpha\left(1\right)=q\right\}  $. 
-\end{observation}
+
+\begin{notation}
+Se define la distancia mínima entre dos puntos de una superficie como
+\[d _{S}\left(p,q\right)= \inf \left\{ \ell\left(\alpha \right)\; : \; \alpha : \left[0,1\right] \to S, \; \alpha\left(0\right)=p, \; \alpha\left(1\right)=q\right\} .\]
+\end{notation}
+
 \begin{theorem}
 $\displaystyle d _{S} $ es una distancia y además $\displaystyle \mathcal{T}_{d _{S}}=\mathcal{T}_{u} $. 
 \end{theorem}
-% continuamos con las observaciones
-\begin{observation}
-	\begin{enumerate}
+
+\begin{observation} 
+Consideremos $\displaystyle p,q\in S $ puntos distintos en una superficie.
+\begin{enumerate}
 	\item Si existe $\displaystyle \gamma: \left[0,1\right] \to S $ con $\displaystyle \gamma\left(0\right)=p $ y $\displaystyle \gamma\left(1\right)=q $ tal que $\displaystyle \ell\left(\gamma \right)= d _{S}\left(p,q\right) $, entonces es geodésica.
-	\item Puede ser que no haya geodésica. Basta con considerar $\displaystyle \mathbb{S}^{2} \backslash \left\{ a,b\right\}  $ (le quitamos dos puntos) que están en la geodésica de $\displaystyle p $ y $\displaystyle q $. Entonces no hay geodésica que une $\displaystyle p $ con $\displaystyle q $. Si sólo le quitamos un punto, entonces sí hay una geodésica pero es bastante larga. 
-		% poner imagen de la foto
-	\end{enumerate}
+	\item Puede ser que no haya geodésica de $\displaystyle p  $ a $\displaystyle q $. Basta con considerar como ejemplo $\displaystyle S = \mathbb{S}^{2}\backslash \left\{ A,B\right\}  $ donde $\displaystyle A $ y $\displaystyle B $ son dos puntos en la geodésica de $\displaystyle \mathbb{S}^{2} $ que une a $\displaystyle p $ y a $\displaystyle q $. 
+	\item Puede ser que la haya pero no nos dé la distancia más corta. Basta con considerar $\displaystyle S = \mathbb{S}^{2}\backslash \left\{ A\right\}  $ con $\displaystyle A $ un punto intermedio en la geodésica de $\displaystyle \mathbb{S}^{2} $ que une a $\displaystyle p $ y $\displaystyle q $. Se puede ver gráficamente que hay caminos más cortos entre $\displaystyle p $ y $\displaystyle q $.
+	\item Puede haber muchas geodésicas que unen $\displaystyle p  $ y $\displaystyle q $. Basta con considerar $\displaystyle S = \mathbb{S}^{2} $. 
+\end{enumerate}
 \end{observation}
-\begin{prop}
+\begin{prop} Sea $\displaystyle S $ una superficie regular y $\displaystyle p,q\in S $.
 \begin{enumerate}
 \item Si $\displaystyle p $ y $\displaystyle q $ están cerca de forma que $\displaystyle d _{S}\left(p,q\right)<\epsilon _{0} $ o $\displaystyle q \in B_{\epsilon _{0}}\left(p\right) $, entonces existe una única geodésica $\displaystyle \gamma  $ tal que $\displaystyle d _{S}\left(p,q\right) = \ell\left(\gamma \right) $ y además está en la bola.
 \item Si $\displaystyle S $ es compacta, siempre existe una geodésica minimizante.
@@ -532,20 +555,11 @@ $\displaystyle d _{S} $ es una distancia y además $\displaystyle \mathcal{T}_{d
 % 1/12/26
 \section{Teorema Egregium de Gauss}
 \begin{theorem}
-$\displaystyle K $ es intrínseco.
+La curvatura de Gauss $\displaystyle K $ es intrínseca.
 \end{theorem}
-\begin{observation}
-\begin{enumerate}
-\item Hay una fórmula de $\displaystyle K $ con $\displaystyle E $, $\displaystyle F $ y $\displaystyle G $. Comparar con $\displaystyle K = \frac{eg-f^{2}}{EG-F^{2}} $. 
-\item Si $\displaystyle F: S_{1}\to S_{2} $ es isometría local entonces $\displaystyle K_{S_{1}}\left(p\right)=K_{S_{2}}\left(F\left(p\right)\right) $. Un caso es el del plano con el cilindro que ambos tienen curvatura nula.
-\item Si $\displaystyle K_{S_{1}}\neq K_{S_{2}} $ entonces $\displaystyle S_{1} $ y $\displaystyle S_{2} $ no son isométricas ni localmente isométricas.
-\item En $\displaystyle \mathbb{S}^{2} $ tenemos que $\displaystyle K_{\mathbb{S}^{2}}\equiv 1 $ y el plano tiene $\displaystyle K_{\R^{2}}\equiv 0 $, por lo que $\displaystyle \mathbb{S}^{2} $ no es isométrico a $\displaystyle \R^{2} $, esto es, no existen mapas perfectos.
-\end{enumerate}
-\end{observation}
-\begin{eg} Recordamos que para la silla de montar $\displaystyle z = xy $ teníamos $\displaystyle K_{S} = -\frac{1}{\left(1 + x^{2}+y^{2}\right)^{\frac{3}{2}}} $. Ahora, para la silla del mono que viene dada por $\displaystyle z = xy\left(x-y\right) $, por el ejercicio 19 de la hoja 4, $\displaystyle K_{M}\left(p\right)\leq 0 $ y $\displaystyle K_{M}\left(0,0\right)=0 $. Como $\displaystyle K_{S}<0 $ siempre, tendremos que por \textbf{(2)} de la observación anterior, la silla de montar no es localmente isométrica a la silla del mono.
-\end{eg}
+
 \begin{proof}
-Demostración del teorema del principio. Consideremos la parametrización $\displaystyle \textbf{x} \left(u,v\right) $. Tenemos que
+Supongamos que $\displaystyle S $ admite una parametrización $\displaystyle \textbf{x} \left(u,v\right) $. Sabemos que
 \[
 \begin{cases}
 \textbf{x} _{uu}=\Gamma^{1}_{11} \textbf{x} _{u} + \Gamma^{2}_{11} \textbf{x} _{v} + eN \\
@@ -553,16 +567,25 @@ Demostración del teorema del principio. Consideremos la parametrización $\disp
 \textbf{x} _{vv} = \Gamma^{1}_{22} \textbf{x} _{u} + \Gamma^{2}_{22} \textbf{x} _{v} + gN
 \end{cases}
 .\]
-Hacemos los siguientes cálculos:
-\[\left\langle \textbf{x} _{uu}, \textbf{x} _{vv} \right\rangle =\left\langle \Gamma^{1}_{11} \textbf{x} _{u}+\Gamma^{2}_{11} \textbf{x} _{v}, \Gamma^{1}_{22} \textbf{x} _{u} + \Gamma^{2}_{22} \textbf{x} _{v} \right\rangle +eg .\]
-\[ \left\langle \textbf{x} _{uv}, \textbf{x} _{uv} \right\rangle =\left\langle \Gamma^{1}_{12} \textbf{x} _{u}+\Gamma^{2}_{12} \textbf{x} _{v}, \Gamma^{1}_{12} \textbf{x} _{u} + \Gamma^{2}_{12} \textbf{x} _{v} \right\rangle +f^{2} .\]
-Restando ambas expresiones:
+Así, tendremos que
 \[
 \begin{split}
-	\left\langle \textbf{x} _{uu}, \textbf{x} _{vv} \right\rangle -\left\langle \textbf{x} _{uv}, \textbf{x} _{uv} \right\rangle = & \\
-	= & \Gamma^{1}_{11}\Gamma^{1}_{22}E + \Gamma^{1}_{11}\Gamma^{2}_{22}F + \Gamma^{2}_{11}\Gamma^{1}_{22}F + \Gamma^{1}_{11}\Gamma^{2}_{22}G \\
-	- & \Gamma^{1}_{12}\Gamma^{1}_{12}E-\Gamma^{1}_{12}\Gamma^{2}_{12}F-\Gamma^{1}_{12}\Gamma^{2}_{12}F-\Gamma^{2}_{12}\Gamma^{2}_{12}G \\
-	+ & eg - f^{2}.
+	\left\langle \textbf{x} _{uu}, \textbf{x} _{vv} \right\rangle = &\left\langle \Gamma^{1}_{11} \textbf{x} _{u}+\Gamma^{2}_{11} \textbf{x} _{v}, \Gamma^{1}_{22} \textbf{x} _{u} + \Gamma^{2}_{22} \textbf{x} _{v} \right\rangle +eg \\
+	= & \Gamma^{1}_{11}\Gamma^{1}_{22}E + \left(\Gamma^{1}_{11}\Gamma^{2}_{22}+\Gamma^{2}_{11}\Gamma^{1}_{22}\right)F + \Gamma^{2}_{11}\Gamma^{2}_{22}G + eg.
+\end{split}
+\]
+
+\[
+\begin{split}
+	\left\langle \textbf{x} _{uv}, \textbf{x} _{uv} \right\rangle = &\left\langle \Gamma^{1}_{12} \textbf{x} _{u}+\Gamma^{2}_{12} \textbf{x} _{v}, \Gamma^{1}_{12} \textbf{x} _{u} + \Gamma^{2}_{12} \textbf{x} _{v} \right\rangle +f^{2}\\
+	= & \left(\Gamma^{1}_{12}\right)^{2}E + 2\Gamma^{1}_{12}\Gamma^{2}_{12}F + \left(\Gamma^{2}_{12}\right)^{2}G + f^{2}.
+\end{split}
+\]
+Restando ambas expresiones, obtenemos que 
+\[
+\begin{split}
+\left\langle \textbf{x} _{uu}, \textbf{x} _{vv} \right\rangle -\left\langle \textbf{x} _{uv}, \textbf{x} _{uv} \right\rangle = & \left(\Gamma^{1}_{11}\Gamma^{1}_{22}-\left(\Gamma^{1}_{12}\right)^{2}\right)E + \left(\Gamma^{1}_{11}\Gamma^{2}_{22}+\Gamma^{2}_{11}\Gamma^{1}_{22}-2\Gamma^{1}_{12}\Gamma^{2}_{12}\right)F\\
++ & \left(\Gamma^{2}_{11}\Gamma^{2}_{22}-\left(\Gamma^{2}_{12}\right)^{2}\right)G + eg-f^{2}.
 \end{split}
 \]
 Por otro lado, recordamos que 
@@ -578,12 +601,25 @@ Así, nos queda que
 \]
 Así, nos queda $\displaystyle eg-f^{2}=\mathcal{F}\left(E,G,F\right) $ por lo que $\displaystyle K $ es intrínseca.
 \end{proof}
+\begin{observation} Podemos hacer algunas observaciones:
+\begin{enumerate}
+\item Antes teníamos la siguiente fórmula aparentemente extrínseca para $\displaystyle K $:
+	\[K = \frac{eg-f^{2}}{EG-F^{2}} .\]
+	Sin embargo, acabamos de ver que hay una fórmula de $\displaystyle K $ sólamente con $\displaystyle E $, $\displaystyle F $ y $\displaystyle G $. 
+\item Si $\displaystyle F: S_{1}\to S_{2} $ es isometría local entonces $\displaystyle K_{S_{1}}\left(p\right)=K_{S_{2}}\left(F\left(p\right)\right) $. Un caso particular es el del plano con el cilindro (ambos tienen curvatura nula).
+\item Si $\displaystyle K_{S_{1}}\neq K_{S_{2}} $ entonces $\displaystyle S_{1} $ y $\displaystyle S_{2} $ no son isométricas ni localmente isométricas. En particular, para $\displaystyle \mathbb{S}^{2} $ tenemos que $\displaystyle K_{\mathbb{S}^{2}}\equiv 1 $ y el plano tiene $\displaystyle K_{\R^{2}}\equiv 0 $, por lo que $\displaystyle \mathbb{S}^{2} $ no es isométrico a $\displaystyle \R^{2} $, esto es, no existen mapas perfectos.
+\end{enumerate}
+\end{observation}
+\begin{eg}[Silla de montar no es isométrica a la silla del mono] Recordamos que para la silla de montar $\displaystyle z = xy $ teníamos 
+	\[K_{S} = -\frac{1}{\left(1 + x^{2}+y^{2}\right)^{\frac{3}{2}}} .\]
+	Ahora, para la silla del mono que viene dada por $\displaystyle z = xy\left(x-y\right) $, por el ejercicio 19 de la hoja 4, $\displaystyle K_{M}\left(p\right)\leq 0 $ y $\displaystyle K_{M}\left(0,0\right)=0 $. Como $\displaystyle K_{S}<0 $ siempre, tendremos que por la observación anterior, la silla de montar no es localmente isométrica a la silla del mono.
+\end{eg}
 \begin{theorem}
-	En coordenadas ortogonales tenemos que $\displaystyle F = 0 $, es decir, $\displaystyle I = \begin{pmatrix}  E & 0 \\ 0 & G \end{pmatrix} $, que siempre existen, se tiene 
+	En coordenadas ortogonales \footnote{Recordamos que son aquellas en las que $\displaystyle F = 0 $, es decir, $\displaystyle I = \begin{pmatrix}  E & 0 \\ 0 & G \end{pmatrix} $ y siempre existen.} se tiene 
 	\[K = -\frac{1}{2\sqrt{EG}}\left(\left(\frac{E_{v}}{\sqrt{EG}}\right)_{v}+\left(\frac{G_{u}}{\sqrt{EG}}\right)_{u}\right) .\]
 \end{theorem}
 \begin{proof}
-Recordamos que 
+Los símbolos de Christoffel nos salen 
 \[\begin{pmatrix} \Gamma^{1}_{11} \\ \Gamma^{2}_{11} \end{pmatrix}=\begin{pmatrix} E & 0 \\ 0 & G \end{pmatrix}^{-1}\begin{pmatrix} \frac{1}{2}E_{u} \\ -\frac{1}{2}E_{v} \end{pmatrix} =\begin{pmatrix} \frac{E_{u}}{2E} \\ -\frac{E_{v}}{2G} \end{pmatrix} .\]
 \[\begin{pmatrix} \Gamma^{1}_{12}\\ \Gamma^{2}_{12} \end{pmatrix}=\begin{pmatrix} E & 0 \\ 0 & G \end{pmatrix}^{-1}\begin{pmatrix} \frac{1}{2}E_{v} \\ \frac{1}{2}G_{u} \end{pmatrix}=\begin{pmatrix} \frac{E_{v}}{2E} \\ \frac{G_{u}}{2G} \end{pmatrix} .\]
 \[\begin{pmatrix} \Gamma^{1}_{22} \\ \Gamma^{2}_{22} \end{pmatrix}=\begin{pmatrix} E & 0 \\ 0 & G \end{pmatrix}^{-1}\begin{pmatrix} -\frac{1}{2}G_{u} \\ \frac{1}{2}G_{v} \end{pmatrix}=\begin{pmatrix} -\frac{G_{u}}{2E} \\ \frac{G_{v}}{2G} \end{pmatrix} .\]
