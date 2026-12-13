@@ -2,39 +2,71 @@
 % 9/12/26
 \section{Teorema de Gauss-Bonnet local}
 \begin{definition}[Dominio]
-Sea $\displaystyle U\subset \R^{2} $ abierto conexo. Se llama \textbf{dominio} a $\displaystyle D\subset U $ compacto tal que $\displaystyle D = \overline{\Int\left(D\right)} $ y $\displaystyle \partial D $ es la traza de una curva $\displaystyle \mathcal{C}^{\infty} $ a trozos, ($\displaystyle \Int\left(D\right) $ es simplemente conexo). 
+Sea $\displaystyle U\subset \R^{2} $ abierto conexo. Se llama \textbf{dominio} a $\displaystyle D\subset U $ compacto tal que $\displaystyle D = \overline{\Int\left(D\right)} $ y $\displaystyle \partial D $ es la traza de una curva cerrada simple $\displaystyle \mathcal{C}^{\infty} $ a trozos. Pedimos también que $\displaystyle \Int\left(D\right) $ sea simplemente conexo. 
 \end{definition}
-% poner foto
-% la definición incluye también esta notación para definir bien cómo debe ser \alpha
-\begin{notation}
-	Cuando decimos que $\displaystyle \alpha  $ es $\displaystyle \mathcal{C}^{\infty} $ a trozos queremos decir que $\displaystyle \alpha : \left[a,b\right] \to \partial D $ cumple $\displaystyle \traz\left(\alpha \right)=\partial D $, $\displaystyle \alpha  $ biyectiva excepto $\displaystyle \alpha\left(a\right)=\alpha\left(b\right) $. Además, 
-	\[\alpha|_{\left[t_{i-1}, t_{i}\right] }\to \ell_{i} = \alpha\left(\left[t_{i-1}, t_{i}\right] \right)\subset \partial D ,\]
-	es $\displaystyle \mathcal{C}^{\infty } $. 
-Las derivadas en los extremos se definen como las derivadas laterales (como hacia la derecha y hacia la izquierda). \\
-$\displaystyle P_{i}=\alpha\left(t_{i}\right) $ se llama \textbf{punto esquina} y los $\displaystyle \ell_{i} $ se llaman \textbf{lados}.
-% mirar foto
-% \alpha es una curva cerrada y simple (en teoría la definición que se ha dado de \alpha es equivalente a que sea una curva cerrada simple)
+
+\begin{notation} La siguiente notación es importante:
+	\begin{enumerate}
+		\item Si $\displaystyle \alpha:\left[a,b\right] \to \partial D $, en la definición anterior le estamos pidiendo que:
+			\begin{itemize}
+			\item $\displaystyle \traz\left(\alpha \right)=\partial D $ y $\displaystyle \alpha  $ es biyectiva salvo por $\displaystyle \alpha\left(a\right)=\alpha\left(b\right) $. 
+			\item Existe una partición $\displaystyle \left\{ t_{0}=a < t_{1} < \cdots < t_{n}=b\right\}  $ de $\displaystyle \left[a,b\right]  $ tal que 
+\[\alpha|_{\left[t_{i-1}, t_{i}\right] }\to \ell_{i} = \alpha\left(\left[t_{i-1}, t_{i}\right] \right)\subset \partial D ,\]
+	es $\displaystyle \mathcal{C}^{\infty } $.
+\item La curva $\displaystyle \alpha  $ se recorre en sentido positivo.
+			\end{itemize} 
+\item En los extremos de cada partición consideramos las derivadas laterales.
+\item Decimos que $\displaystyle P_{i}=\alpha\left(t_{i}\right) $ son \textbf{puntos esquina} y $\displaystyle \ell_{i} $ son los \textbf{lados}.
+\item Designamos por $\displaystyle \theta\left(t\right)=\widehat{\left(\alpha'\left(t\right), \vec{e}_{1}\right)} $. 
+\item En cada punto esquina $\displaystyle P_{i} $ consideramos el ángulo
+	\[\theta_{i}=\theta\left(t ^{+}_{i}\right)-\theta\left(t_{i}^{-}\right) .\]
+	De esta forma, $\displaystyle \theta_{i}= \widehat{\left(\alpha'\left(t_{i}^{-}\right), \alpha'\left(t_{i}^{+}\right)\right)} $. 
+\item Denotamos $\displaystyle \theta_{0}=\theta_{n} = \widehat{ \left(\alpha'\left(t_{n}^{-}\right) , \alpha'\left(t_{0}^{+}\right)\right)} $. 
+	\end{enumerate}
 \end{notation}
-% mirar fotos
+
+% poner foto
 \begin{lema}
 En general $\displaystyle \theta\left(t_{n}^{-}\right)=\theta\left(t_{0}^{+}\right) +2\pi -\theta_{0}$, así, 
 \[\theta_{0}=\theta\left(t ^{+}_{0}\right)-\theta\left(t ^{-}_{n}\right)+2\pi  .\]
 \end{lema}
-\begin{proof}
-No la va a hacer.
-\end{proof}
+
 \begin{theorem}[Teorema de Gauss-Bonnet local]
 Sea $\displaystyle \textbf{x} : U \to S $ parametrización regular e inyectiva. Sea $\displaystyle D\subset U $ dominio y $\displaystyle R = \textbf{x} \left(D\right) $. Entonces, 
 \[\int \int _{R}K +\int _{\partial R}\kappa_{g} +\sum^{n}_{i = 1}\theta_{i} = 2\pi  .\]
 \end{theorem}
 \begin{proof}
-Voy a suponer que tengo coordenadas ortogonales. Por el teorema de Green:
-% copiar de la foto
+Sea $\displaystyle \alpha\left(s\right) $ p.p.a tal que $\displaystyle \traz\left(\alpha \right)= \partial D $ y supongamos que tenemos coordenadas ortogonales. Sabemos que 
+\[K = -\frac{1}{2\sqrt{EG}}\left(\left(\frac{G_{u}}{\sqrt{EG}}\right)_{u}+\left(\frac{E_{v}}{\sqrt{EG}}\right)_{v}\right)\quad \text{y} \quad \kappa_{g}=\frac{d\theta }{d t} + \frac{1}{2\sqrt{EG}}\left(G_{u}\frac{dv}{dt} -E_{v}\frac{du}{dt}\right) .\]
+Por el teorema de Green:
+\[\int _{\partial D}P \; du + Q \; dv = \int \int _{D}\frac{\partial Q}{\partial u}-\frac{\partial P}{\partial v} \; du \; dv ,\]
+sustituyendo $\displaystyle P = -\frac{E_{v}}{2\sqrt{EG}} $ y $\displaystyle Q =\frac{G_{u}}{2\sqrt{EG}}$ tenemos que
+\[
+\begin{split}
+	\int^{b}_{a} \kappa_{g}-\frac{d\theta}{dt} \; dt = &
+	\int _{\partial D}\left(-\frac{E_{v}}{2\sqrt{EG}}\frac{du}{dt}+\frac{G_{u}}{2\sqrt{EG}}\frac{dv}{dt}\right) \; dt \\
+	= &  \int \int _{D}\left(\left(\frac{G_{u}}{2\sqrt{EG}}\right)_{u}+\left(\frac{E_{v}}{2\sqrt{EG}}\right)_{v}\right)\frac{1}{\sqrt{EG}}\sqrt{EG} \; du \; dv \\
+	= & \int \int _{D}-K\| \textbf{x} _{u} \times \textbf{x} _{v}\| \; du \; dv \\
+	= & -\int \int _{R}K  .
+\end{split}
+\]
+Por otro lado, tenemos que $\displaystyle \int^{b}_{a} \kappa_{g} \; dt=\int _{\partial R}\kappa_{g}  $ y
+\[
+\begin{split}
+	\int^{b}_{a} \frac{d\theta}{dt} \; dt =& \int^{b}_{a} \frac{d\theta }{dt} \; dt = \sum^{n}_{i = 1}\int^{t_{i}}_{t_{i-1}} \frac{d\theta }{dt} \; dt 
+	=  \sum^{n}_{i = 1}\left(\theta\left(t_{i}^{-}\right)-\theta\left(t_{i-1}^{+}\right)\right) \\
+	= &  \left(\theta\left(t_{n}^{-}\right)-\theta\left(t_{0}^{+}\right)\right)+\sum^{n-1}_{i = 1}\left(\theta\left(t_{i}^{-}\right)-\theta\left(t_{i}^{+}\right)\right)
+	=  2\pi - \sum^{n-1}_{i = 0}\theta_{i}
+\end{split}
+\]
+De esta forma obtenemos que 
+\[\int _{\partial R}\kappa_{g} -\left(\sum^{n-1}_{i = 0}\theta_{i}+2\pi \right)=-\int \int _{R}K  .\]
+\[\Rightarrow \int \int _{R}K +\int _{\partial R}\kappa_{g} +\sum^{n}_{i = 1}\theta_{i} = 2\pi  .\]
 \end{proof}
-% en la demostración del teorema hay algunas cosas con signo incorrecto
 
 % 10/12/26
 \begin{observation}
+	Podemos hacer algunas observaciones:
 \begin{enumerate}
 \item Los elementos que aparecen son cantidades intrínsecas.
 \item $\displaystyle K $ es una contribución de dimensión 2. La curvatura geodésica es una contribución de dimensión 1. 
@@ -105,5 +137,53 @@ $\displaystyle \chi\left(R\right) $ no depende de la triangulación.
 \begin{eg}
 % mirar la foto de la esfera
 	Los sólidos platónicos tienen todos la misma característica de Euler y tienen el mismo número que la esfera porque son triangulaciones de la esfera.
+\end{eg}
+% 11/12/26
+% mirar foto
+% notación de suma conexa es S_1 # S_2
+% con lo de los flotadores, S^2 es sigma_0
+% hasta aquí todos los ejemplos de características
+\begin{theorem}
+Clasificación de superficies compactas (sin borde) (bajo homeomorfismo):
+\begin{enumerate}
+\item Orientables: $\displaystyle \Sigma_{g} $ con $\displaystyle g \geq 0$.
+\item No orientables: $\displaystyle \R\mathbb{P}^{2} $ se le llama $\displaystyle X_{0} $, botella de Klein se le llama $\displaystyle X_{1} $, 
+	% mirar foto
+\end{enumerate}
+\end{theorem}
+\begin{theorem}[Teorema de Gauss-Bonnet global]
+Sea $\displaystyle S \subset \R^{3}$ superficie regular, $\displaystyle R \subset S $ compacta. Entonces
+\[\int \int _{R}K +\int _{\partial R}\kappa_{g} +\sum_{i}\theta_{i} = 2\pi \chi\left(R\right) .\]
+\end{theorem}
+\begin{observation} Se pueden hacer algunas observaciones:
+	\begin{enumerate}
+	\item Si $\displaystyle R\subset S $ es dominio, es homeomorfo a un disco por lo que $\displaystyle \chi\left(R\right)=1 $.
+	\item La suma es topológica. Así, la geometría nos lleva a la topología.
+	\item Las cantidades $\displaystyle K $, $\displaystyle \kappa_{g} $ y $\displaystyle \theta_{i} $ son locales e intrínsecas y obtenemos información topológica global.
+	\item Sale $\displaystyle 2\pi m $ con $\displaystyle m \in \Z $.
+	\end{enumerate} 
+\end{observation}
+\begin{proof}
+Consideremos una triangulación $\displaystyle R = \bigcup_{i = 1}^{N}T_{i} $. En cada triángulo:
+\[\int \int _{T_{i}}K +\int _{\partial T_{i}}\kappa_{g} +\sum^{m_{i}}_{j = 1}\theta_{ij}=2\pi  ,\]
+por el teorema de Gauss-Bonnet local. Sumando tenemos
+\[\sum^{i= 1}_{N}\int \int _{T_{i}}K =\int \int _{R}K  .\]
+Podemos diferenciar entre lados internos y lados externos. 
+% mirar foto
+Calculamos $\displaystyle \sum^{N}_{i=1}\int _{\partial T_{i}}\kappa_{g}  $. Si $\displaystyle \ell_{ij} $ es interno, 
+\[\int _{\ell_{ij}}\kappa_{g}-\int _{\ell_{ij}}\kappa_{g} =0 .\]
+Si $\displaystyle \ell_{ij} $ es externo, contribuye a $\displaystyle \int _{\partial R}\kappa_{g}  $. Así, tenemos que 
+\[\sum^{N}_{i = 1}\int _{\partial T_{i}}\kappa_{g} =\int _{\partial R}\kappa_{g} .\]
+Ahora, en cuanto a los vértices podemos diferenciar entre internos y externos. 
+% mirar la foto
+% la estrella roja que aparece en la foto viene de la primera ecuación de la demostración y de sumar sobre i
+\end{proof}
+\begin{eg}
+Consideremos los siguientes ejemplos.
+\begin{enumerate}
+\item Si $\displaystyle R = S $ es compacta y orientable (sin borde) con $\displaystyle \partial R  = \emptyset $, no hay $\displaystyle P \in \partial R $ por lo que 
+	\[\int \int _{S}K =2\pi\chi\left(S\right) .\]
+\item % mirar foto
+\end{enumerate}
 \end{eg}
 

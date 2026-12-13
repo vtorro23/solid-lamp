@@ -275,13 +275,13 @@ La continuidad de $\displaystyle f $ implica que $\displaystyle f\left(U^{x}\rig
 \begin{notation}
 	La imagen $\displaystyle \alpha\left(\left[0,1\right] \right) $, que es un subespacio conexo de $\displaystyle X $, la denominaremos \textbf{traza} del camino. 
 \end{notation}
-\begin{observation}
-Es sencillo ver que si $\displaystyle p $ y $\displaystyle q $ se pueden unir por un camino en $\displaystyle X $ están en la misma componente conexa.
-\end{observation}
-\begin{observation}
-	Es inmediato observar que cualquier aplicación continua $\displaystyle \alpha : \left[a,b\right] \to X $ tal que $\displaystyle \alpha\left(a\right)=p $ y $\displaystyle \alpha\left(b\right)=q $ da lugar, por medio de una reparametrización a un camino. En efecto, si $\displaystyle \varphi : \left[0,1\right] \to \left[a,b\right]  $ es un homeomorfismo, y consideremos la aplicación
+\begin{observation} Podemos hacer un par de observaciones:
+	\begin{enumerate}
+	\item Es sencillo ver que si $\displaystyle p $ y $\displaystyle q $ se pueden unir por un camino en $\displaystyle X $ están en la misma componente conexa.
+	\item Es inmediato observar que cualquier aplicación continua $\displaystyle \alpha : \left[a,b\right] \to X $ tal que $\displaystyle \alpha\left(a\right)=p $ y $\displaystyle \alpha\left(b\right)=q $ da lugar, por medio de una reparametrización a un camino. En efecto, si $\displaystyle \varphi : \left[0,1\right] \to \left[a,b\right]  $ es un homeomorfismo, y consideremos la aplicación
 	\[\alpha \circ \varphi : \left[0,1\right] \to X : t \to \alpha\left(\varphi\left(t\right)\right) ,\]
-obtenemos un camino en $\displaystyle X $ de $\displaystyle p $ a $\displaystyle q $. Aunque el homeomorfismo $\displaystyle \varphi $ no es único, podemos considerar uno especialmente sencillo: $\displaystyle \varphi\left(t\right)=\left(1-t\right)a + tb $. 	
+obtenemos un camino en $\displaystyle X $ de $\displaystyle p $ a $\displaystyle q $. Aunque el homeomorfismo $\displaystyle \varphi $ no es único, podemos considerar uno especialmente sencillo: $\displaystyle \varphi\left(t\right)=\left(1-t\right)a + tb $.
+	\end{enumerate}
 \end{observation}
 \begin{definition}[Producto de caminos]
 Sean $\displaystyle \alpha  $ y $\displaystyle \beta  $ dos caminos en $\displaystyle X $ con $\displaystyle \alpha\left(0\right)=p_{1} $, $\displaystyle \alpha\left(1\right)=\beta\left(0\right)=p_{2} $ y $\displaystyle \beta\left(1\right)=p_{3} $. Decimos que el camino
@@ -320,7 +320,7 @@ Los subconjuntos convexos $\displaystyle A \subset \R^{n} $ en $\displaystyle \l
 Un subconjunto $\displaystyle A \subset \R^{n} $ es \textbf{conexo por poligonales} si dos puntos cualesquiera de $\displaystyle A $ se puede unir por una poligonal. Una \textbf{poligonal} es una cadena finita de segmentos, de modo que cuando parametrizamos, el extremo final de uno es el inicial del siguiente. 
 \end{definition}
 \begin{eg}
-Los subconjuntos estrellados son conexos por caminos, es decir, por poligonales formadas por un sólo segmento. En efecto, $\displaystyle E \subset \R^{n} $ es estrellado si existe un punto $\displaystyle p \in E $ tal que $\displaystyle \forall x \in E $, el segmento que une $\displaystyle p $ con $\displaystyle X $ está contenido en $\displaystyle E $.
+Los subconjuntos estrellados son conexos por caminos, es decir, por poligonales formadas por un sólo segmento. En efecto, $\displaystyle E \subset \R^{n} $ es estrellado si existe un punto $\displaystyle p \in E $ tal que $\displaystyle \forall x \in E $, el segmento que une $\displaystyle p $ con $\displaystyle x $ está contenido en $\displaystyle E $.
 \end{eg}
 \begin{theorem}[Teorema del pivote para cpc]
 	Sea $\displaystyle \left\{ A_{i}\right\} _{i \in I} $ una familia de subespacios conexos por caminos tales que $\displaystyle \bigcap_{i \in I}A_{i}= \emptyset $. Entonces, $\displaystyle X = \bigcup_{i \in I}A_{i} $ es conexo por caminos.
@@ -360,11 +360,17 @@ Si $\displaystyle \tau\in\left(t_{0}, t_{1}\right) $ es el punto en el que $\dis
 Así, hemos obtenido una contradicción, por lo que no puede existir un camino que una $\displaystyle p $ con $\displaystyle q $ en $\displaystyle \overline{\Gamma } $. 
 \end{eg}
 \subsection{Comportamiento bajo construcciones}
-La conexión por caminos no es hereditaria. En efecto, $\displaystyle \R $ es conexo por caminos pero, dados $\displaystyle I = \left[1,2\right]  $ y $\displaystyle J = \left[3,4\right]  $, el subespacio $\displaystyle I \cup J $ no es conexo por caminos. \\
+\begin{observation}[No es hereditaria]
+La conexión por caminos no es hereditaria. En efecto, $\displaystyle \R $ es conexo por caminos pero, dados $\displaystyle I = \left[1,2\right]  $ y $\displaystyle J = \left[3,4\right]  $, el subespacio $\displaystyle I \cup J $ no es conexo por caminos.
+\end{observation}
+\begin{observation}[Sí pasa al cociente]
+Por una proposición anterior se tiene que si $\displaystyle X $ es conexo por caminos, al pasar al cociente por cualquier relación de equivalencia obtendremos un espacio que será también conexo por caminos. Así, la conexión por caminos pasa al cociente.
+\end{observation}
 
-Por una proposición anterior se tiene que si $\displaystyle X $ es conexo por caminos, al pasar al cociente por cualquier relación de equivalencia obtendremos un espacio que será también conexo por caminos. Así, la conexión por caminos pasa al cociente. \\
+\begin{observation}[No es aditiva]
+En cuanto a las sumas finitas, la suma de espacios conexos por caminos no es conexa por caminos en general. En efecto, dados los espacios $\displaystyle X $ e $\displaystyle Y $, si consideramos $\displaystyle \left(x,1\right), \left(y,2\right)\in X +Y $, en general no los podemos unir por un camino. Podemos ver también que si la suma fuera conexa por caminos, también sería conexa, que hemos visto que en general no es cierto.
+\end{observation}
 
-En cuanto a las sumas finitas, la suma de espacios conexos por caminos no es conexa por caminos en general. % buscar ejemplo de esto
 \begin{prop}
 Sean $\displaystyle X $ e $\displaystyle Y $ dos espacios topológicos. Son equivalentes:
 \begin{enumerate}
@@ -399,17 +405,20 @@ Por el teorema del pivote para conexos por caminos, está claro que la unión de
 \begin{observation}
 Las componentes conexas por caminos forman una partición de $\displaystyle X $ más fina que la de las componentes conexas,
 \[X = \bigsqcup_{x \in X}C^{c}\left(x\right) .\]
+ El hecho de que esta partición sea más fina que la dada por las componentes conexas se debe a que hay espacios conexos que no son conexos por caminos. \\
 Además, dados $\displaystyle x,x' \in X $ se cumple una de las dos siguentes propiedades: 
 \begin{enumerate}
 \item $\displaystyle C^{c}\left(x\right)=C^{c}\left(x'\right) $ cuando $\displaystyle x $ y $\displaystyle x' $ se pueden unir por un camino en $\displaystyle X $.
 \item $\displaystyle C^{c}\left(x\right)\cap C^{c}\left(x'\right)= \emptyset $ si no hay ningún camino en $\displaystyle X $ que una a $\displaystyle x $ con $\displaystyle x' $.
 \end{enumerate}
-\end{observation}
-El hecho de que esta partición sea más fina que la dada por las componentes conexas se debe a que hay espacios conexos que no son conexos por caminos. Recordemos que $\displaystyle \overline{\Gamma }=J \cup \Gamma $, la clausura del seno del topólogo, es conexa pero no conexa por caminos. De hecho tiene exactamente dos componentes conexas por caminos: $\displaystyle J $ y $\displaystyle \Gamma $. Este mismo ejemplo muestra que las componentes conexas por caminos no son cerradas. 
-\begin{eg}
-Si consideramos 
-\[\overline{\Gamma}\backslash \left\{ \left(0,q\right) \; : \; -1\leq q \leq 1, \; q \in \Q\right\}  ,\]
-tenemos un espacio conexo puesto que $\displaystyle \Gamma $ es conexo y está contenido en $\displaystyle \Gamma $. Además, tiene una cantidad infinita no numerable de componentes conexas por caminos, que son $\displaystyle \Gamma $ y cada uno de los puntos en $\displaystyle J $ cuya segunda coordenada es irracional.
+\end{observation} 
+\begin{eg}[Seno topológico]
+Recordemos que $\displaystyle \overline{\Gamma }=J \cup \Gamma $, la clausura del seno del topólogo, es conexa pero no conexa por caminos. De hecho tiene exactamente dos componentes conexas por caminos: $\displaystyle J $ y $\displaystyle \Gamma $. Este mismo ejemplo muestra que \textbf{las componentes conexas por caminos no son cerradas.}. \\
+Otro ejemplo es el siguiente: si consideramos 
+\[\tilde{\Gamma}:=\overline{\Gamma}\backslash \left\{ \left(0,q\right) \; : \; -1\leq q \leq 1, \; q \in \Q\right\}  ,\]
+tenemos un espacio conexo puesto que 
+\[\Gamma\subset\tilde{\Gamma}\subset \overline{\Gamma} ,\]
+y $\displaystyle \Gamma $ es conexo. Además, tiene una cantidad infinita no numerable de componentes conexas por caminos, que son $\displaystyle \Gamma $ y cada uno de los puntos en $\displaystyle J $ cuya segunda coordenada es irracional.
 \end{eg}
 \subsection{Conexión local por caminos}
 \begin{definition}[Conjunto localmente cerrado por caminos]
@@ -438,9 +447,11 @@ Por hipótesis tenemos que $\displaystyle x $ tiene un entorno $\displaystyle \D
 Esto muestra que $\displaystyle C^{c}_{U}\left(x\right) $ es abierto por ser entorno de todos sus puntos.
 \end{proof}
 \subsection{Comportamiento bajo construcciones}
-La propiedad de ser conexo por caminos no es hereditaria. Por ejemplo, $\displaystyle \R $ con la topología usual es localmente conexo por caminos pero $\displaystyle \Q\subset \R $ no lo es. En efecto, todo entorno $\displaystyle W $ de $\displaystyle q \in \Q $ contiene $\displaystyle \left(q-\epsilon, q + \epsilon \right)\cap \Q $ para algún $\displaystyle \epsilon > 0 $. Para $\displaystyle \left|x-q\right|<\epsilon  $ se tiene que 
+\begin{observation}[No es hereditaria]
+La propiedad de ser localmente conexo por caminos no es hereditaria. Por ejemplo, $\displaystyle \R $ con la topología usual es localmente conexo por caminos pero $\displaystyle \Q\subset \R $ no lo es. En efecto, todo entorno $\displaystyle W $ de $\displaystyle q \in \Q $ contiene $\displaystyle \left(q-\epsilon, q + \epsilon \right)\cap \Q $ para algún $\displaystyle \epsilon > 0 $. Para $\displaystyle \left|x-q\right|<\epsilon  $ se tiene que 
 \[W = \left(W\cap \left(-\infty, x\right)\right)\cup \left(W \cap \left(x, \infty\right)\right) ,\]
-es una partición de $\displaystyle W $ en dos abiertos propios disjuntos.\\
+es una partición de $\displaystyle W $ en dos abiertos propios disjuntos.
+\end{observation}
 
 La propiedad de ser localmente conexo por caminos pasa al cociente. En efecto, de manera análoga a como se hizo en el caso de la conexión local tenemos:
 \begin{prop}
@@ -451,10 +462,10 @@ Sea $\displaystyle V \subset Y $ abierto, vamos a ver que sus componentes conexa
 Como $\displaystyle f^{-1}\left(V\right) $ es abierto en $\displaystyle X $ y $\displaystyle X $ es localmente conexo por caminos, existe un entorno abierto y conexo por caminos $\displaystyle U^{x} $ tal que $\displaystyle x \in U^{x}\subset f^{-1}\left(V\right) $. Así, sabemos que $\displaystyle f\left(U^{x}\right)\subset V $ es conexo por caminos. 
 Como $\displaystyle f\left(U^{x}\right)\cap C\neq \emptyset $ y por maximalidad de las componentes conexas por caminos, se tiene que $\displaystyle f\left(U^{x}\right)\subset C $ y por tanto $\displaystyle U^{x}\subset f^{-1}\left(C\right) $. Así, $\displaystyle f^{-1}\left(C\right) $ es entorno de todos sus puntos por lo que es abierto. Por ser $\displaystyle f $ una identificación necesariamente debe ser que $\displaystyle C $ es abierto en $\displaystyle Y $. 
 \end{proof}
-\begin{eg}
-La imagen por una aplicación continua de un espacio localmente conexo puede no ser localmente conexa. En efecto, consideremos $\displaystyle \Q $ y la aplicación identidad
+\begin{eg}[La imagen por una aplicación continua de un espacio localmente conexo puede no ser localmente conexa]
+Consideremos $\displaystyle \Q $ y la aplicación identidad
 \[id : \left(\Q, \mathcal{T}_{\text{dis}}\right)\to \left(\Q, \mathcal{T}_{u}|_{\Q}\right) .\]
-Esta aplicación es continua y sobreyectiva. Además, $\displaystyle \left(\Q, \mathcal{T}_{\text{dis}}\right) $ es localmente conexo. Sin embargo, sabemos que $\displaystyle \Q $ como subespacio de la recta usual no es localmente conexa por caminos. 
+Esta aplicación es continua y sobreyectiva. Además, $\displaystyle \left(\Q, \mathcal{T}_{\text{dis}}\right) $ es localmente conexo por caminos. Sin embargo, sabemos que $\displaystyle \Q $ como subespacio de la recta usual no es localmente conexa por caminos. 
 \end{eg}
 \begin{observation}
 El ejemplo anterior muestra también que la imagen por una aplicación continua por un espacio localmente conexo no es necesariamente un espacio localmente conexo.
@@ -474,7 +485,10 @@ Demostramos ambas implicaciones.
 \item[(2) $\displaystyle \Rightarrow $ (1)] Para verlo basta ver que las proyecciones son identificaciones y aplicar una proposición anterior.
 \end{description}
 \end{proof}
+\begin{observation}[Es aditiva]
 La suma finita de espacios localmente conexos por caminos es localmente conexa por caminos. Es consecuencia de que, localmente, la suma $\displaystyle X_{1} + \cdots + X_{r} $ es como cada uno de los espacios.
+\end{observation}
+
 \section{Relaciones entre los distintos tipos de conexión}
 \begin{prop}
 Si $\displaystyle X $ es un espacio topológico conexo y localmente conexo por caminos, entonces $\displaystyle X $ es conexo por caminos.

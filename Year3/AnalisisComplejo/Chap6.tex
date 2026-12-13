@@ -123,6 +123,44 @@ Sea $\displaystyle \mathcal{F} $ una familia en $\displaystyle \mathcal{H}\left(
 \end{enumerate}
 \end{theorem}
 \begin{proof}
+Demostramos cada parte.
+\begin{enumerate}
+\item Sea $\displaystyle K\subset \Omega  $ compacto y tomemos 
+	\[0 < r < \frac{1}{3}d\left(K, \partial \Omega \right) .\]
+	Si $\displaystyle z,w \in K $ y $\displaystyle \left|z-w\right|\leq r $ tenemos, usando la fórmual integral de Cauchy,
+	\[
+	\begin{split}
+		\left|f\left(z\right)-f\left(w\right)\right| = & \left|\frac{1}{2\pi i}\int _{\partial D\left(w, 2r\right)}f\left(\xi\right)\left(\frac{1}{\xi-z}-\frac{1}{\xi-z}\right) \; d\xi\right| = \left|\frac{1}{2\pi i}\int _{\partial D\left(w, 2r\right)}f\left(\xi\right)\frac{z-\xi}{\left(\xi-z\right)\left(\xi-w\right)} \; d\xi\right| \\
+		\leq & \frac{1}{2\pi }\frac{2\pi r \left|z-w\right|}{2r^{2}} \sup_{g \in \mathcal{F}, \xi \in K + \overline{D}\left(0, 2r\right)} \left|g\left(\xi\right)\right| := \frac{1}{r}M \left|z-w\right|.
+	\end{split}
+	\]
+	Esto prueba que 
+	\[ \left|f\left(z\right)-f\left(w\right)\right|\leq C\left(r\right) \left|z-w\right| , \]
+	para cada $\displaystyle z,w \in K $ con $\displaystyle \left|z-w\right|\leq r $ y toda $\displaystyle f \in \mathcal{F} $. De aquí se deduce directamente que $\displaystyle \mathcal{F} $ es equicontinua. En efecto, dado $\displaystyle \epsilon > 0 $ podemos tomar $\displaystyle \delta = \min \left\{ r, \frac{\epsilon }{C\left(r\right)}\right\}  $ de forma que si $\displaystyle z,w\in K $ con $\displaystyle \left|z-w\right|\leq \delta  $, entonces $\displaystyle \left|f\left(z\right)-f\left(w\right)\right|\leq \epsilon  $, $\displaystyle \forall f \in \mathcal{F} $.
+\item Lo hacemos por diagonalización. Sean $\displaystyle \left\{ f_{n}\right\} _{n\in\N}\subset\mathcal{F} $ y $\displaystyle K\subset \Omega  $ compacto. Fijamos una sucesión $\displaystyle \left\{ z_{j}\right\} _{j \in \N} $ densa en $\displaystyle K $. Como $\displaystyle \left\{ f_{n}\left(z_{1}\right)\; : \; n \in \N\right\}  $ es acotado en $\displaystyle \C $, 
+	existe $\displaystyle \left\{ f_{1,n}\right\} _{n\in\N} $ subsucesión de $\displaystyle \left\{ f_{n}\right\} _{n\in\N} $ tal que $\displaystyle \left\{ f_{1,n}\left(z_{1}\right)\right\} _{n\in\N} $ es convergente. Ahora, como la subfamilia $\displaystyle \left\{ f_{1,n}\; : \; n \in \N\right\}  $ es uniformemente acotada en los compactos de $\displaystyle \Omega  $, 
+	la sucesión $\displaystyle \left\{ f_{1,n}\left(z_{2}\right)\right\} _{n\in\N} $ está acotada en $\displaystyle \C $. Por tanto, existe una subsucesión $\displaystyle \left\{ f_{2,n}\right\} _{n\in\N} $ de $\displaystyle \left\{ f_{1,n}\right\} _{n\in\N} $ tal que $\displaystyle \left\{ f_{2,n}\left(z_{2}\right)\right\} _{n\in\N} $ converge en $\displaystyle \C $. 
+	Claramente $\displaystyle \left\{ f_{2,n}\left(z_{1}\right)\right\} _{n\in\N} $ también converge en $\displaystyle \C $. Continuamos así por inducción, extrayendo en cada paso $\displaystyle j $ una subsucesión $\displaystyle \left\{ f_{j,n}\right\} _{n\in\N} $ de $\displaystyle \left\{ f_{j-1,n}\right\} _{n\in\N} $ tal que $\displaystyle \left\{ f_{j,n}\left(z_{\ell}\right)\right\} _{n\in\N} $ converge para todo $\displaystyle \ell = 1, \ldots, j $. \\
+	Consideremos ahora la subsucesión diagonal $\displaystyle \left\{ \varphi_{n}\right\} _{n\in\N} $ definida por $\displaystyle \varphi_{n}\left(z\right)=f_{n,n}\left(z\right) $ para cada $\displaystyle z \in \Omega  $. Puesto que $\displaystyle \left\{ \varphi_{n} \; : \; n \geq j\right\}  $ es subsucesión de $\displaystyle \left\{ f_{j,n}\right\} _{n\in\N} $ para cada $\displaystyle j \in \N $, es claro que 
+	$\displaystyle \left\{ \varphi_{n}\left(z_{j}\right)\right\} _{n\in\N} $ converge para cada $\displaystyle j \in \N $. Veamos cómo, gracias a la equicontinuidad de $\displaystyle \mathcal{F} $, esta sucesión converge uniformemente en $\displaystyle K $. 
+	Dado $\displaystyle \epsilon > 0 $, tomemos $\displaystyle \delta > 0 $ como en la definición de equicontinuidad de $\displaystyle \mathcal{F} $ en $\displaystyle K $. Como $\displaystyle K $ es compacto y $\displaystyle \bigcup_{j \in \N}D\left(z_{j}, \delta \right) $ recubre $\displaystyle K $, existe $\displaystyle j_{0}\in \N $ suficientemente grande tal que $\displaystyle K\subset \bigcup_{j = 1}^{j_{0}}D\left(z_{j}, \delta \right) $. 
+	Puesto que $\displaystyle \left\{ \varphi_{n}\left(z_{j}\right)\right\} _{n\in\N} $ converge para cada $\displaystyle j \in \N $, podemos encontrar $\displaystyle n_{0}\in \N $ tal que si $\displaystyle n,m\geq n_{0} $, 
+	\[ \left|\varphi_{m}\left(z_{j}\right)-\varphi_{n}\left(z_{j}\right)\right|\leq \epsilon  ,\]
+	para cada $\displaystyle j \in \left\{ 1, \ldots, j_{0}\right\}  $. Ahora, si $\displaystyle z \in K $, existe $\displaystyle \ell = \ell_{z}\in \left\{ 1, \ldots, j_{0}\right\}  $ tal que $\displaystyle z \in D\left(z_{\ell}, \delta \right) $ y por tanto, para todos $\displaystyle n,m \geq n_{0} $ obtenemos
+	\[ \left|\varphi_{n}\left(z\right)-\varphi_{m}\left(z\right)\right|\leq \left|\varphi_{n}\left(z\right)-\varphi_{n}\left(z_{\ell}\right)\right|+ \left|\varphi_{n}\left(z_{\ell}\right)-\varphi_{m}\left(z_{\ell}\right)\right| + \left|\varphi_{m}\left(z_{\ell}\right)-\varphi_{m}\left(z\right)\right|\leq 3\epsilon  .\]
+	Esto prueba que $\displaystyle \left\{ \varphi_{n}\right\} _{n\in\N} $ es uniformemente de Cauchy en $\displaystyle K $, y por tanto converge uniformemente en $\displaystyle K $. Sin embargo, la subsucesión $\displaystyle \left\{ \varphi_{n}\right\} _{n\in\N} $ depende de $\displaystyle K $. 
+	Veamos ahora cómo otro argumento de diagonalización nos permite encontrar una subsucesión de $\displaystyle \left\{ f_{n}\right\} _{n\in\N} $ que converge uniformemente en cada compacto $\displaystyle K\subset \Omega  $. Podemos escribir
+	\[\Omega=\bigcup_{j = 1}^{\infty}K_{j} ,\]
+	donde 
+	\[K_{j}= \left\{ z \in \Omega \; : \; d\left(z, \partial \Omega \right)\geq \frac{1}{j}, \; \left|z\right|\leq j\right\}  .\]
+	Cada $\displaystyle K_{j} $ es compacto y se cumple además que $\displaystyle K_{j}\subset \Int\left(K_{j+1}\right) $. Por lo anterior, sabemos que existe $\displaystyle \left\{ \varphi_{1,n}\right\} _{n\in\N} $ subsucesión de $\displaystyle \left\{ f_{n}\right\} _{n\in\N} $ que converge uniformemente en $\displaystyle K_{1} $.
+	Como $\displaystyle \left\{ \varphi_{1,n}\; : \; n \in \N\right\}  $ sigue siendo equicontinua en cada compacto, el argumento anterior también muestra que existe $\displaystyle \left\{ \varphi_{2,n}\right\} _{n\in\N} $ subsucesión de $\displaystyle \left\{ \varphi_{1,n}\right\} _{n\in\N} $ que converge en $\displaystyle K_{2} $. 
+	Continuamos el proceso de esta forma y definimos $\displaystyle \left\{ \psi_{n}\right\} _{n\in\N} $ como la subsucesión diagonal $\displaystyle \psi_{n}\left(z\right)=\varphi\left(n,n\right)\left(z\right) $. Entonces $\displaystyle \left\{ \psi_{n}\right\} _{n\in\N} $ es una subsucesión de $\displaystyle \left\{ f_{n}\right\} _{n\in\N} $ que converge uniformemente en $\displaystyle K_{j} $ para cada $\displaystyle j \in \N $.
+	Puesto que para cada $\displaystyle K\subset \Omega  $ compacto existe $\displaystyle j_{0}\in \N $ tal que $\displaystyle K\subset K_{j_{0}} $, se deduce que $\displaystyle \left\{ \psi_{n}\right\} _{n\in\N} $ converge uniformemente en $\displaystyle K $.
+\end{enumerate}
+\end{proof}
+
+\begin{proof}
 Demostramos cada parte. 
 \begin{enumerate}
 \item Sea $\displaystyle K\subset \Omega  $ compacto y sea 
@@ -144,9 +182,7 @@ que es localmente Lipschitz independientemente de $\displaystyle f \in \mathcal{
 \item Se hace por diagonalización. Sea $\displaystyle \left\{ f_{n}\right\} _{n\in\N}\subset \mathcal{F} $ y $\displaystyle K\subset \Omega  $ compacto. 
 	Sea $\displaystyle \left\{ z_{j}\right\} _{j \in \N} $ una sucesión en $\displaystyle K $ que sea densa. Fijemos ahora $\displaystyle z_{1}\in K $ de la sucesión. Primero, $\displaystyle \left\{ f_{n}\left(z_{1}\; : \; n \in \N\right)\right\} \subset \C $ es un conjunto acotado. Así, existe $\displaystyle \left\{ f_{1,n}\right\} _{n\in\N} $ tal que $\displaystyle \left\{ f_{1,n}\left(z_{1}\right)\right\} _{n\in\N} $ es convergente en $\displaystyle \C $. 
 \end{enumerate}
-
 \end{proof}
-\subsection{Último ingrediente: ramas del logaritmo}
 \begin{theorem}
 Sea $\displaystyle \Omega \subset \C $ abierto simplemente conexo con $\displaystyle 1 \in \Omega  $ y $\displaystyle 0 \not\in \Omega  $. Entonces existe una única $\displaystyle F : \Omega \to \C $ tal que:
 \begin{enumerate}
@@ -155,4 +191,9 @@ Sea $\displaystyle \Omega \subset \C $ abierto simplemente conexo con $\displays
 \item $\displaystyle F\left(r\right)=\log r $, $\displaystyle \forall r \in \R $ cerca de 1.
 \end{enumerate}
 \end{theorem}
+\begin{proof}
+Como $\displaystyle 0 \not\in \Omega  $, la función $\displaystyle \frac{1}{z} $ es holomorfa en $\displaystyle \Omega  $. Definimos
+\[F\left(z\right)=\int _{\gamma_{z}}\frac{1}{\xi} \; d\xi ,\]
+donde $\displaystyle \gamma_{z} $ es cualquier curva de clase $\displaystyle \mathcal{C}^{1} $ a trozos en $\displaystyle \Omega  $ que conecta $\displaystyle 1 $ con $\displaystyle z $. 
+\end{proof}
 

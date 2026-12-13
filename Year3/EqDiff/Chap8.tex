@@ -1,26 +1,53 @@
 \chapter{Invarianza y conjuntos límite}
-\begin{definition}[Invarianza]
+\section{Conjuntos invariantes}
+\begin{notation}
+De ahora en adelante, a menos que se especifique lo contrario, supondremos que estamos trabajando con un sistema autónomo $\displaystyle x'=f\left(x\right) $ con $\displaystyle f \in \mathcal{C}^{1}\left(\Omega , \R^{n}\right) $. 
+\end{notation}
+
+\begin{definition}[Conjunto invariante]
 Dado un sistema $\displaystyle x' = f\left(x\right) $ y un conjunto $\displaystyle P \subset \Omega  $, diremos que 
 \begin{itemize}
-\item $\displaystyle P $ es \textbf{positivamente invariante} si $\displaystyle \gamma^{+}_{\overline{x}}\subset P $, $\displaystyle \forall \overline{x}\in P $. Esto es equivalente a que
+\item $\displaystyle P $ es \textbf{positivamente invariante} si $\displaystyle \gamma^{+}_{\overline{x}}\subset P $, $\displaystyle \forall \overline{x}\in P $. Es decir, si
 	\[\varphi\left(t; \overline{x}\right)\in P, \; \forall t \in [0, \beta_{+}) .\]
-\item $\displaystyle P $ es \textbf{negativamente invariante} si $\displaystyle \gamma^{-}_{\overline{x}}\subset P $, $\displaystyle \forall \overline{x}\in P $. 
+\item $\displaystyle P $ es \textbf{negativamente invariante} si $\displaystyle \gamma^{-}_{\overline{x}}\subset P $, $\displaystyle \forall \overline{x}\in P $. Es decir, si
+	\[\varphi\left(t; \overline{x}\right)\in P, \; \forall t \in [\beta_{-},0] .\]
 \item $\displaystyle P $ es \textbf{invariante} si es positiva y negativamente invariante.
 \end{itemize}
 \end{definition}
-\begin{eg}
-Una órbita es un conjunto invariante. De hecho son los conjuntos invariantes más simples. 
-\end{eg}
 \begin{observation}
-Podemos hacer algunas observaciones:
+Podemos hacer un par de observaciones:
 \begin{enumerate}
-\item La unión e intersección de conjuntos invariantes (positivamente/negativamente invariante) es invariante (positivamente/negativamente invariante). 
-\item Cada componente conexa de un conjunto invariante (positivamente/negativamente invariante) también es invariante (positivamente/negativamente invariante). Esto se debe a que las órbitas y semiórbitas son conjuntos conexos. 
-\item Si $\displaystyle P $ es positivamente/negativamente invariante, $\displaystyle \Omega \backslash P $ es negativamente/positivamente invariante. 
-\item Si $\displaystyle P $ es positivamente/negativamente invariante, $\displaystyle \overline{P}\cap \Omega  $ es positivamente/negativamente invariante. 
-\item Si $\displaystyle P\subset \Omega  $ es invariante, $\displaystyle \Int\left(P\right) $ y $\displaystyle \partial P\cap \Omega  $ son invariantes. 
+\item Una órbita es un conjunto invariante. De hecho, un subconjunto $\displaystyle P\subset \Omega  $ es invariante si y sólo si se puede expresar como unión de órbitas del sistema.
+\item La unión e intersección arbitraria de conjuntos positivamente (resp. negativamente) invariantes también es positivamente (resp. negativamente) invariante.
+\item Cada componente conexa de un conjunto positivamente (resp. negativamente) invariante es positivamente (resp. negativamente) invariante, puesto que para cada $\displaystyle \overline{x}\in P $, la semiórbita $\displaystyle \gamma^{+}_{\overline{x}} $ es un subconjunto conexo de $\displaystyle P $ que contiene a $\displaystyle \overline{x} $.
 \end{enumerate}
 \end{observation}
+
+\begin{prop}
+Sea $\displaystyle P\subset \Omega  $.
+\begin{enumerate}
+\item Si $\displaystyle P $ es positivamente/negativamente invariante, $\displaystyle \Omega \backslash P $ es negativamente/positivamente invariante. 
+\item Si $\displaystyle P $ es positivamente/negativamente invariante, $\displaystyle \overline{P}\cap \Omega  $ es positivamente/negativamente invariante. 
+\item Si $\displaystyle P\subset \Omega  $ es invariante, $\displaystyle \Int\left(P\right) $, $\displaystyle \partial P\cap \Omega  $ y $\displaystyle \Omega \backslash \overline{P} $ son invariantes. 
+\end{enumerate}
+\end{prop}
+\begin{proof}
+Demostramos cada parte.
+\begin{enumerate}
+\item Supongamos que $\displaystyle P $ es positivamente invariante y que $\displaystyle \Omega\backslash P $ no es negativamente invariante. Entonces, existe $\displaystyle \overline{x}\in \Omega \backslash P $ y $\displaystyle T \in \left(\beta_{-}, 0\right) $ tales que $\displaystyle \varphi\left(T; \overline{x}\right)\not\in \Omega\backslash P $, por lo que $\displaystyle y_{0}:=\varphi\left(T; \overline{x}\right)\in P $. Por invarianza frente a traslaciones temporales tenemos que el intervalo maximal de existencia de la solución $\displaystyle \varphi\left(t; y_{0}\right) $ es $\displaystyle \left(\beta_{-}-T, \beta_{+}-T\right) $. 
+	Dado que $\displaystyle 0 \in \left(\beta_{-}, \beta_{+}\right)$ y $\displaystyle T < 0 $, el instante $\displaystyle -T $ pertenece a $\displaystyle \left(0, \beta_{+}\right) $. Al ser $\displaystyle P $ positivamente invariante e $\displaystyle y_{0}\in P $, por la propiedad del semigrupo
+	\[\overline{x}=\varphi\left(-T; \varphi\left(T; \overline{x}\right)\right)=\varphi\left(-T; y_{0}\right)=P ,\]
+	que contradice que $\displaystyle \overline{x}\in \Omega\backslash P $. El caso en que $\displaystyle P $ es negativamente invariante se demuestra de forma análoga.
+\item Supongamos sin pérdida de generalidad que $\displaystyle P $ es positivamente invariante. Sea $\displaystyle \overline{x}\in \overline{P}\cap \Omega  $, entonces existe $\displaystyle \left\{ x_{k}\right\} _{k \in \N}\subset P $ tal que $\displaystyle x_{k}\to \overline{x} $ si $\displaystyle k \to \infty $. Fijado $\displaystyle t \in [0, \beta_{+}) $, por la continuidad del flujo, existe $\displaystyle N \in \N $ tal que $\displaystyle t \in [0, \beta_{+}\left(x_{k}\right)) $ para todo $\displaystyle k \geq N $.
+	Entonces, como $\displaystyle P $ es positivamente invariante y $\displaystyle x_{k}\in P $, debe ser que $\displaystyle \varphi\left(t; x_{k}\right)\in P $ para todo $\displaystyle k \geq N $. Aplicando nuevamente la continuidad del flujo tenemos que 
+	\[\lim_{k \to \infty}\varphi\left(t; x_{k}\right)=\varphi\left(t; \overline{x}\right)\in \Omega  .\]
+	Por tanto, $\displaystyle \varphi\left(t; \overline{x}\right)\in \overline{P}\cap \Omega  $. Dado que $\displaystyle t \in [0, \beta_{+}) $ era un instante arbitrario tenemos que $\displaystyle \gamma_{\overline{x}}^{+}\subset \overline{P}\cap \Omega  $.
+\item Si $\displaystyle P $ es invariante, por \textbf{(2)} tenemos que $\displaystyle \overline{P}\cap \Omega  $ es invariante. Por \textbf{(1)} y \textbf{(2)} se deduce que $\displaystyle \Omega \backslash P $ y $\displaystyle \overline{\Omega \backslash P}\cap \Omega  $ son invariantes. Como $\displaystyle \Omega  $ es abierto podemos escribir
+	\[\partial P\cap \Omega =\left(\overline{P}\cap \Omega \right)\cap \left(\overline{\Omega \backslash P}\cap \Omega \right), \quad \Int\left(P\right)=\Omega\backslash \left(\overline{\Omega\backslash P}\cap \Omega \right) \quad \text{y} \quad \Omega \backslash \overline{P}=\Omega\backslash \left(\overline{P}\cap \Omega \right) .\]
+	Por la observación anterior tenemos que estos conjuntos son invariantes. 
+\end{enumerate}
+\end{proof}
+
 \begin{eg}[Problema 40]
 Consideremos el sistema 
 \[
@@ -34,7 +61,9 @@ Los puntos de equilibrio son el origen y $\displaystyle \left\{ 3x^{2}+y^{2}=2\r
 % hacer dibujito
 Se puede ver gráficamente que el origen es inestable.
 \end{eg}
-Cómo encontrar conjuntos positivamente o negativamente invariantes?
+\section{Criterios para la determinación de regiones invariantes}
+\subsection{Criterios analíticos mediante funciones escalares}
+
 \begin{prop}
 	Sea $\displaystyle V \in \mathcal{C}^{1}\left(\Omega, \R\right) $ tal que $\displaystyle \nabla V \cdot f \leq 0 $ en $\displaystyle \Omega  $. Entonces, para cualquier $\displaystyle C \in \R $, el conjunto $\displaystyle \left\{ x \in \Omega \; : \; V\left(x\right)\leq C\right\}  $ es positivamente invariante y el conjunto $\displaystyle \left\{ x \in \Omega \; : \; V\left(x\right)\geq C\right\}  $ es negativamente invariante \footnote{Estamos asumiendo que trabajamos con el sistema $\displaystyle x' = f\left(x\right) $.}.
 \end{prop}
@@ -49,13 +78,19 @@ Se tiene que $\displaystyle h\left(0\right)=V\left(\varphi\left(0; \overline{x}\
 \]
 Para $\displaystyle t \in [0, \beta_{+ }) $, 
 \[V\left(\varphi\left(t; \overline{x}\right)\right)=h\left(t\right)\leq h\left(0\right)\leq C .\]
-Por tanto, $\displaystyle \varphi\left(t; \overline{x}\right)\in \left\{ V \leq C\right\}  $, $\displaystyle \forall t \in [0, \beta_{+ }) $. 
+Por tanto, $\displaystyle \varphi\left(t; \overline{x}\right)\in \left\{ V \leq C\right\}  $, $\displaystyle \forall t \in [0, \beta_{+ }) $. Análogamente, si $\displaystyle \overline{x}\in \left\{ V \geq C\right\}  $ tenemos que
+\[V\left(\varphi\left(t; \overline{x}\right)\right)\geq V\left(\overline{x}\right)\geq C, \; \forall t \in (\beta_{-}, 0] ,\]
+por lo que $\displaystyle \left\{ V \geq C\right\}  $ es negativamente invariante.
 \end{proof}
 \begin{colorary}
-	Sea $\displaystyle E \in \mathcal{C}^{1}\left(\Omega, \R\right) $ tal que $\displaystyle \nabla E \cdot f = 0 $. Entonces, dado $\displaystyle e_{0}\in \R $, el conjunto $\displaystyle \left\{ E = e_{0}\right\}  $ es invariante. 
+	Sea $\displaystyle E \in \mathcal{C}^{1}\left(\Omega, \R\right) $ tal que $\displaystyle \nabla E \cdot f = 0 $. Entonces, dados $\displaystyle a,b\in \R $ con $\displaystyle a\leq b $, el conjunto $\displaystyle \left\{ a \leq E \leq b\right\}  $ es invariante. En particular, dado $\displaystyle e_{0}\in \R $, el conjunto $\displaystyle \left\{ E = e_{0}\right\}  $ es invariante. 
 \end{colorary}
+\begin{proof}
+	Por la proposición anterior tenemos que $\displaystyle \left\{ E \leq b\right\}  $ es positivamente invariante y $\displaystyle \left\{ E \geq a\right\}  $ es negativamente invariante. Por otro lado, tomando $\displaystyle V = -E $, por la proposición anterior tenemos también que $\displaystyle \left\{ -E \leq -a\right\} = \left\{ E \geq a\right\}  $ es positivamente invariante y $\displaystyle \left\{ -E \geq -b\right\} = \left\{ E \leq b\right\}  $ es negativamente invariante. Así, tendremos que $\displaystyle \left\{ E \leq b\right\}  $ y $\displaystyle \left\{ E \geq a\right\}  $ son invariantes por lo que $\displaystyle \left\{ a \leq E \leq b\right\} = \left\{ E \leq b\right\} \cap \left\{ E \geq a\right\}  $ es invariante.
+\end{proof}
+
 \begin{prop}
-	Sea $\displaystyle V \in \mathcal{C}^{1}\left(\Omega, \R\right) $ y $\displaystyle V_{0}\in \R $ tal que $\displaystyle \nabla V \cdot f \leq 0 $ es $\displaystyle \left\{ V > V_{0}\right\}  $. Entonces, $\displaystyle \left\{ x \in \Omega \; : \; V\left(x\right)\leq V_{0}\right\}  $ es positivamente invariante. 
+	Sea $\displaystyle V \in \mathcal{C}^{1}\left(\Omega, \R\right) $ y $\displaystyle V_{0}\in \R $ tal que $\displaystyle \nabla V \cdot f \leq 0 $ cuando $\displaystyle \left\{ V > V_{0}\right\}  $. Entonces, $\displaystyle \left\{ x \in \Omega \; : \; V\left(x\right)\leq V_{0}\right\}  $ es positivamente invariante. 
 \end{prop}
 \begin{proof}
 	Supongamos que no es cierto, entonces existe $\displaystyle \overline{x}\in \left\{ V \leq V_{0}\right\}  $ y $\displaystyle T > 0 $ tal que $\displaystyle \varphi\left(T; \overline{x}\right)\not\in \left\{ V \leq V_{0}\right\}  $. Definimos 
@@ -87,12 +122,18 @@ h'\left(t\right)=\nabla V\left(\varphi\left(t; \overline{x}\right)\right)f\left(
 Sea $\displaystyle V \in \mathcal{C}^{1}\left(\Omega , \R\right) $ y $\displaystyle m \leq M $ tales que  
 \[
 \begin{cases}
-\nabla V \cdot f \leq 0, \; \text{si} \; V \geq M \\
-\nabla V \cdot f \geq 0, \; \text{si} \; V \leq m
+\nabla V \cdot f \leq 0, \; \text{si} \; V > M \\
+\nabla V \cdot f \geq 0, \; \text{si} \; V < m
 \end{cases}
 .\]
 Entonces, $\displaystyle \left\{ m \leq V \leq M\right\}  $ es positivamente invariante. 
 \end{colorary}
+\begin{proof}
+	Por la proposición anterior tenemos que $\displaystyle \left\{ V \leq M\right\}  $ es positivamente invariante. Por otro lado, Tenemos que $\displaystyle \tilde{V}:=- V $ y $\displaystyle V_{0}=-m $ cumplen que
+	\[\nabla \tilde{V} \cdot f = -\nabla V \cdot f \leq 0, \; \text{en} \; \left\{ V<m\right\} = \left\{ \tilde{V} > V_{0}\right\}  .\]
+	Por la proposición anterior tenemos que $\displaystyle \left\{ V \geq m\right\} = \left\{ \tilde{V} \leq V_{0}\right\}  $ es un conjunto positivamente invariante. Finalmente, por una observación anterior tenemos que $\displaystyle \left\{ m \leq V\leq M\right\} = \left\{ V \leq M\right\} \cap \left\{ V \geq m\right\}  $ es positivamente invariante. 
+\end{proof}
+
 \begin{eg}[Problema 47]
 Consideremos el sistema 
 \[
@@ -133,8 +174,8 @@ Veamos que $\displaystyle B_{R} $ es positivamente invariante para $\displaystyl
 \[\nabla V \cdot f = 2y^{2}\left(1-x^{2}-y^{2}\right) \leq 0,\]
 si $\displaystyle R \geq 1 $. 
 \end{eg}
-\section{Criterios geométricos}
-\begin{definition}[Abierto $\displaystyle \mathcal{C}^k $]
+\subsection{Criterios geométricos en la frontera}
+\begin{definition}[Conjunto abierto $\displaystyle \mathcal{C}^k $ en un punto]
 Se dice que un abierto $\displaystyle U\subset \R^{n} $ es de \textbf{clase} $\displaystyle \mathcal{C}^{k} $, con $\displaystyle k \in \N $, en el punto $\displaystyle \overline{z}\in \partial U $ si existe $\displaystyle \epsilon > 0 $ y $\displaystyle H \in \mathcal{C}^{k}\left(\R^{n}, \R\right) $ tal que $\displaystyle \nabla H\left(\overline{z}\right)\neq 0 $ y 
 \[
 \begin{cases}
@@ -143,13 +184,15 @@ Se dice que un abierto $\displaystyle U\subset \R^{n} $ es de \textbf{clase} $\d
 \end{cases}
 .\]
 \end{definition}
-\begin{observation}
-El vector normal (exterior unitario) a $\displaystyle U $ en $\displaystyle \overline{z} $ es
-\[\nu\left(\overline{z}\right)=\frac{\nabla H\left(\overline{z}\right)}{ \left|\nabla H\left(\overline{z}\right)\right|} .\]
-\end{observation}
-\begin{notation}
+\begin{notation}[Conjunto abierto $\displaystyle \mathcal{C}^k $]
 Decimos que el abierto $\displaystyle U $ es de clase $\displaystyle \mathcal{C}^{k} $ si lo es en cada punto de $\displaystyle \partial U $.
 \end{notation}
+\begin{observation}[Vector normal exterior unitario]
+El vector normal (exterior unitario) a $\displaystyle U $ en $\displaystyle \overline{z} $ es
+\[\nu\left(\overline{z}\right)=\frac{\nabla H\left(\overline{z}\right)}{ \left|\nabla H\left(\overline{z}\right)\right|} ,\]
+puesto que $\displaystyle \partial U $ es localmente conjunto de nivel de $\displaystyle H $ con $\displaystyle \nabla H\left(\overline{z}\right)\neq 0 $ y $\displaystyle H $ negativa en el interior de $\displaystyle U $.
+\end{observation}
+
 \begin{eg}
 Un cuadrado en $\displaystyle \R^{2} $ no es $\displaystyle \mathcal{C}^{k} $ por los vértices. 
 % Desarrollar más el ejemplo.

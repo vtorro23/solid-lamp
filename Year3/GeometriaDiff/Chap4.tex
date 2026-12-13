@@ -618,21 +618,108 @@ Así, nos queda $\displaystyle eg-f^{2}=\mathcal{F}\left(E,G,F\right) $ por lo q
 	En coordenadas ortogonales \footnote{Recordamos que son aquellas en las que $\displaystyle F = 0 $, es decir, $\displaystyle I = \begin{pmatrix}  E & 0 \\ 0 & G \end{pmatrix} $ y siempre existen.} se tiene 
 	\[K = -\frac{1}{2\sqrt{EG}}\left(\left(\frac{E_{v}}{\sqrt{EG}}\right)_{v}+\left(\frac{G_{u}}{\sqrt{EG}}\right)_{u}\right) .\]
 \end{theorem}
-\begin{proof}
-Los símbolos de Christoffel nos salen 
-\[\begin{pmatrix} \Gamma^{1}_{11} \\ \Gamma^{2}_{11} \end{pmatrix}=\begin{pmatrix} E & 0 \\ 0 & G \end{pmatrix}^{-1}\begin{pmatrix} \frac{1}{2}E_{u} \\ -\frac{1}{2}E_{v} \end{pmatrix} =\begin{pmatrix} \frac{E_{u}}{2E} \\ -\frac{E_{v}}{2G} \end{pmatrix} .\]
-\[\begin{pmatrix} \Gamma^{1}_{12}\\ \Gamma^{2}_{12} \end{pmatrix}=\begin{pmatrix} E & 0 \\ 0 & G \end{pmatrix}^{-1}\begin{pmatrix} \frac{1}{2}E_{v} \\ \frac{1}{2}G_{u} \end{pmatrix}=\begin{pmatrix} \frac{E_{v}}{2E} \\ \frac{G_{u}}{2G} \end{pmatrix} .\]
-\[\begin{pmatrix} \Gamma^{1}_{22} \\ \Gamma^{2}_{22} \end{pmatrix}=\begin{pmatrix} E & 0 \\ 0 & G \end{pmatrix}^{-1}\begin{pmatrix} -\frac{1}{2}G_{u} \\ \frac{1}{2}G_{v} \end{pmatrix}=\begin{pmatrix} -\frac{G_{u}}{2E} \\ \frac{G_{v}}{2G} \end{pmatrix} .\]
-Tenemos pues que, 
-\[
-\begin{split}
-	\left(-\frac{E_{v}}{2G}G\right)_{v}-\left(\frac{G_{u}}{2G}G\right)_{u} = & eg-f^{2}  .
-\end{split}
-\]
+%\begin{proof}
+%Los símbolos de Christoffel nos salen 
+%\[\begin{pmatrix} \Gamma^{1}_{11} \\ \Gamma^{2}_{11} \end{pmatrix}=\begin{pmatrix} E & 0 \\ 0 & G \end{pmatrix}^{-1}\begin{pmatrix} \frac{1}{2}E_{u} \\ -\frac{1}{2}E_{v} \end{pmatrix} =\begin{pmatrix} \frac{E_{u}}{2E} \\ -\frac{E_{v}}{2G} \end{pmatrix} .\]
+%\[\begin{pmatrix} \Gamma^{1}_{12}\\ \Gamma^{2}_{12} \end{pmatrix}=\begin{pmatrix} E & 0 \\ 0 & G \end{pmatrix}^{-1}\begin{pmatrix} \frac{1}{2}E_{v} \\ \frac{1}{2}G_{u} \end{pmatrix}=\begin{pmatrix} %\frac{E_{v}}{2E} \\ \frac{G_{u}}{2G} \end{pmatrix} .\]
+%\[\begin{pmatrix} \Gamma^{1}_{22} \\ \Gamma^{2}_{22} \end{pmatrix}=\begin{pmatrix} E & 0 \\ 0 & G \end{pmatrix}^{-1}\begin{pmatrix} -\frac{1}{2}G_{u} \\ \frac{1}{2}G_{v} \end{pmatrix}=\begin{pmatrix%} -\frac{G_{u}}{2E} \\ \frac{G_{v}}{2G} \end{pmatrix} .\]
+%Tenemos pues que, 
+%\[
+%\begin{split}
+	%\left(-\frac{E_{v}}{2G}G\right)_{v}-\left(\frac{G_{u}}{2G}G\right)_{u} = & eg-f^{2}  .
+%\end{split}
+%\]
 % copiar de la foto
+%\end{proof}
+\begin{proof}
+Sea $\mathbf{x}(u,v)$ una parametrización ortogonal de una superficie regular, de manera que los coeficientes de la primera forma fundamental satisfacen $F = \langle \mathbf{x}_u, \mathbf{x}_v \rangle = 0$, $E = \langle \mathbf{x}_u, \mathbf{x}_u \rangle > 0$ y $G = \langle \mathbf{x}_v, \mathbf{x}_v \rangle > 0$.
+
+\paragraph{Paso 1: Cálculo de los símbolos de Christoffel.}
+Recordemos que los símbolos de Christoffel $\Gamma_{ij}^k$ ($i,j,k \in \{1,2\}$) vienen determinados por los sistemas lineales derivados de las derivadas parciales de los coeficientes métricos:
+\[
+\begin{pmatrix} E & F \\ F & G \end{pmatrix}
+\begin{pmatrix} \Gamma_{11}^1 \\ \Gamma_{11}^2 \end{pmatrix}
+=
+\begin{pmatrix} \frac{1}{2} E_u \\ F_u - \frac{1}{2} E_v \end{pmatrix},
+\quad
+\begin{pmatrix} E & F \\ F & G \end{pmatrix}
+\begin{pmatrix} \Gamma_{12}^1 \\ \Gamma_{12}^2 \end{pmatrix}
+=
+\begin{pmatrix} \frac{1}{2} E_v \\ \frac{1}{2} G_u \end{pmatrix},
+\quad
+\begin{pmatrix} E & F \\ F & G \end{pmatrix}
+\begin{pmatrix} \Gamma_{22}^1 \\ \Gamma_{22}^2 \end{pmatrix}
+=
+\begin{pmatrix} F_v - \frac{1}{2} G_u \\ \frac{1}{2} G_v \end{pmatrix}.
+\]
+Al imponer la condición de ortogonalidad $F = 0$, la matriz de la primera forma fundamental es diagonal y su inversa es
+\[
+\begin{pmatrix} E & 0 \\ 0 & G \end{pmatrix}^{-1} = \begin{pmatrix} \frac{1}{E} & 0 \\ 0 & \frac{1}{G} \end{pmatrix}.
+\]
+Sustituyendo $F = 0$ en cada sistema obtenemos explícitamente todos los símbolos de Christoffel (usando la simetría $\Gamma_{12}^k = \Gamma_{21}^k$):
+\begin{align*}
+\begin{pmatrix} \Gamma_{11}^1 \\ \Gamma_{11}^2 \end{pmatrix} &= \begin{pmatrix} E & 0 \\ 0 & G \end{pmatrix}^{-1} \begin{pmatrix} \frac{1}{2} E_u \\ -\frac{1}{2} E_v \end{pmatrix} = \begin{pmatrix} \frac{E_u}{2E} \\[6pt] -\frac{E_v}{2G} \end{pmatrix}, \\[8pt]
+\begin{pmatrix} \Gamma_{12}^1 \\ \Gamma_{12}^2 \end{pmatrix} &= \begin{pmatrix} E & 0 \\ 0 & G \end{pmatrix}^{-1} \begin{pmatrix} \frac{1}{2} E_v \\ \frac{1}{2} G_u \end{pmatrix} = \begin{pmatrix} \frac{E_v}{2E} \\[6pt] \frac{G_u}{2G} \end{pmatrix}, \\[8pt]
+\begin{pmatrix} \Gamma_{22}^1 \\ \Gamma_{22}^2 \end{pmatrix} &= \begin{pmatrix} E & 0 \\ 0 & G \end{pmatrix}^{-1} \begin{pmatrix} -\frac{1}{2} G_u \\ \frac{1}{2} G_v \end{pmatrix} = \begin{pmatrix} -\frac{G_u}{2E} \\[6pt] \frac{G_v}{2G} \end{pmatrix}.
+\end{align*}
+
+\paragraph{Paso 2: Aplicación de la ecuación de Gauss.}
+Por las ecuaciones de compatibilidad de Gauss para una superficie, el determinante de la segunda forma fundamental $eg - f^2$ se relaciona con los símbolos de Christoffel mediante la identidad
+\[
+(\Gamma_{11}^2)_v - (\Gamma_{12}^2)_u + \Gamma_{11}^1 \Gamma_{12}^2 + \Gamma_{11}^2 \Gamma_{22}^2 - \Gamma_{12}^1 \Gamma_{11}^2 - (\Gamma_{12}^2)^2 = \frac{eg - f^2}{E} \quad \text{(o equivalentemente } G\text{)}.
+\]
+Más directamente, multiplicando por $G$ (usando la relación $R_{121}^2 G = eg - f^2$, donde $R_{121}^2 = (\Gamma_{11}^2)_v - (\Gamma_{12}^2)_u + \Gamma_{11}^1 \Gamma_{12}^2 + \Gamma_{11}^2 \Gamma_{22}^2 - \Gamma_{12}^1 \Gamma_{11}^2 - (\Gamma_{12}^2)^2$), sustituimos los valores calculados en el Paso 1. Observemos primero los términos cuadráticos en los símbolos de Christoffel:
+\begin{align*}
+\Gamma_{11}^1 \Gamma_{12}^2 + \Gamma_{11}^2 \Gamma_{22}^2 - \Gamma_{12}^1 \Gamma_{11}^2 - (\Gamma_{12}^2)^2 
+&= \left(\frac{E_u}{2E}\right)\left(\frac{G_u}{2G}\right) + \left(-\frac{E_v}{2G}\right)\left(\frac{G_v}{2G}\right) - \left(\frac{E_v}{2E}\right)\left(-\frac{E_v}{2G}\right) - \left(\frac{G_u}{2G}\right)^2 \\
+&= \frac{E_u G_u}{4EG} - \frac{E_v G_v}{4G^2} + \frac{E_v^2}{4EG} - \frac{G_u^2}{4G^2}.
+\end{align*}
+Multiplicando esta expresión por $G$ se tiene:
+\[
+G \left( \Gamma_{11}^1 \Gamma_{12}^2 + \Gamma_{11}^2 \Gamma_{22}^2 - \Gamma_{12}^1 \Gamma_{11}^2 - (\Gamma_{12}^2)^2 \right) = \frac{E_u G_u}{4E} - \frac{E_v G_v}{4G} + \frac{E_v^2}{4E} - \frac{G_u^2}{4G}.
+\]
+Por otra parte, para los términos con derivadas parciales aplicamos la regla del producto:
+\begin{align*}
+G(\Gamma_{11}^2)_v - G(\Gamma_{12}^2)_u 
+&= \left( G \Gamma_{11}^2 \right)_v - G_v \Gamma_{11}^2 - \left( G \Gamma_{12}^2 \right)_u + G_u \Gamma_{12}^2 \\
+&= \left( -\frac{E_v}{2} \right)_v - G_v \left( -\frac{E_v}{2G} \right) - \left( \frac{G_u}{2} \right)_u + G_u \left( \frac{G_u}{2G} \right) \\
+&= -\frac{1}{2} E_{vv} + \frac{E_v G_v}{2G} - \frac{1}{2} G_{uu} + \frac{G_u^2}{2G}.
+\end{align*}
+Sumando ambas contribuciones obtenemos $eg - f^2 = G R_{121}^2$:
+\begin{align*}
+eg - f^2 
+&= -\frac{1}{2} E_{vv} - \frac{1}{2} G_{uu} + \left( \frac{E_v G_v}{2G} - \frac{E_v G_v}{4G} \right) + \left( \frac{G_u^2}{2G} - \frac{G_u^2}{4G} \right) + \frac{E_u G_u}{4E} + \frac{E_v^2}{4E} \\
+&= -\frac{1}{2} (E_{vv} + G_{uu}) + \frac{E_v^2}{4E} + \frac{E_v G_v}{4G} + \frac{E_u G_u}{4E} + \frac{G_u^2}{4G}.
+\end{align*}
+
+\paragraph{Paso 3: Simplificación final para la curvatura de Gauss $K$.}
+Calculamos ahora la expresión del lado derecho del enunciado desarrollando las derivadas respecto a $v$ y $u$:
+\begin{align*}
+\left( \frac{E_v}{\sqrt{EG}} \right)_v 
+&= \frac{E_{vv}\sqrt{EG} - E_v \frac{E_v G + E G_v}{2\sqrt{EG}}}{EG} 
+= \frac{E_{vv}}{\sqrt{EG}} - \frac{E_v^2}{2E\sqrt{EG}} - \frac{E_v G_v}{2G\sqrt{EG}}, \\[8pt]
+\left( \frac{G_u}{\sqrt{EG}} \right)_u 
+&= \frac{G_{uu}\sqrt{EG} - G_u \frac{E_u G + E G_u}{2\sqrt{EG}}}{EG} 
+= \frac{G_{uu}}{\sqrt{EG}} - \frac{E_u G_u}{2E\sqrt{EG}} - \frac{G_u^2}{2G\sqrt{EG}}.
+\end{align*}
+Sumando ambas derivadas y multiplicando por $-\frac{1}{2}\sqrt{EG}$ resulta:
+\begin{align*}
+-\frac{1}{2}\sqrt{EG} \left( \left( \frac{E_v}{\sqrt{EG}} \right)_v + \left( \frac{G_u}{\sqrt{EG}} \right)_u \right)
+&= -\frac{1}{2}(E_{vv} + G_{uu}) + \frac{E_v^2}{4E} + \frac{E_v G_v}{4G} + \frac{E_u G_u}{4E} + \frac{G_u^2}{4G} \\
+&= eg - f^2.
+\end{align*}
+Finalmente, recordando que en coordenadas ortogonales ($F = 0$) la curvatura de Gauss $K$ viene dada por
+\[
+K = \frac{eg - f^2}{EG - F^2} = \frac{eg - f^2}{EG},
+\]
+dividimos la igualdad anterior por $EG$ y concluimos que
+\[
+K = -\frac{1}{2\sqrt{EG}} \left( \left( \frac{E_v}{\sqrt{EG}} \right)_v + \left( \frac{G_u}{\sqrt{EG}} \right)_u \right). \qedhere
+\]
 \end{proof}
+
 \begin{eg}[Superficie de revolución]
-	Consideremos la superficie de revolución generada por $\displaystyle \gamma\left(v\right)=\left(r\left(v\right), z\left(v\right)\right) $. Distinguimos varios casos:
+	Consideremos la superficie de revolución generada por la curva $\displaystyle \gamma\left(v\right)=\left(r\left(v\right), z\left(v\right)\right) $. Distinguimos varios casos:
 	\begin{itemize}
 		\item Si $\displaystyle \gamma\left(s\right) $ p.p.a se tiene que $\displaystyle I = \begin{pmatrix} r\left(v\right)^{2} & 0 \\ 0 & 1 \end{pmatrix} $. En este caso tenemos que, aplicando la fórmula del teorema anterior, por ser $\displaystyle G \equiv 1 $,
 			\[K = \frac{E^{2}_{v}}{4E^{2}}-\frac{E_{vv}}{2E} .\]
@@ -644,28 +731,47 @@ Tenemos pues que,
 	\end{itemize}
 \end{eg}
 \begin{eg}[Toro]
-	Como $\displaystyle \gamma\left(s\right)=\left(2 + \cos s, \sin s\right) $, por el ejemplo anterior tenemos que
+	Como caso particular del ejemplo anterior, dado que el toro se puede considerar como la superficie de revolución generada por la curva $\displaystyle \gamma\left(s\right)=\left(2 + \cos s, \sin s\right) $, tendremos que
 	\[K = -\frac{r''\left(s\right)}{r\left(s\right)}=\frac{\cos s}{2 + \cos s} .\]
 \end{eg}
 % 2 / 12 / 26
 \begin{eg}[Coordenadas conformes]
-	Tenemos que $\displaystyle I = \begin{pmatrix} E & 0 \\ 0 & E \end{pmatrix}=\mu Id $ con $\displaystyle \mu = \lambda^{2} > 0 $. Si $\displaystyle \lambda = e^{\varphi} $ y $\displaystyle \varphi = \log \lambda \in \mathcal{C}^{\infty }\left(U\right) $, nos queda $\displaystyle I = \begin{pmatrix} e^{2\varphi} & 0 \\ 0 & e^{2\varphi } \end{pmatrix} $. Así, tenemos que 
-	\[K = -\frac{1}{2E}\left(\left(\frac{E_{v}}{E}\right)_{v}+\left(\frac{E_{u}}{E}\right)_{u}\right) = -\frac{1}{2e^{2\varphi}}\left(\left(\frac{e^{2\varphi}2\varphi_{v}}{e^{2\varphi}}\right)_{v} + \left(\frac{ e^{2\varphi }2\varph_{u}}{e^{2\varphi }}\right)_{u}\right)  = -\frac{1}{e^{2\varphi}} \left(\varphi_{vv} + \varphi_{uu}\right)=-e^{-2\varphi}\Delta \varphi,\]
+	Sabemos que en coordenadas conformes,
+	\[ I = \begin{pmatrix} E & 0 \\ 0 & E \end{pmatrix}=\mu Id, \; \; \text{con} \; \mu = \lambda^{2} > 0.\]
+	Si $\displaystyle \lambda = e^{\varphi} $ y $\displaystyle \varphi = \log \lambda \in \mathcal{C}^{\infty }\left(U\right) $, nos queda 
+	\[I = \begin{pmatrix} e^{2\varphi} & 0 \\ 0 & e^{2\varphi } \end{pmatrix} .\]
+	Así, tenemos que 
+	\[
+	\begin{split}
+		K = & -\frac{1}{2E}\left(\left(\frac{E_{v}}{E}\right)_{v}+\left(\frac{E_{u}}{E}\right)_{u}\right) = -\frac{1}{2e^{2\varphi}}\left(\left(\frac{e^{2\varphi}2\varphi_{v}}{e^{2\varphi}}\right)_{v} + \left(\frac{ e^{2\varphi }2\varph_{u}}{e^{2\varphi }}\right)_{u}\right)  \\
+		= &  -\frac{1}{e^{2\varphi}} \left(\varphi_{vv} + \varphi_{uu}\right)=-e^{-2\varphi}\Delta \varphi ,
+	\end{split}
+	\]
+	
 donde $\displaystyle \Delta  $ es el Laplaciano.
 \end{eg}
-\begin{eg}
+\begin{eg}[Esfera]
 En $\displaystyle \mathbb{S}^{2} $ con las coordenadas, 
-\[ \textbf{x} \left(u,v\right)=\left(\frac{2u}{1 +u^{2}+v^{2}}, \frac{2v}{1 + u^{2}+v^{2}}, \frac{u^{2}+v^{2}-1}{1 + u^{2}+v^{2}}\right) .\]
-Así, nos queda
+\[ \textbf{x} \left(u,v\right)=\left(\frac{2u}{1 +u^{2}+v^{2}}, \frac{2v}{1 + u^{2}+v^{2}}, \frac{u^{2}+v^{2}-1}{1 + u^{2}+v^{2}}\right) ,\]
+tenemos que
 \[I = \begin{pmatrix} \frac{4}{\left(1 + u^{2}+v^{2}\right)^{2}} & 0 \\ 0 & \frac{4}{\left(1 +u^{2}+v^{2}\right)^{2}} \end{pmatrix} .\]
-Con $\displaystyle e^{\varphi}=\frac{4}{\left(1 +u^{2}+v^{2}\right)^{2}} $ nos queda
+Por lo que son coordenadas conformes. Aplicando los cálculos del ejemplo anterior, con $\displaystyle e^{\varphi}=\frac{4}{\left(1 +u^{2}+v^{2}\right)^{2}} $ nos queda
 \[\varphi = \frac{1}{2}\log\frac{4}{\left(1 +u^{2}+v^{2}\right)^{2}}=\log 2 -\log\left(1 +u^{2}+v^{2}\right) .\]
-% calcular la curvatura como en el ejemplo anterior, está en la foto
+Es sencillo ver que, 
+\[\varphi_{uu}= \frac{-2+2u^{2}-2v^{2}}{\left(1 +u^{2}+v^{2}\right)^{2}} \quad \text{y} \quad \varphi_{vv} = \frac{-2+2v^{2}-2u^{2}}{\left(1+u^{2}+v^{2}\right)^{2}}.\]
+Por tanto, 
+\[\Delta \varphi=-\frac{4}{\left(1 +u^{2}+v^{2}\right)} .\]
+Calculando la curvatura con la ecuación calculada en el ejemplo anterior:
+\[K = -e^{-2\varphi}\Delta\varphi=-\frac{1}{\frac{4}{\left(1 +u^{2}+v^{2}\right)^{2}}}\frac{-4}{\left(1+u^{2}+v^{2}\right)^{2}}=1 .\]
 \end{eg}
 % 3/12/26
 \section{La curvatura geodésica es intrínseca}
-Consideremos $\displaystyle \alpha\left(s\right)= \textbf{x} \left(u\left(s\right), v\left(s\right)\right) $ p.p.a, recordamos que dado el triedro de Darboux, $\displaystyle \left\{ \hat{t}, v, N\right\}  $, $\displaystyle \textbf{k} _{\alpha }=\frac{d\hat{t}}{d s} $ y $\displaystyle \kappa_{g}=\left\langle \frac{d\hat{t}}{d s}, v \right\rangle  $. También para una curva $\displaystyle \alpha\left(t\right) $ regular,
-\[\kappa_{g}=\frac{\det\left(\alpha', \alpha'', N\right)}{\|\alpha'\|^{3}} .\]
+Sea $\displaystyle S $ una superficie regular parametrizada por $\displaystyle \textbf{x} \left(u,v\right) $ y $\displaystyle \alpha\left(s\right)= \textbf{x} \left(u\left(s\right), v\left(s\right)\right) $ una curva p.p.a sobre $\displaystyle S $. Recordamos que dado el triedro de Darboux, $\displaystyle \left\{ \hat{t}, V, N\right\}  $:
+\begin{itemize}
+\item $\displaystyle \textbf{k} _{\alpha }=\frac{d\hat{t}}{d s} $.
+\item $\displaystyle \kappa_{g}=\left\langle \frac{d\hat{t}}{d s}, v \right\rangle  $.
+\item Para una curva $\displaystyle \alpha\left(t\right) $ regular se tenía que $\displaystyle \kappa_{g}=\frac{\det\left(\alpha', \alpha'', N\right)}{\|\alpha'\|^{3}} $.
+\end{itemize}
 \begin{prop}
 La curvatura geodésica $\displaystyle \kappa_{g} $ es intrínseca. 
 \end{prop}
@@ -674,7 +780,7 @@ Tenemos que $\displaystyle \alpha\left(t\right)= \textbf{x} \left(u\left(t\right
 \[\alpha'' = \left(u'' + \Gamma^{1}_{11}u'^{2} + 2\Gamma^{1}_{12}u'v' + \Gamma^{1}_{22}v'^{2}\right) \textbf{x} _{u} + \left(v'' + \Gamma^{2}_{11}u'^{2} + 2\Gamma^{2}_{12}u'v'
 +\Gamma^{2}_{22}v'^{2}\right) \textbf{x} _{v} 
 +\left(eu'^{2} + 2fu'v' + gv'^{2}\right)N.\]
-Tenemos que, llamando $\displaystyle \alpha'' = A \textbf{x} _{u} + B \textbf{x} _{v} + C N $, tenemos que 
+Llamando $\displaystyle \alpha'' = A \textbf{x} _{u} + B \textbf{x} _{v} + C N $, tenemos que 
 \[
 \begin{split}
 	\det\left(\alpha', \alpha'', N\right)= &\begin{vmatrix} u' & A & 0 \\ v' & B & 0 \\ 0 & C & 1\end{vmatrix} \det\left( \textbf{x} _{u}, \textbf{x} _{v}, N\right)=\begin{vmatrix} u' & A \\ v' & B \end{vmatrix} \left\langle \textbf{x} _{u} \times \textbf{x} _{v}, \frac{ \textbf{x} _{u} \times \textbf{x} _{v}}{\| \textbf{x} _{u} \times \textbf{x} _{v}\|} \right\rangle\\
@@ -684,15 +790,13 @@ Tenemos que, llamando $\displaystyle \alpha'' = A \textbf{x} _{u} + B \textbf{x}
 Esta última fórmula es intrínseca puesto que $\displaystyle A $ y $\displaystyle B $ son intrínsecos. 
 \end{proof}
 \begin{prop}
-	En coordenadas ortogonales en las que $\displaystyle I = \begin{pmatrix} E & 0 \\ 0 & G \end{pmatrix} $, es decir, $\displaystyle F \equiv 0 $, entonces
-	\[\kappa_{g}=\frac{1}{2\sqrt{EG}}\left(G_{u}\frac{dv}{d s} - E_{v}\frac{du}{d s}\right)+\frac{d\theta }{d s} .\]
-	% cambiar la v por V cuando estamos hablando del triedro
+	En coordenadas ortogonales \footnote{Recordamos que en coordenadas ortogonales se tiene que$\displaystyle I = \begin{pmatrix} E & 0 \\ 0 & G \end{pmatrix} $, es decir, $\displaystyle F \equiv 0 $.} 
+	\[\kappa_{g}=\frac{1}{2\sqrt{EG}}\left(G_{u}\frac{dv}{d s} - E_{v}\frac{du}{d s}\right)+\frac{d\theta }{d s} ,\]
+	donde $\displaystyle \theta\left(s\right)=\widehat{\alpha'\left(s\right), \vec{e}_{1}} $. 
 \end{prop}
-\begin{observation}
-Generaliza la curvatura de curvas planas. En efecto, si $\displaystyle S = \R^{2} $ es un plano, tenemos que $\displaystyle \kappa_{\alpha }=\frac{d\theta }{d s} $, tenemos $\displaystyle \kappa_{g}=0 +\frac{d\theta }{d s}=\kappa_{\alpha } $ y $\displaystyle \theta\left(s\right)=\widehat{\alpha'\left(s\right), \vec{e}_{1}} $. 
-\end{observation}
+
 \begin{proof}
-Tenemos que $\displaystyle E_{1}= \frac{ \textbf{x} _{u}}{\sqrt{E}} $ y $\displaystyle E_{2}= \frac{ \textbf{x} _{v}}{\sqrt{G}} $ forman una base ortonormal. Así, tenemos que $\displaystyle \theta\left(s\right)=\widehat{\hat{t}\left(s\right), E_{1}} $, por lo que 
+Tenemos que $\displaystyle E_{1}= \frac{ \textbf{x} _{u}}{\sqrt{E}} $ y $\displaystyle E_{2}= \frac{ \textbf{x} _{v}}{\sqrt{G}} $ forman una base ortonormal. Podemos escribir 
 \[\hat{t}\left(s\right)=\cos\theta\left(s\right)E_{1}+\sin\theta\left(s\right)E_{2} \quad \text{y} \quad V\left(s\right)=-\sin\theta\left(s\right)E_{1}+\cos\theta\left(s\right)E_{2} .\]
 Así, tenemos que 
 \[
@@ -703,7 +807,7 @@ Así, tenemos que
 	= & \frac{d\theta }{d s} + \cos ^{2}\theta\left\langle \frac{dE_{1}}{d s}, E_{2} \right\rangle +\sin ^{2}\theta \left\langle \frac{dE_{1}}{d s}, E_{2} \right\rangle = \frac{d\theta }{d s} + \left\langle \frac{dE_{1}}{d s}, E_{2} \right\rangle .
 \end{split}
 \]
-Podemos ver que 
+Finalmente, 
 \[
 \begin{split}
 	\left\langle \frac{dE_{1}}{d s}, E_{2} \right\rangle = & \left\langle \left(\frac{ \textbf{x} _{u}}{\sqrt{E}}\right)_{u}\frac{du}{d s} + \left( \frac{ \textbf{x} _{u}}{\sqrt{E}}\right)_{v}\frac{dv}{d s}, \frac{ \textbf{x} _{v}}{\sqrt{G}} \right\rangle \\
@@ -714,10 +818,13 @@ Podemos ver que
 \end{split}
 \]
 \end{proof}
+\begin{observation}
+El resultado anterior generaliza la curvatura de curvas planas. En efecto, si $\displaystyle S = \R^{2} $ es un plano, tenemos que $\displaystyle \kappa_{\alpha }=\frac{d\theta }{d s}=\kappa_{g} $ y $\displaystyle \theta\left(s\right)=\widehat{\alpha'\left(s\right), \vec{e}_{1}} $. 
+\end{observation}
 \begin{eg}[Superficie de revolución, Ejercicio 6 de la Hoja 6]
 Consideremos la superficie de revolución generada por $\displaystyle \gamma\left(v\right)=\left(r\left(v\right), z\left(v\right)\right) $ y parametrizada por 
 \[ \textbf{x} \left(\varphi, v\right)=\left(\cos\varphi r\left(v\right), \sin\varphi r\left(v\right), z\left(v\right)\right) .\]
-Estas coordenadas son ortogonales y además sólo dependen de $\displaystyle v $. Tenemos que 
+Por cálculos hechos en ejemplos anteriores sabemos que estas coordenadas son ortogonales y además sólo dependen de $\displaystyle v $. Así,  
 \[K = -\frac{1}{2\sqrt{EG}}\left(\left(\frac{E_{v}}{\sqrt{EG}}\right)_{v} + \left(\frac{G_{u}}{\sqrt{EG}}\right)_{u}\right)=-\frac{1}{2\sqrt{EG}}\left(\frac{E_{v}}{\sqrt{EG}}\right)_{v} .\]
 Por otro lado, 
 \[\kappa_{g}=\frac{d\theta }{d s}+\frac{1}{2\sqrt{EG}}\left(G_{u}v' -E_{v}u'\right) = \frac{d\theta }{d s}-\frac{E_{v}}{2\sqrt{EG}}\frac{du}{d s} .\]

@@ -223,4 +223,45 @@ Consideremos los siguientes ejemplos:
 \end{enumerate}
 \end{eg}
 \subsection{Cocientes y retractos}
+El ejemplo que mencionábamos antes de los cilindros, podemos verlo en otro contexto. El cilindro $\displaystyle X = \mathbb{S}^{1}\times \left[0,1\right]  $ puede verse como el cociente del cuadrado unidad $\displaystyle \left[0,1\right] \times \left[0,1\right]  $ por la relación de equivalencia $\displaystyle \left(0,t\right)\sim\left(1,t\right) $ para cada $\displaystyle t\in \left[0,1\right]  $. Si gomamos la retracción
+\[\rho : I \times I \to I \times \left\{ \frac{1}{2}\right\} : \left(x,t\right)\to \left(x, \frac{1}{2}\right) ,\]
+tenemos una deformación (dada por $\displaystyle H\left(\left(x,t\right), s\right)=\left(1-s\right)\left(x,t\right)+s\left(x, \frac{1}{2}\right) $) del cuadrado en el segmento $\displaystyle I \times \left\{ \frac{1}{2}\right\}  $. \\
+Observamos que la retracción (y la homotopía) son compatibles con la relación de equivalencia $\displaystyle \sim $ (es decir, si dos puntos están relacionados sus imágenes por la aplicación considerada son puntos también relacionados entre sí), con lo que pasan al cociente, teniéndose una retracción del cilindro en la circunferencia y pudiéndose ver que esta es retracto de deformación del cilindro.
+\begin{eg}[Banda de Möbius]
+Si definimos en $\displaystyle I \times I $ la relación
+\[\left(0,t\right)\mathcal{R}\left(1,1-t\right), \; \forall t \in I ,\]
+el cociente que obtenemos es la banda de Möbius $\displaystyle M $. Observamos que la retracción considerada anes es compatible con esta relación, así como también lo es la homotopía $\displaystyle H\left(\left(x,t\right), s\right) $ definida anteriormente. Por tanto, la circunferencia $\displaystyle \mathbb{S}^{1} $ es un retracto de deformación fuerte de $\displaystyle M $.
+\end{eg}
+\begin{observation}
+Muchos cocientes se pueden estudiar de esta forma. Escogiendo adecuadamente las retracciones y las deformaciones de un espacio $\displaystyle X $, de manera que sean compatibles con la relación de equivalencia $\displaystyle \mathcal{R} $ y así interpretables en $\displaystyle X/\mathcal{R} $.
+\end{observation}
+\begin{eg}
+Agujeros en $\displaystyle \R^{n} $.
+\end{eg}
+\subsection{Retractos y grupo fundamental}
+\begin{prop}
+Sea $\displaystyle X $ un espacio topológico, $\displaystyle A\subset X $ un subespacio y $\displaystyle \rho : X \to A\subset X $ una retracción. Entonces, si $\displaystyle a_{0}\in A $,
+\[\rho_{*}:\pi\left(X, a_{0}\right)\to \pi\left(A, a_{0}\right) ,\]
+es un epimorfismo.
+\end{prop}
+\begin{proof}
+	Recordemos que por definición de homomorfismo inducido, si $\displaystyle \left[\sigma \right] \in \pi\left(X, a_{0}\right) $, entonces $\displaystyle \rho_{*}\left(\left[\sigma \right] \right)=\left[\rho\circ\sigma \right]  $. \\
+	Sea $\displaystyle \left[\alpha \right] \in \pi\left(A, a_{0}\right) $. En particular, el lazo $\displaystyle \alpha  $ es un lazo en $\displaystyle A $ (su traza está contenida en $\displaystyle A $). Sea $\displaystyle j : A \to X $ la inclusión de $\displaystyle A $ en $\displaystyle X $. 
+	Por tanto, considerando el lazo en $\displaystyle X $ dado por $\displaystyle j\circ \alpha  $, y tomando la clase que determina en $\displaystyle \pi\left(X, a_{0}\right) $, se tiene que 
+	\[\rho_{*}\left(\left[j\circ \alpha \right] \right)=\left[\rho\circ\left(j\circ \alpha \right)\right] =\left[\alpha \right]  ,\]
+	puesto que $\displaystyle \rho\circ j = id _{A} $. 
+\end{proof}
+En el caso en que $\displaystyle A $ es retracto de deformación fuerte de $\displaystyle X $ podemos decir más: el grupo fundamental es isomorfo, vía la retracción, al de $\displaystyle X $.
+\begin{prop}
+Sea $\displaystyle X $ un espacio topológico, $\displaystyle A\subset X $ un subespacio y $\displaystyle \rho : X \to A\subset X $ una retracción. Supongamos que $\displaystyle \rho $ permite ver $\displaystyle A $ como retracto de deformación fuerte de $\displaystyle X $. Entonces, si $\displaystyle a_{0}\in A $,
+\[\rho_{*}: \pi\left(X, a_{0}\right)\to \pi\left(A, a_{0}\right) ,\]
+es un isomorfismo.
+\end{prop}
+\begin{proof}
+La relación $\displaystyle \rho \circ j = id _{A} $ se traduce en homomorfismos inducidos, por funtorialidad, en
+\[\rho_{*}\circ j_{*}= id _{\pi\left(A, a_{0}\right)} .\]
+Tenemos así que $\displaystyle j_{*} $ es inyectivo. Sabemos que $\displaystyle \rho_{*} $ es sobreyectivo por la proposición anterior. Veamos que $\displaystyle j_{*} $ es sobreyectivo. \\
+Si $\displaystyle \alpha  $ es un lazo en $\displaystyle X $ con punto base $\displaystyle a_{0} $, y como sabemos que hay una homotopía relativa a $\displaystyle A $, $\displaystyle H:id _{X}\cong j\circ \rho $, tenemos una homotopía de caminos entre dos lazos con base $\displaystyle a_{0} $, $\displaystyle \alpha\cong\left(j\circ\rho\right)\circ \alpha  $. El lazo $\displaystyle \rho\circ\alpha  $ es un lazo en $\displaystyle A $. Se tiene 
+\[j_{*}\left[\left(\rho\circ\alpha \right)\right] =\left[j\circ \left(\rho\circ\alpha \right)\right] =\left[\left(j\circ \rho\right)\circ \alpha \right] =\left[\alpha \right]  .\]
+\end{proof}
 

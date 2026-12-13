@@ -1,5 +1,5 @@
 \chapter{Funciones meromorfas y teorema de los residuos}
-\section{Básicos de funciones meromorfa}
+\section{Básicos de funciones meromorfas}
 \begin{definition}[Función meromorfa]
 Decimos que dado $\displaystyle \Omega \subset \C $ abierto, $\displaystyle f $ es \textbf{meromorfa} en $\displaystyle \Omega  $ si tiene un conjunto $\displaystyle \Lambda \subset \Omega  $ de singularidades aisladas donde $\displaystyle f $ tiene un polo y $\displaystyle f $ es holomorfa en $\displaystyle \Omega \backslash \Lambda  $.
 \end{definition}
@@ -148,7 +148,7 @@ Ahora vemos que el polo es de orden $\displaystyle 1 $ en $\displaystyle z_{0} $
 \begin{theorem}[Principio del argumento]
 Sea $\displaystyle D $ como en el teorema de los resíduos y sea $\displaystyle f \in \mathcal{M}\left(\overline{D}\right) $ tal que $\displaystyle f\left(z\right)\neq 0 $ si $\displaystyle z \in \partial D $ y que no tenga polos en $\displaystyle \partial D $. Entonces, 
 \[\frac{1}{2\pi i}\int _{\partial D}\frac{f'\left(z\right)}{f\left(z\right)} \; dz = N_{0}-N_{\infty} ,\]
-donde $\displaystyle N_{0} $ es el número de ceros en $\displaystyle D $ y $\displaystyle N_{\infty} $ es el número de polos en $\displaystyle D $. 
+donde $\displaystyle N_{0} $ es el número de ceros en $\displaystyle D $ y $\displaystyle N_{\infty} $ es el número de polos en $\displaystyle D $, ambos contados con multiplicidad. 
 \end{theorem}
 \begin{proof}
 Vamos a usar el teorema de los resíduos para $\displaystyle g\left(z\right):=\frac{f'\left(z\right)}{f\left(z\right)} $. Observamos que $\displaystyle g $ será holomorfa excepto en los ceros y polos de $\displaystyle f $. Bien sea por ser $\displaystyle f $ meromorfa o bien por el teorema de la identidad, tanto $\displaystyle N_{0} $ como $\displaystyle N_{\infty} $ son finitos. Ahora, sea $\displaystyle z_{0} $ un cero o polo de $\displaystyle f $. Definimos 
@@ -159,18 +159,18 @@ Vamos a usar el teorema de los resíduos para $\displaystyle g\left(z\right):=\f
 \end{cases}
 .\]
 Así, tenemos que 
-\[f\left(z\right)=\left(z-z_{0}\right)^{N}h\left(z\right) ,\]
+\[f\left(z\right)=\left(z-z_{0}\right)^{N_{z_{0}}}h\left(z\right) ,\]
 con $\displaystyle h $ holomorfa en un entorno de $\displaystyle z_{0} $ y $\displaystyle h\left(z_{0}\right)\neq 0 $. Así, podemos escribir
-\[\frac{f'\left(z\right)}{f\left(z\right)} = \frac{N\left(z-z_{0}\right)^{N-1}h\left(z\right)+\left(z-z_{0}\right)^{N}h\left(z\right)}{\left(z-z_{0}\right)^{N}h\left(z\right)} = \frac{N}{z-z_{0}} + \frac{h'\left(z\right)}{h\left(z\right)} .\]
-Tenemos que $\displaystyle \frac{h'}{h} $ es holomorfa en un entorno lo bastante pequeño de $\displaystyle z_{0} $. Así, $\displaystyle N = Res\left(\frac{f'}{f}, z_{0}\right) $. Se sigue que 
-\[\int _{\partial D}\frac{f'\left(z\right)}{f\left(z\right)} \; dz = 2\pi i\sum_{z_{j} \; \text{cero o polo}}Res\left(f; z_{j}\right) .\]
+\[\frac{f'\left(z\right)}{f\left(z\right)} = \frac{N_{z_{0}}\left(z-z_{0}\right)^{N_{z_{0}}-1}h\left(z\right)+\left(z-z_{0}\right)^{N_{z_{0}}}h'\left(z\right)}{\left(z-z_{0}\right)^{N_{z_{0}}}h\left(z\right)} = \frac{N_{z_{0}}}{z-z_{0}} + \frac{h'\left(z\right)}{h\left(z\right)} .\]
+Tenemos que $\displaystyle \frac{h'}{h} $ es holomorfa en un entorno lo bastante pequeño de $\displaystyle z_{0} $. Así, $\displaystyle N_{z_{0}} = Res\left(\frac{f'}{f}, z_{0}\right) $. Se sigue que 
+\[\int _{\partial D}\frac{f'\left(z\right)}{f\left(z\right)} \; dz = 2\pi i\sum_{z_{j} \; \text{cero o polo}}Res\left(f, z_{j}\right) .\]
 Por tanto, 
 \[\frac{1}{2\pi i}\int _{\partial D}\frac{f'\left(z\right)}{f\left(z\right)} \; dz= N_{0}-N_{\infty} ,\]
 contando la multiplicidad.
 \end{proof}
 A continuación veremos el teorema de Rouché. La idea de este teorema es que los ceros de funciones holomorfas contados con multiplicidad son estables bajo pequeñas perturbaciones. 
 \begin{theorem}[Teorema de Rouché]
-Sea $\displaystyle \Omega\subset\C $ abierto simplemente conexo y acotado con $\displaystyle \partial \Omega  $ curva cerrada simple de clase $\displaystyle \mathcal{C}^{1} $ a trozos. Sea $\displaystyle f,g \in \mathcal{H}\left(\overline{\Omega }\right) $ tales que 
+Sea $\displaystyle \Omega\subset\C $ abierto simplemente conexo y acotado con $\displaystyle \partial \Omega  $ curva cerrada simple de clase $\displaystyle \mathcal{C}^{1} $ a trozos. Sean $\displaystyle f,g \in \mathcal{H}\left(\overline{\Omega }\right) $ tales que 
 \[ \left|g\left(z\right)\right| < \left|f\left(z\right)\right|, \; \forall z \in \partial \Omega  .\]
 Entonces $\displaystyle f $ y $\displaystyle f + g $ tienen el mismo número de ceros (con multiplicidad) en $\displaystyle \Omega  $. 
 \end{theorem}
@@ -188,7 +188,7 @@ Por el TCD se sigue que $\displaystyle n_{t} $ es continua como función de $\di
 \begin{eg}
 Considérese para $\displaystyle n,m\in \N $, 
 \[p\left(z\right)=1 + z + \frac{z^{2}}{2!} + \cdots + \frac{z^{m}}{m!} + 3z^{n} .\]
-Nos preguntamos por el número de ceros que tiene $\displaystyle p\left(z\right) $ en $\displaystyle D\left(0,1\right) $. Cogemos las funciones
+Nos preguntamos por el número de ceros que tiene $\displaystyle p\left(z\right) $ en $\displaystyle D\left(0,1\right) $. Cogemos la función
 \[g\left(z\right)=1 + z + \frac{z^{2}}{2!} + \cdots + \frac{z^{m}}{m!} .\]
 Esta función se parece a la exponencial, podemos ver que 
 \[ \left|g\left(z\right)\right| \leq \sum^{m}_{j = 0}\frac{ \left|z\right|^{j}}{j!} = \sum^{m}_{j = 0}\frac{1}{j!}<e<3 .\]
