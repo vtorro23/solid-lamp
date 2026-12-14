@@ -69,44 +69,54 @@ De esta forma obtenemos que
 	Podemos hacer algunas observaciones:
 \begin{enumerate}
 \item Los elementos que aparecen son cantidades intrínsecas.
-\item $\displaystyle K $ es una contribución de dimensión 2. La curvatura geodésica es una contribución de dimensión 1. 
-	% mirar lo que pone en la foto porque no entiendo muy bien lo que quiere decir
+\item Podemos pensar en $\displaystyle K $ como la contribución bidimensional (caras, $\displaystyle R $), $\displaystyle \kappa_{g} $ como la distribución unidimensional (lados, $\displaystyle \partial R $) y los $\displaystyle \theta_{i} $ como contribución puntual (vértices, $\displaystyle P_{i} $). 
 \item Sale $\displaystyle \pi  $. 
 \end{enumerate}
 \end{observation}
 \begin{colorary}
 Sea $\displaystyle T\subset S $ un triángulo pequeño geodésico (es decir, los lados son geodésicas). Entonces 
 \[\alpha + \beta + \gamma = \pi + \int \int _{T}K  .\]
-% mirar foto para saber donde están los ángulos
 \end{colorary}
 \begin{proof}
 Por el teorema de Gauss-Bonnet local tenemos que 
 \[\int \int _{T}K +\int _{\partial T}\kappa_{g} +\sum^{3}_{i = 1}\theta_{i} = 2\pi  .\]
-Como son geodésicas $\displaystyle \kappa_{g}\equiv 0 $ y $\displaystyle \theta_{1}=\pi -\alpha  $, $\displaystyle \theta_{2} = \pi -\beta  $ y $\displaystyle \theta_{3}=\pi -\gamma  $, así
+Como son geodésicas $\displaystyle \kappa_{g}\equiv 0 $ y $\displaystyle \theta_{1}=\pi -\alpha  $, $\displaystyle \theta_{2} = \pi -\beta  $ y $\displaystyle \theta_{3}=\pi -\gamma  $, tenemos que
 \[\int \int _{T}K +3\pi -\alpha - \beta - \gamma = 2\pi \Rightarrow \alpha + \beta + \gamma = \int \int _{T }K +\pi  .\]
 \end{proof}
-\begin{observation}
+\begin{center}
+    \includegraphics[width=0.5\textwidth]{~/Desktop/Images/GeoDiff18.png}
+\end{center}
+\begin{observation} Podemos hacer algunas observaciones:
 \begin{enumerate}
 \item En el plano como $\displaystyle K \equiv 0 $ se tiene que $\displaystyle \alpha + \beta + \gamma = \pi  $. 
 \item En la esfera, como $\displaystyle K \equiv 1 $, 
 	\[\alpha + \beta + \gamma =\pi + area\left(T\right) .\]
-\item Si $\displaystyle K > 0 $ entonces $\displaystyle \alpha + \beta + \gamma > \pi  $. Además, $\displaystyle 0 < \alpha, \beta, \gamma < \pi  $. Por tanto, $\displaystyle area\left(T\right)<2\pi  $. Esto es interesante que en la esfera los triángulos tienen área acotada. Esto no sucede en el plano.
+\item Si $\displaystyle K > 0 $ entonces $\displaystyle \alpha + \beta + \gamma > \pi  $. Además, $\displaystyle 0 < \alpha, \beta, \gamma < \pi  $. Por tanto, $\displaystyle area\left(T\right)<2\pi  $. Por tanto, en la esfera los triángulos tienen área acotada, cosa que no sucede en el plano.
 \item Si $\displaystyle K < 0 $, tenemos que 
 	\[\alpha + \beta + \gamma = \pi -area\left(T\right) .\]
 	Así, $\displaystyle \alpha + \beta + \gamma < \pi  $. También, como $\displaystyle \alpha, \beta, \gamma > 0 $ tenemos que $\displaystyle area\left(T\right)<\pi  $. 
-\item Podemos hacer $\displaystyle T_{\epsilon }\to P_{0} $ de forma que 
-	% mirar la foto
+\item Podemos calcular la curvatura geométricamente. En efecto, dado $\displaystyle p_{0}\in S $ y $\displaystyle T_{\epsilon } $ un triángulo con $\displaystyle area\left(T_{\epsilon }\right)=\epsilon \to 0 $ y $\displaystyle T_{\epsilon }\to p_{0} $, tenemos que
+	\[\alpha_{\epsilon }+\beta_{\epsilon }+\gamma_{\epsilon }=\pi +\int \int _{T_{\epsilon }}K \sim \pi + \epsilon K\left(p_{0}\right) ,\]
+	siendo $\displaystyle \alpha_{\epsilon } $, $\displaystyle \beta_{\epsilon } $ y $\displaystyle \gamma_{\epsilon } $ los ángulos de $\displaystyle T_{\epsilon } $. Entonces no es difícil comprobar que
+	\[K\left(p_{0}\right) =\lim_{\epsilon  \to 0}\frac{\alpha_{\epsilon }+\beta_{\epsilon }+\gamma_{\epsilon }-\pi }{area\left(T_{\epsilon }\right)} .\]
 \end{enumerate}
 \end{observation}
-\section{Teorema de Gauss-Bonnet global}
-Sea $\displaystyle R \subset S $ una región no pequeña tal que $\displaystyle \partial R $ sea una curva $\displaystyle \mathcal{C}^{\infty} $ a trozos con puntos esquina. 
+\section{Teorema de Gauss-Bonnet global y característica de Euler-Poincaré}
+
+\begin{definition}[Superficie compacta con borde]
+Una \textbf{superficie compacta con borde} es $\displaystyle S\subset\R^{3} $ tal que existe una superficie regular $\displaystyle S' $ con $\displaystyle S\subset S' $, donde $\displaystyle S $ es un dominio con borde $\displaystyle \mathcal{C}^{\infty } $ a trozos. 
+\end{definition}
+\begin{notation}
+Para denotar el borde de una superficie compacta $\displaystyle S $ vamos a escribir $\displaystyle \partial S $. Es importante no confundir esto con la frontera de $\displaystyle S $.
+\end{notation}
+
+Sea $\displaystyle R \subset S $ una región compacta no pequeña tal que $\displaystyle \partial R $ sea una curva $\displaystyle \mathcal{C}^{\infty} $ a trozos con puntos esquina. 
 % mirar foto
 \begin{definition}[Triangulación]
-	Sea $\displaystyle R \subset S $ una región. Se llama \textbf{triangulación} de $\displaystyle R $ a $\displaystyle \left\{ T_{i}\right\} _{i = 1}^{N} $ de forma que:
+	Sea $\displaystyle R \subset S $ una región compacta. Se llama \textbf{triangulación} de $\displaystyle R $ a $\displaystyle \left\{ T_{i}\right\} _{i = 1}^{N} $ de forma que:
 	\begin{enumerate}
 	\item $\displaystyle \forall i = 1, \ldots, N $, $\displaystyle \textbf{x} _{i}: U_{i}\to S $ es una carta con coordenadas ortogonales.
-	\item $\displaystyle T_{i} = \textbf{x} _{i}\left(D_{i}\right) $ con $\displaystyle D_{i} $ un dominio. 
-	\item $\displaystyle R = \bigcup_{i = 1}^{N}T_{i} $.
+	\item $\displaystyle T_{i} = \textbf{x} _{i}\left(D_{i}\right) $ con $\displaystyle D_{i} $ un dominio y $\displaystyle R = \bigcup_{i = 1}^{N}T_{i} $.
 	\item $\displaystyle T_{i} $ tiene lados $\displaystyle \ell_{ij} $ y puntos esquina $\displaystyle P_{ij} $ de forma que 
 		\[ T_{i}\cap T_{j}
 		\begin{cases}
@@ -120,23 +130,37 @@ Sea $\displaystyle R \subset S $ una región no pequeña tal que $\displaystyle 
 \begin{observation}
 Se puede añadir puntos esquina con $\displaystyle \theta_{i}=0 $. 
 \end{observation}
-\begin{notation}
-$\displaystyle T_{i} $ se llaman \textbf{caras}, $\displaystyle \ell_{ij} $ se llama \textbf{aristas} o \textbf{lados}. $\displaystyle P_{ij} $ se llaman \textbf{vértices}. 
+\begin{notation} La siguiente terminología es bastante común:
+	\begin{itemize}
+	\item $\displaystyle T_{i} $ se llaman \textbf{caras}.
+	\item $\displaystyle \ell_{ij} $ se llama \textbf{aristas} o \textbf{lados}.
+	\item $\displaystyle P_{ij} $ se llaman \textbf{vértices}.
+	\end{itemize}
 \end{notation}
 \begin{theorem}
-Toda región $\displaystyle R\subset S $ tiene una triangulación. Incluso $\displaystyle R = S $ si $\displaystyle S $ es compacta.
+Toda superficie compacta admite una triangulación.
 \end{theorem}
 \begin{definition}[Carácteristica Euler-Poincaré]
-Se llama \textbf{característica de Euler Poincaré} de $\displaystyle R $ a
+	Dada una región compacta $\displaystyle R \subset S $ y una triangulación $\displaystyle \left\{ T_{i}\right\} _{i = 1}^{N} $, se llama \textbf{característica de Euler Poincaré} de $\displaystyle R $ a
 \[\chi\left(R\right) = V - a + c ,\]
 donde $\displaystyle V $ es el número de vértices, $\displaystyle a $ el número de aristas y $\displaystyle c $ el número de caras.
 \end{definition}
-\begin{theorem}
-$\displaystyle \chi\left(R\right) $ no depende de la triangulación.
+\begin{theorem} Algunas propiedades importantes de la característica Euler-Poincaré:
+	\begin{enumerate}
+	\item $\displaystyle \chi\left(R\right) $ no depende de la triangulación.
+	\item $\displaystyle \chi\left(R\right) $ se conserva bajo homeomorfismo.
+	\end{enumerate}
 \end{theorem}
-\begin{eg}
+\begin{eg} Podemos considerar los siguientes ejemplos:
+	\begin{enumerate}
+	\item \textbf{Sólidos platónicos.} Se puede comprobar que los sólidos platónicos tienen todos la misma característica de Euler. 
+	\item \textbf{Esfera o $\displaystyle \mathbb{S}^{2} $.} Tiene la misma característica de Euler-Poincaré que los sólidos platónicos. Esto se debe a que estos son triangulaciones de la esfera. 
+	\item \textbf{Disco.} Se tiene que la característica del disco unidad (en el plano) coincide con la un triángulo: $\displaystyle \chi\left(D^{2}\right)=3 - 3 + 1 = 1 $. 
+	\item \textbf{Punto.} La característica de Euler-Poincaré de un punto es 1.
+	\item \textbf{Circunferencia o $\displaystyle \mathbb{S}^{1} $.} Se puede comprobar que $\displaystyle \chi\left(\mathbb{S}^{1}\right)=0 $.
+	\end{enumerate}
 % mirar la foto de la esfera
-	Los sólidos platónicos tienen todos la misma característica de Euler y tienen el mismo número que la esfera porque son triangulaciones de la esfera.
+	
 \end{eg}
 % 11/12/26
 % mirar foto

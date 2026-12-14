@@ -212,8 +212,8 @@ Hemos conseguido este $\displaystyle \delta  $ por contuidad del flujo. Definimo
 \[ h : \left(-\delta, \delta \right)\to \R : t \to H\left(\varphi\left(t; \overline{z}\right)\right) .\]
 Esta función cumple que $\displaystyle h\left(0\right)=H\left(\overline{z}\right)=0 $. Además, 
 \[h'\left(0\right)=\nabla H\left(\varphi\left(0; \overline{z}\right)\right)f\left(\varphi\left(0; \overline{z}\right)\right)=\nabla H\left(\overline{z}\right)f\left(\overline{z}\right) = \left|H\left(\overline{z}\right)\right|f\left(\overline{z}\right)\nu\left(\overline{z}\right) < 0 .\]
-Así, existe $\displaystyle \tilde{\delta} > 0 $ tal que $\displaystyle h\left(t\right) > 0 $ si $\displaystyle t \in \left(-\tilde{\delta }, 0\right) $ y $\displaystyle h\left(t\right) > 0 $ si $\displaystyle t \in \left(0, \tilde{\delta}\right) $. 
-Así, tenemos que 
+Así, existe $\displaystyle \tilde{\delta} > 0 $ tal que $\displaystyle h\left(t\right) > 0 $ si $\displaystyle t \in \left(-\tilde{\delta }, 0\right) $ y $\displaystyle h\left(t\right) < 0 $ si $\displaystyle t \in \left(0, \tilde{\delta}\right) $. 
+Por tanto, 
 \[
 \begin{cases}
 	H\left(\varphi\left(t; \overline{z}\right)\right) > 0, \; \text{si} \; t \in \left(- \tilde{\delta}, 0\right) \\
@@ -232,10 +232,18 @@ Además sabemos que $\displaystyle \varphi\left(t; \overline{z}\right)\in B_{\ep
 Sea $\displaystyle U\subset \Omega  $ de clase $\displaystyle \mathcal{C}^{1} $ tal que $\displaystyle f \cdot \nu < 0 $ en $\displaystyle \partial U \cap \Omega  $. Entonces, $\displaystyle U $ es positivamente invariante. 
 \end{colorary}
 \begin{proof}
-Si no fuese cierto, entramos en contradicción con la proposición anterior.
+Supongamos que $\displaystyle U $ no es positivamente invariante. Entonces, existe $\displaystyle \overline{x}\in U $ tal que 
+\[ \left\{ t \in [0, \beta_{+}) \; : \; \varphi\left(t; \overline{x}\right)\not\in U\right\} \neq \emptyset .\]
+Así, podemos definir
+\[T = \inf \left\{ t \in [0, \beta_{+}) \; : \; \varphi\left(t; \overline{x}\right)\not\in U\right\}  .\]
+Dado que $\displaystyle U $ es abierto y $\displaystyle \overline{x}\in U $, por continuidad de la trayectoria se tiene que $\displaystyle T > 0 $, el flujo satisfaciendo $\displaystyle \varphi\left(t; \overline{x}\right)\in U $ para todo $\displaystyle t \in [0,T) $ y $\displaystyle \overline{z}:=\varphi\left(T; \overline{x}\right)\in \partial U \cap \Omega  $. 
+Por hipótesis se cumple que $\displaystyle f\left(\overline{z}\right) \cdot \nu\left(\overline{z}\right)<0 $, y por la proposición anterior tenemos que existe $\displaystyle \delta > 0 $ tal que $\displaystyle \varphi\left(-s,\overline{z}\right)\in \Omega \backslash \overline{U} $, $\displaystyle \forall s \in \left(0, \delta \right) $. 
+Tomando $\displaystyle s \in \left(0, \min \left\{ \delta, T\right\} \right) $, la propiedad del semigrupo implica que
+\[\varphi\left(T-s; \overline{x}\right)=\varphi\left(-s; \varphi\left(T; \overline{x}\right)\right)=\varphi\left(-s; \overline{z}\right)\in \Omega \backslash \overline{U} ,\]
+que contradice que $\displaystyle \varphi\left(t; \overline{x}\right)\in U $, $\displaystyle \forall t \in [0,T) $. 
 \end{proof}
 \begin{observation}
-Si en un punto $\displaystyle \overline{z}\in \partial U $ tenemos que $\displaystyle f\left(\overline{z}\right) \cdot \nu\left(\overline{z}\right)= 0 $, las órbitas se pueden salir de $\displaystyle U $ por el punto $\displaystyle \overline{z} $. 
+En la proposición anterior es necesario exigir la desigualdad estricta $\displaystyle f\left(\overline{z}\right) \cdot \nu\left(\overline{z}\right)<0 $. En efecto, si en un punto $\displaystyle \overline{z}\in \partial U $ tenemos que $\displaystyle f\left(\overline{z}\right) \cdot \nu\left(\overline{z}\right)= 0 $, las órbitas se pueden salir de $\displaystyle U $ por el punto $\displaystyle \overline{z} $. 
 \end{observation}
 \begin{eg}
 Un ejemplo del comportamiento de la observación anterior sería el sistema
@@ -248,13 +256,13 @@ y' = 3x^{2}
 cogiendo $\displaystyle U = \left\{ y < 0\right\}  $. Tenemos que la solución explícita del sistema es $\displaystyle \left(x\left(t\right), y\left(t\right)\right)=\left(x_{0} + t, \left(x_{0} + t\right)^{3}+y_{0}-x_{0}^{3}\right) $. La órbita que pasa por el $\displaystyle \left(0,0\right) $ es $\displaystyle y = x^{3} $ cumple que el vector normal es perpendicular a $\displaystyle f\left(0\right) $ y la solución sale afuera de $\displaystyle U $. 
 % hacer dibujo
 \end{eg}
-\begin{prop}
-	Si $\displaystyle U $ es un abierto de clase $\displaystyle \mathcal{C}^{1} $ en un punto $\displaystyle \overline{z}\in \partial U \cap \Omega  $ y $\displaystyle f \cdot \nu\leq 0 $ en $\displaystyle B_{\epsilon }\left(\overline{z}\right)\cap \partial U \cap \Omega  $, entonces existe $\displaystyle \delta > 0 $ tal que $\displaystyle \varphi\left(t; \overline{z}\right)\in \overline{U}\cap \Omega  $ si $\displaystyle t \in \left[0, \delta \right)  $. 
+\begin{prop}[Criterio local de Nagumo]
+	Si $\displaystyle U $ es un abierto de clase $\displaystyle \mathcal{C}^{1} $ en un punto $\displaystyle \overline{z}\in \partial U \cap \Omega  $ y $\displaystyle f \cdot \nu\leq 0 $ en $\displaystyle B_{\epsilon }\left(\overline{z}\right)\cap \partial U \cap \Omega  $ para cierto $\displaystyle \epsilon >0 $, entonces existe $\displaystyle \delta > 0 $ tal que $\displaystyle \varphi\left(t; \overline{z}\right)\in \overline{U}\cap \Omega  $ si $\displaystyle t \in \left[0, \delta \right)  $. 
 \end{prop}
-\begin{colorary}
+\begin{colorary}[Teorema de Nagumo]
 Sea $\displaystyle U\subset \Omega  $ un abierto de clase $\displaystyle \mathcal{C}^{1} $ tal que $\displaystyle f \cdot \nu \leq 0 $ en $\displaystyle \partial U \cap \Omega  $. Entonces, $\displaystyle \overline{U} $ es positivamente invariante. 
 \end{colorary}
-\begin{colorary}
+\begin{colorary}[Invarianza de dominios con frontera tangente al campo]
 Sea $\displaystyle U \subset \Omega  $ abierto de clase $\displaystyle \mathcal{C}^{1} $ tal que $\displaystyle f \cdot \nu = 0 $ en $\displaystyle \partial U \cap \Omega  $. Entonces, $\displaystyle \partial U $ es invariante. 
 \end{colorary}
 \begin{eg}[Problema 44]
@@ -267,6 +275,8 @@ y' = x + x^{2}
 .\]
 La recta $\displaystyle x = - 1 $ es invariante. Definimos $\displaystyle U = \left\{ x < - 1\right\}  $. Tenemos que $\displaystyle \partial U = \left\{ x = - 1\right\}  $. Tenemos que $\displaystyle \nu\left(-1,y\right)=\left(1,0\right) $ y $\displaystyle f\left(-1,y\right)=\left(0,0\right) $. De esta forma, $\displaystyle f \cdot \nu = 0 $ en $\displaystyle \partial U $. Aplicando el corolario anterior tenemos que $\displaystyle \partial U $ es invariante. 
 \end{eg}
+\subsection{Criterio negativo por evolución de volumen}
+
 \begin{prop}[Fórmula de Liouville]
 Sea $\displaystyle M \in \mathcal{C}^{1}\left(I, \R^{n \times n}\right) $ función matricial tal que $\displaystyle M' = AM $ con $\displaystyle A \in \mathcal{C}\left(I, \R^{n \times n}\right) $. Entonces, 
 \[\det\left(M\left(t\right)\right)=\det\left(M\left(0\right)\right)\exp\left(\int^{t}_{0} \traz\left(A\left(s\right)\right) \; d s\right) .\]
@@ -275,8 +285,8 @@ Sea $\displaystyle M \in \mathcal{C}^{1}\left(I, \R^{n \times n}\right) $ funci�
 Consideremos $\displaystyle x\left(t\right):=\det\left(M\left(t\right)\right) $. Se puede comprobar a partir de la definición de determinante que $\displaystyle x'\left(t\right)=\traz\left(A\left(t\right)\right)x\left(t\right) $. Esto es una EDO separable y podemos obtener la solución explícitamente, obteniendo la expresión deseada
 \[\det\left(M\left(t\right)\right)=\det\left(M\left(0\right)\right)\exp\left(\int^{t}_{0} \traz\left(A\left(s\right)\right) \; d s \right) .\]	
 \end{proof}
-\begin{theorem}
-Dado un sistema autónomo $\displaystyle x' = f\left(x\right) $, con flujo $\displaystyle \varphi\left(t; x_{0}\right) $. Si $\displaystyle E \subset \Omega  $ es medible y $\displaystyle t \in \R $ tal que $\displaystyle t \in \left(\beta_{-}\left(y\right), \beta_{+ }\left(y\right)\right) $, $\displaystyle \forall y \in E $. 
+\begin{theorem}[Evolución del volumen bajo el flujo]
+Consideremos un sistema autónomo $\displaystyle x' = f\left(x\right) $, con flujo $\displaystyle \varphi\left(t; x_{0}\right) $. Si $\displaystyle E \subset \Omega  $ es medible y $\displaystyle t \in \R $ tal que $\displaystyle t \in \left(\beta_{-}\left(y\right), \beta_{+ }\left(y\right)\right) $, $\displaystyle \forall y \in E $. 
 Entonces, 
 \[\varphi_{t}\left(E\right):= \left\{ \varphi\left(t; y\right) \; : \; y \in E\right\}  ,\]
 también es medible y además
@@ -301,36 +311,57 @@ Damos una idea de la demostración.
 	Para terminar, basta con ver que $\displaystyle \Div f\left(\varphi\left(s; z\right)\right)=\traz\left(Df\left(\varphi\left(s; z\right)\right)\right) $. 
 \end{itemize}
 \end{proof}
+\begin{proof}
+Por una parte, sabemos que $\displaystyle D_{x_{0}}\varphi $ satisface el sistema lineal matricial,
+\[
+\begin{cases}
+\frac{d}{dt}D_{x_{0}}\varphi = Df\left(\varphi\right)D_{x_{0}}\varphi \\
+D_{x_{0}}\varphi\left(0\right)=Id
+\end{cases}
+.\]
+Aplicando la fórmula de Liouville tenemos que
+\[
+\begin{split}
+	\det\left(D_{x_{0}}\varphi\left(t; \overline{x}\right)\right)= & \det\left(D_{x_{0}}\varphi\left(0; x\right)\right)\exp\left(\int^{t}_{0} \traz\left(Df\left(\varphi\left(s; x\right)\right)\right) \; d s\right) \\
+	= & \exp\left(\int^{t}_{0} \Div F\left(\varphi\left(s; x\right)\right) \; d s\right) > 0.
+\end{split}
+\]
+Por otra parte, aplicando el Teorema de Cambio de Variable con la transformación $\displaystyle z = \varphi\left(t; y\right) $ y teniendo en cuenta que $\displaystyle \det\left(D_{x_{0}}\varphi\left(t; y\right)\right) > 0 $,
+\[ \left|\varphi_{t}\left(E\right)\right| = \int _{\varphi_{t}\left(E\right)} \; dz = \int _{E} \left|\det\left(D_{x_{0}}\varphi\left(t; y\right)\right)\right| \; dy = \int _{E} \exp\left(\int^{t}_{0} \Div F\left(\varphi\left(s; y\right)\right) \; d s\right) \; d y .\]
+\end{proof}
+
 \begin{colorary}
 Sea $\displaystyle f\in \mathcal{C}^{1}\left(\Omega , \R^{n}\right) $ es tal que $\displaystyle \Div f > 0 $ en $\displaystyle U\subset \Omega  $. Entonces, no existe ningún conjunto compacto $\displaystyle P \subset U $ de medida estrictamente positiva que sea positivamente invariante. 
 \end{colorary}
 \begin{proof}
-Supongamos que sí existe este conjunto. Algunas conclusiones que podemos sacar:
-\begin{itemize}
-\item Dado $\displaystyle x_{0}\in P $, tenemos que $\displaystyle \gamma_{x_{0}}^{+ }\subset P $ por lo que $\displaystyle \beta_{+}\left(x_{0}\right)=\infty  $. También se tiene que $\displaystyle \varphi_{t}\left(P\right)\subset P $, $\displaystyle \forall t \geq 0 $. Así, debe ser que $\displaystyle \left|\varphi_{t}\left(P\right)\right|\leq \left|P\right| $. 
-\item Por otro lado, $\displaystyle \varphi\left(s; x_{0}\right)\in P $, $\displaystyle \forall s \geq 0 $ y $\displaystyle \forall x_{0}\in P \subset U $. Así, tendremos que
+Supongamos que sí existe este conjunto. 
+Para cada $\displaystyle x_{0}\in P $, tenemos que $\displaystyle \gamma_{x_{0}}^{+ }\subset P $ por lo que $\displaystyle \beta_{+}\left(x_{0}\right)=\infty  $. También se tiene que $\displaystyle \varphi_{t}\left(P\right)\subset P $, $\displaystyle \forall t \geq 0 $. Así, debe ser que $\displaystyle \left|\varphi_{t}\left(P\right)\right|\leq \left|P\right| $. 
+Por otro lado, $\displaystyle \varphi\left(s; x_{0}\right)\in P $, $\displaystyle \forall s \geq 0 $ y $\displaystyle \forall x_{0}\in P \subset U $. Así, tendremos que
 	\[\Div f\left(\varphi\left(s; z\right)\right)>0, \; \forall s \geq 0, \forall z \in P .\]
 	Por tanto, 
 	\[\exp\left(\int^{t}_{0} \Div f\left(\varphi\left(s; z\right)\right) \; d s\right) > 1, \; \forall t \geq 0, \forall z \in P .\]
 Como $\displaystyle \left|P\right|> 0 $ se tiene que 
 \[ \left|\varphi_{t}\left(P\right)\right| = \int _{P}\exp\left(\int^{t}_{0} \Div f\left(\varphi\left(s; z\right)\right) \; d s\right) \; dz > \int _{P}1 = \left|P\right|.\]
 Así, hemos obtenido una contradicción. 
-\end{itemize}
 \end{proof}
+\begin{observation}
+De manera análoga, tomando $\displaystyle t < 0 $ en el teorema anterior, si $\displaystyle \Div f < 0 $ en $\displaystyle U $, entonces $\displaystyle U $ no puede contener ningún compacto de medida positiva que sea negativamente invariante. En particular, en cualquier región donde $\displaystyle \Div f $ mantenga signo estricto constante no existe conjuntos compactos invariantes de medida no nula.
+\end{observation}
+
 \section{Conjuntos $\displaystyle \omega  $-límite}
 \begin{definition}[Conjunto $\displaystyle \omega  $-límite]
 Dado $\displaystyle \overline{x}\in \Omega  $, se define el \textbf{conjunto $\displaystyle \omega_{\pm} $-límite} de $\displaystyle \overline{x} $ para el sistema autónomo $\displaystyle x' = f\left(x\right) $ como
 \[\omega_{\pm}\left(\overline{x}\right) = \left\{ y \in \Omega \; : \; y = \lim_{k \to \infty}\varphi\left(t_{k}; \overline{x}\right) \; \text{con }t_{k}\to \pm \infty\right\}  .\]
 \end{definition}
 \begin{observation}
-Podemos hacer un par de observaciones:
-\begin{itemize}
+Podemos hacer algunas observaciones:
+\begin{enumerate}
 \item Si $\displaystyle \beta_{+}\left(\overline{x}\right)<\infty $, se tiene que $\displaystyle \omega_{+}\left(\overline{x}\right)=\emptyset $. 
 \item Si tenemos $\displaystyle \overline{x} $ e $\displaystyle \overline{y} $ tales que $\displaystyle \gamma_{\overline{x}}=\gamma_{\overline{y}} $, entonces $\displaystyle \omega_{\pm}\left(\overline{x}\right)=\omega_{\pm}\left(\overline{y}\right) $. 
 \item Si $\displaystyle \overline{x} $ es punto de equilibrio se tiene que $\displaystyle \omega_{\pm}\left(\overline{x}\right)= \left\{ \overline{x}\right\}  $. 
 \item Si $\displaystyle x_{0}\in \Omega  $ es tal que $\displaystyle \varphi\left(t; x_{0}\right)\xrightarrow{t \to \infty}\overline{x} $, entonces $\displaystyle \omega_{+ }\left(x_{0}\right)= \left\{ \overline{x}\right\}  $. 
 \item Si $\displaystyle \gamma  $ es una órbita periódica y $\displaystyle x_{0}\in \gamma  $, tendremos que $\displaystyle \omega_{\pm}\left(x_{0}\right)=\gamma  $. 
-\end{itemize}
+\end{enumerate}
 \end{observation}
 \begin{observation}
 Los conjuntos $\displaystyle \omega  $-límite pueden ser complicados. 
@@ -339,7 +370,7 @@ Los conjuntos $\displaystyle \omega  $-límite pueden ser complicados.
 Sea $\displaystyle \overline{x}\in \Omega  $ tal que $\displaystyle \gamma^{+}_{\overline{x}}\subset K\subset \Omega  $ con $\displaystyle K $ compacto. Entonces
 \begin{enumerate}
 \item $\displaystyle \omega_{+}\left(\overline{x}\right)\neq \emptyset $. 
-\item $\displaystyle \omega_{+}\left(\overline{x}\right) $ es cerrado y acotado y conexo. 
+\item $\displaystyle \omega_{+}\left(\overline{x}\right) $ es cerrado, acotado y conexo. 
 \item $\displaystyle \omega_{+ }\left(\overline{x}\right) $ es invariante. 
 \end{enumerate}
 \end{prop}
@@ -389,6 +420,8 @@ Sin pérdida de generalidad podemos suponer $\displaystyle \tau_{k}<t_{k}<\tau_{
 Así, tenemos que $\displaystyle \varphi\left(T_{k} ; x_{0}\right)\in \partial B_{2\epsilon }\left(z\right) $ que es cerrado y acotado. Así, existe una subsucesión $\displaystyle \left\{ \varphi\left(T_{k_{j}}; x_{0}\right)\right\} _{j \in \N} $ tal que $\displaystyle \varphi\left(T_{k_{j}}; x_{0}\right)\to \overline{x}\in \partial B_{2\epsilon }\left(\overline{x}\right) $. 
 Así, tenemos que $\displaystyle \overline{x}\in \omega_{+}\left(x_{0}\right)\cap \partial B_{2\epsilon }\left(z\right) $ y $\displaystyle \overline{x}\neq z $. Esto es una contradicción puesto que $\displaystyle \omega_{+}\left(x_{0}\right)= \left\{ z\right\}  $. 
 \end{proof}
+\section{Principio de invarianza de LaSalle}
+
 \begin{prop}
 	Sea un conjunto positivamente invariante $\displaystyle P\subset \Omega  $ para el sistema autónomo $\displaystyle x ' = f\left(x\right) $, y una función $\displaystyle V\in \mathcal{C}^{1}\left(\Omega, \R\right) $ tal que $\displaystyle \nabla V \cdot f \leq 0 $ en $\displaystyle P $. Entonces, para todo $\displaystyle \overline{x}\in P $ se cumple que $\displaystyle \omega_{+}\left(\overline{x}\right)\subset \left\{ \nabla V \cdot f = 0\right\}  $. 
 \end{prop}
@@ -433,6 +466,19 @@ Tenemos que $\displaystyle \varphi\left(t; \varphi\left(\tau; z\right)\right)=\v
 Veamos ahora que es abierto. 
 % terminar en casa
 \end{proof}
+\begin{proof}
+Tomamos $\displaystyle z \in \mathcal{B}_{ \overline{x}} $ y $\displaystyle s \in \left(\beta_{-}\left(z\right), \beta_{+}\left(z\right)\right) $. Entonces, por la propiedad del semigrupo del flujo se tiene que $\displaystyle \beta_{+}\left(\varphi\left(s; z\right)\right)=\beta_{+}\left(z\right)-s=\infty  $ y 
+\[\lim_{t \to \infty}\varphi\left(t; \varphi\left(s; z\right)\right)=\lim_{t \to \infty}\varphi\left(t + s; z\right)=\overline{x} .\]
+Así, $\displaystyle \gamma_{z}\subset \mathcal{B}_{\overline{x}} $ y el conjunto es invariante. \\
+Por otro lado, puesto que $\displaystyle \overline{x} $ es un punto de equilibrio asintóticamente estable, de la definición se sigue la existencia de una bola $\displaystyle B_{\eta}\left(\overline{x}\right)\subset\mathcal{B}_{\overline{x}} $, para cierto $\displaystyle \eta > 0 $. 
+Además, por la convergencia al punto de equilibrio, para cualquier $\displaystyle z\in\mathcal{B}_{\overline{x}} $ existe $\displaystyle T \geq 0 $ tal que $\displaystyle \varphi\left(T;z\right)\in B_{\frac{\eta }{2}}\left(\overline{x}\right) $. 
+Ahora, por ser abierto el dominio del flujo y continuo este respecto de las condiciones iniciales, existe $\displaystyle \delta > 0 $ con $\displaystyle B_{\delta }\left(z\right)\subset \Omega  $ tal que para todo $\displaystyle y \in B_{\delta }\left(z\right) $ se tiene que $\displaystyle \beta_{+}\left(y\right) > T $ y 
+\[\varphi\left(T; y\right)\in B_{\frac{\eta}{2}}\left(\varphi\left(T; z\right)\right)\subset B_{\eta}\left(\overline{x}\right) .\]
+En consecuencia, se tiene que $\displaystyle \beta_{+}\left(y\right)=\beta_{+}\left(\varphi\left(T; y\right)\right)+T = \infty $ y 
+\[\lim_{t \to \infty}\varphi\left(t; y\right)=\lim_{t \to \infty}\varphi\left(t-T; \varphi\left(T; y\right)\right)=\overline{x} ,\]
+por lo que $\displaystyle B_{\delta }\left(z\right)\subset\mathcal{B}_{\overline{x}} $ y $\displaystyle \mathcal{B}_{\overline{x}} $ es un conjunto abierto.
+\end{proof}
+
 \begin{theorem}[Principio de invarianza de la Salle]
 Dado $\displaystyle \overline{x}\in \Omega  $ punto de equilibrio de $\displaystyle x' = f\left(x\right) $. Sea $\displaystyle K\subset \Omega  $ compacto positivamente invariante tal que $\displaystyle \overline{x}\in \Int\left(K\right) $. Supongamos que existe $\displaystyle V \in \mathcal{C}^{1}\left(\Omega, \R\right) $ tal que 
 \begin{itemize}

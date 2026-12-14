@@ -194,6 +194,72 @@ Sea $\displaystyle \Omega \subset \C $ abierto simplemente conexo con $\displays
 \begin{proof}
 Como $\displaystyle 0 \not\in \Omega  $, la función $\displaystyle \frac{1}{z} $ es holomorfa en $\displaystyle \Omega  $. Definimos
 \[F\left(z\right)=\int _{\gamma_{z}}\frac{1}{\xi} \; d\xi ,\]
-donde $\displaystyle \gamma_{z} $ es cualquier curva de clase $\displaystyle \mathcal{C}^{1} $ a trozos en $\displaystyle \Omega  $ que conecta $\displaystyle 1 $ con $\displaystyle z $. 
+donde $\displaystyle \gamma_{z} $ es cualquier curva de clase $\displaystyle \mathcal{C}^{1} $ a trozos en $\displaystyle \Omega  $ que conecta $\displaystyle 1 $ con $\displaystyle z $. El que $\displaystyle F $ esté bien definida se debe a que $\displaystyle \Omega  $ es simplemente conexo \footnote{Es algo que deberíamos mirar más a fondo, pero no nos da tiempo.}. Ahora, para \textbf{(1)} tenemos que 
+\[
+\begin{split}
+	F'\left(z\right)-\frac{1}{z} = & \lim_{h \to 0}\frac{F\left(z + h\right)-F\left(z\right)}{h}-\frac{1}{z} = \lim_{h \to 0}\frac{1}{h}\int _{\left[z, z + h\right] }\frac{1}{\xi} \; d\xi -\frac{1}{h}\int _{\left[z, z+h\right] }\frac{1}{z} \; d\xi\\
+	= & \lim_{h \to 0}\frac{1}{h}\int _{\left[z, z + h\right] }\left(\frac{1}{\xi}-\frac{1}{z}\right) \; d\xi = 0 .
+\end{split}
+\]
+Esto se debe a que 
+\[ \left|\frac{1}{h}\int _{\left[z, z+ h\right] }\left(\frac{1}{\xi}-\frac{1}{z}\right) \; d\xi\right|\leq \max_{\xi \in \left[z, z + h\right] }\left(\frac{1}{\xi}-\frac{1}{z}\right) \xrightarrow{h \to 0}0 .\]
+Para comprobar \textbf{(2)} basta con ver que $\displaystyle ze^{-F\left(z\right)}\equiv 1 $ en $\displaystyle \Omega  $. En efecto, como
+\[\frac{d}{dz}\left(ze^{-F\left(z\right)}\right)=e^{-F\left(z\right)}-zF'\left(z\right)e^{-F\left(z\right)}=0 ,\]
+y $\displaystyle \Omega  $ es conexo y $\displaystyle ze^{-F\left(z\right)} $ vale 1 en 1, tenemos que la función $\displaystyle ze^{-F\left(z\right)} $ es constantemente 1 en $\displaystyle \Omega  $. Finalmente, para \textbf{(3)}, si $\displaystyle r \in \left(0, \infty\right) $ y $\displaystyle \epsilon > 0 $ es tal que $\displaystyle r \in D\left(1, \epsilon \right)\subset \Omega  $ entonces el segmento $\displaystyle \left[1,r\right]  $ está contenido en $\displaystyle \Omega  $. Por tanto, 
+\[F\left(r\right)=\int _{\left[1,r\right] }\frac{1}{\xi} \; d\xi = \int^{r}_{1} \frac{1}{t} \; dt = \log r .\]
+La unicidad de $\displaystyle F $ se deduce del teorema de la identidad junto con \textbf{(3)}. 
+\end{proof}
+\begin{theorem}[Teorema de la aplicación de Riemann]
+	Sea $\displaystyle \Omega\subsetneq \C $ abierto no vacío simplemente conexo. Entonces, dado $\displaystyle z_{0}\in \Omega  $, existe una única aplicación conforme $\displaystyle f : \Omega \to \mathbb{D} $ tal que $\displaystyle f\left(z_{0}\right)=0 $ y $\displaystyle f'\left(z_{0}\right)\in \left(0, \infty\right) $. 
+\end{theorem}
+\begin{proof}
+Demostramos primero la unicidad. Si $\displaystyle g $ es otra aplicación con las mismas propiedades, entonces $\displaystyle H= f\circ g^{-1}: \mathbb{D} \to \mathbb{D} $ es conforme y tiene la propiedad de que $\displaystyle H\left(0\right)=0 $. Por el lema de Schwarz, $\displaystyle \left|H\left(z\right)\right|\leq \left|z\right| $. Pero $\displaystyle H^{-1} = g\circ f^{-1} $ tiene estas mismas propiedades, por lo que $\displaystyle \left|z\right|\leq \left|H\left(z\right)\right| $. 
+Así, debe ser que $\displaystyle \left|H\left(z\right)\right|= \left|z\right| $ para todo $\displaystyle z \in \mathbb{D} $. Nuevamente por el lema de Schwarz, $\displaystyle H $ es una rotación, es decir, $\displaystyle H\left(z\right)=e^{i\theta}z $ para cierto $\displaystyle \theta \in [0,2\pi ) $. Además, 
+\[H'\left(0\right)=f'\left(g^{-1}\left(0\right)\right)\frac{1}{g'\left(g^{-1}\left(0\right)\right)}=\frac{f'\left(z_{0}\right)}{g'\left(z_{0}\right)}\in \left(0, \infty\right) .\]
+Por tanto, $\displaystyle \theta = 0 $ y $\displaystyle H\left(z\right)=z $, por lo que $\displaystyle f = g $. \\
+Demostramos ahora la existencia, que es más complicado. La idea fundamental de la demostración proviene en parte del lema de Schwarz y consiste en considerar la familia $\displaystyle \mathcal{F} $ de todas las funciones holomorfas e inyectivas $\displaystyle f : \Omega \to \mathbb{D} $ que cumplen $\displaystyle f\left(z_{0}\right)=0 $, y elegir una $\displaystyle f $ que sea sobreyectiva. Esto podrá conseguirse, como en el lema de Schwarz, cuando $\displaystyle \left|f'\left(z_{0}\right)\right| $ sea lo más grande posible. Para elegir $\displaystyle f $ usaremos el teorema de Montel para poder obtener una sucesión $\displaystyle \left\{ f_{n}\right\} _{n\in\N}\subset\mathcal{F} $ que converge uniformemente en los compactos de $\displaystyle \Omega  $ y tiene la propiedad
+\[\lim_{n \to \infty} \left|f'_{n}\left(z_{0}\right)\right|=\sup_{g\in\mathcal{F}} \left|g'\left(z_{0}\right)\right| .\]
+Dividimos la demostración en varios pasos.
+\begin{description}
+\item[Paso 1.] Veamos que existe $\displaystyle \varphi : \Omega \to \varphi\left(\Omega \right) $ conforme tal que $\displaystyle 0 \in \varphi\left(\Omega \right)\subset \mathbb{D} $. \\
+	Por hipótesis existe $\displaystyle \xi_{0}\in \C\backslash \Omega  $, por lo que $\displaystyle z-\xi_{0}\neq 0 $, $\displaystyle \forall z \in \Omega  $. Es decir, $\displaystyle \tilde{\Omega }:=-\xi_{0}+\Omega  $ no contiene al origen. Como además es simplemente conexo, existe una rama del logaritmo que es holomorfa en $\displaystyle \tilde{\Omega } $. Es decir, existe $\displaystyle \tilde{f} : \tilde{\Omega }\to \C $ holomorfa tal que $\displaystyle e^{\tilde{f}\left(z\right)}=z $ en $\displaystyle \tilde{\Omega} $, o lo que es lo mismo
+	\[e^{f\left(z\right)}=z-\xi_{0}, \; \forall z \in \Omega ,\]
+	donde $\displaystyle f\left(z\right)=\tilde{f}\left(z-\xi_{0}\right) $. En particular, $\displaystyle f $ es inyectiva. Además, 
+	\[\inf_{z \in \Omega } \left|f\left(z\right)-f\left(w\right)-2\pi i\right| > 0 ,\; \forall w \in \Omega .\]
+	Fijamos $\displaystyle w \in \Omega  $ y tomamos 
+	\[\rho = \inf_{z \in \Omega } \left|f\left(z\right)-f\left(w\right)-2\pi i\right|>0 ,\]
+	y definimos
+	\[\psi\left(z\right)= \frac{1}{f\left(z\right)-f\left(w\right)-2\pi i} .\]
+	Es obvio que $\displaystyle \psi $ es holomorfa e inyectiva, por lo que $\displaystyle \psi: \Omega \to \psi\left(\Omega \right) $ es conforme. Además, $\displaystyle \psi\left(\Omega \right)\subset D\left(0, \frac{1}{\rho}\right) $, y por supuesto $\displaystyle \psi\left(\Omega \right) $ es abierto. Componiendo $\displaystyle \psi $ con una traslación $\displaystyle \tau $ y una homotecia $\displaystyle h $ adecuadas, obtenemos una función $\displaystyle \varphi = h\circ \tau \circ \psi $ con las propiedades deseadas.
+\item[Paso 2.] Gracias al paso anterior podemos suponer, y lo supondremos en todo lo que sigue, que $\displaystyle 0 \in \Omega \subset \mathbb{D} $. Definimos
+	\[\mathcal{F} = \left\{ f : \Omega \to \mathbb{D} \; : \; f \; \text{holomorfa, inyectiva y} \; f\left(0\right)=0\right\}  .\]
+	Se tiene que $\displaystyle \mathcal{F} \neq \emptyset $ (por ejemplo, la identidad está en $\displaystyle \mathcal{F} $) y que $\displaystyle \mathcal{F} $ es uniformemente acotada en los compactos de $\displaystyle \Omega  $. De hecho está uniformemente acotada en todo $\displaystyle \Omega  $ puesto que $\displaystyle f\left(\Omega \right)\subset \mathbb{D} $, $\displaystyle \forall f \in \mathcal{F} $. Definimos
+	\[\alpha = \sup_{f \in \mathcal{F}} \left|f'\left(0\right)\right| .\]
+	Por el teorema de Montel podemos extraer una subsucesión convergente uniformemente en cada compacto de $\displaystyle \Omega  $ a una función holomorfa $\displaystyle f : \Omega \to \C $. Por comodidad de notación seguiremos llamando $\displaystyle \left\{ f_{n}\right\} _{n\in\N} $ a esta subsucesión. 
+	Recordemos que las derivadas $\displaystyle f'_{n} $ también convergen uniformemente en cada compacto a la derivada $\displaystyle f' $, y así
+	\[1 \leq \alpha = \lim_{n \to \infty} \left|f'_{n}\left(0\right)\right|= \left|f'\left(0\right)\right| ,\]
+	de lo que se deduce que $\displaystyle f $ no puede ser constante. Entonces, gracias a una proposición anterior, tenemos que $\displaystyle f $ es inyectiva. Por otra parte $\displaystyle \left|f_{n}\left(z\right)\right|\leq 1 $ para todo $\displaystyle n \in \N $, por lo que $\displaystyle \left|f\left(z\right)\right|\leq1 $, es decir, $\displaystyle F\left(\Omega \right)\subset \overline{D} $. 
+	Pero por el teorema de la aplicación abierta, al ser $\displaystyle f\left(\Omega \right) $ un abierto contenido en $\displaystyle \overline{\mathbb{D}} $, debe estar de hecho contenido en $\displaystyle \mathbb{D} $. Además, $\displaystyle f_{n}\left(0\right)=0 $, $\displaystyle \forall n \in \N $, luego también $\displaystyle f\left(0\right)=0 $. De todo ello deducimos que $\displaystyle f \in \mathcal{F} $ y que 
+	\[ \left|f'\left(0\right)\right|=\sup_{g\in\mathcal{F}} \left|g'\left(0\right)\right|=\alpha  .\]
+\item[Paso 3.] Veamos finalmente que $\displaystyle f : \Omega \to \mathbb{D} $ es conforme. Ya sabemos que es holomorfa e inyectiva, por lo que sólo falta comprobar que $\displaystyle f $ es sobreyectiva. Por reducción al absurdo, si $\displaystyle f $ no es sobreyectiva construiremos $\displaystyle F \in \mathcal{F} $ tal que $\displaystyle \left|F'\left(0\right)\right|>\alpha  $. 
+	Supongamos que existe $\displaystyle w\in \mathbb{D} $ tal que $\displaystyle f\left(z\right)\neq w $ para todo $\displaystyle z \in \Omega  $. Consideremos la función
+	\[\varphi_{w}: \mathbb{D}\to \mathbb{D} : z \to \frac{w-z}{1-\overline{w}z} .\]
+	Se puede comprobar que es conforme y que su inversa es ella misma. Es obvio que $\displaystyle \varphi_{w}\left(0\right)=w $, y que $\displaystyle \varphi_{w}\left(w\right)=0 $. El conjunto $\displaystyle W =\left(\varphi_{w}\circ f\right)\left(\Omega \right) $ es simplemente conexo por serlo $\displaystyle \Omega  $ y ser $\displaystyle \varphi_{w}\circ f $ inyectiva y continua. 
+	Puesto que $\displaystyle \varphi_{w}\left(w\right)=0 $ y $\displaystyle w\not\in f\left(\Omega \right) $, se tiene que $\displaystyle 0 \not\in W $. Por tanto, existe una rama holomorfa del logaritmo en $\displaystyle W $, que denotaremos por $\displaystyle \log_{W} $ y podemos definir una rama holomorfa de la raíz cuadrada por 
+	\[g\left(\xi\right)=e^{\frac{1}{2}\log_{W}\left(\xi\right)} .\]
+Consideremos entonces la función
+\[F = \varphi_{g\left(w\right)}\circ g\circ \varphi_{w}\circ f .\]
+Es obvio que $\displaystyle F $ es holomorfa y que $\displaystyle F\left(0\right)=0 $. Además, $\displaystyle f\left(\Omega \right)\subset \mathbb{D} $, $\displaystyle \varphi\left(\mathbb{D}\right)\subset\mathbb{D} $, $\displaystyle g\left(\mathbb{D}\right)\subset\mathbb{D} $ y $\displaystyle \varphi_{g\left(w\right)}\left(\mathbb{D}\right)\subset\mathbb{D} $. Por tanto, $\displaystyle F\left(\Omega \right)\subset\mathbb{D} $. 
+Por otro lado, $\displaystyle F $ es inyectiva por ser composición de funciones inyectivas. Por todo esto se tiene que $\displaystyle F \in \mathcal{F} $. Ahora bien, definiendo $\displaystyle h\left(z\right)=z^{2} $, se tiene 
+\[f= \varphi_{w}\circ h\circ \varphi_{g\left(w\right)}\circ F = \psi\circ F ,\]
+donde $\displaystyle \psi=\varphi_{w}\circ h\circ \varphi_{g\left(w\right)} $. Como $\displaystyle \psi\left(\mathbb{D}\right)\subset \mathbb{D} $ y $\displaystyle \psi\left(0\right)=0 $, gracias al Lema de Schwarz sabemos que $\displaystyle \left|\psi'\left(0\right)\right|<1 $. 
+Pero entonces
+\[\alpha = \left|f'\left(0\right)\right|= \left|\psi'\left(0\right)\right| \left|F'\left(0\right)\right|< \left|F'\left(0\right)\right| ,\]
+lo que junto on el hecho de que $\displaystyle F \in\mathcal{F} $ contradice la definición de $\displaystyle \alpha  $.
+\item[Paso 4.] Sabiendo ya que existe $\displaystyle f : \Omega \to \mathbb{D} $ conforme con $\displaystyle f\left(z_{0}\right)=0 $, sólo queda ver que existe una tal $\displaystyle f $ con la propiedad adicional de que $\displaystyle f'\left(z_{0}\right)>0 $. Esto es muy fácil: si $\displaystyle f $ no tiene ya esta propiedad, basta cambiarla por la función $\displaystyle \tilde{f} = cf\left(z\right) $ con 
+	\[c = \frac{\overline{f'\left(z_{0}\right)}}{ \left|f'\left(z_{0}\right)\right|} .\]
+	Como $\displaystyle \left|c\right|=1 $, esta nueva función $\displaystyle \tilde{f} $ sique siendo conforme de $\displaystyle \Omega  $ en $\displaystyle \mathbb{D} $, y es obvio que cumple 
+	\[ f'\left(z_{0}\right)= \left|f'\left(z_{0}\right)\right| > 0 .\]
+\end{description}
 \end{proof}
 
